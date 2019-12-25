@@ -1,1 +1,7 @@
-Welcome to the goGPS_MATLAB wiki!
+# goGPS 1.0 Open Edition
+![goGPS](https://github.com/goGPS-Project/goGPS_graphics/blob/master/logo/PNGs/goGPS_logo_128.png?raw=true)
+
+Welcome to the goGPS wiki pages, here we will try to write useful information for users and developers.
+
+Index
+1. [Introduction](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/goGPS-Introduction)
