@@ -75,7 +75,25 @@ In the **editor** a copy of the current ini config file is present and it can be
 **Communication dir** is the directory used by goGPS parallelism to communicate with the slave processors. This must be seen by all the Slave processes and the Master (a.k.a. the MATLAB process running the full goGPS)
 
 ### Tab Resources
+The Rosource tab contains all the settings defining the kind of orbits that need to be used, and the location of all the downloadable resources. Note that goGPS will always try to download the needed resources by itself, these will be automatically saved into the specified folders.
 ![goGPS Resources](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Resources.png)
+In this tab many commands and fields are present, the first information that can be seen here is the location of the resources .ini file that can be found at the top of the tab. This **resource file** contains all the information needed to find and download a goGPS resource (e.g. orbits, clock errors, Vienna Mapping Functions). Generally, this file must never be changed, a more detailed guide on about file will be added to this wiki.
+
+List of commands / fields
+* **"Allow automatic download [...]"*** this command is a flag, if enabled it allows goGPS to search for the resources it needs online (always recommended)
+* **Center** pop-up list this control allow the select the kind of resources/provider to be used, the main centers are already available in goGPS: IGS, EMR, ESOC, JAXA, CODE, ... at the left of the command the list of supported constellations is reported for the active choice. E.g. selecting JAXA the supported constellations are "GRJ", each letter represents a constellation:
+   - G GPS (US)
+   - R GLONASS (Russia)
+   - E Galileo (EU)
+   - J QZSS (Japan)
+   - C Beidou (China)
+   - I IRNSS (India)
+* **"Center orbit type preference"** contains a set of flags to specify the kind of orbit to be used. If more choices are selected the leftmost resource is the primary choice, when a type of resource (e.g. final orbits) is not present (even on a remote server) the next best solution is the one that will be used (e.g. rapid orbits)
+* **"Center iono type preference"** similarly to the orbits different types of ionospheric models are available with descending quality from left to right
+* the next text field contains the remote location of all the resources that are required.
+* **"Reset all resources path"**
+
+
 ### Tab Commands
 ![goGPS Commands](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_MainWindow.png)
 ### Tab Data Sources
