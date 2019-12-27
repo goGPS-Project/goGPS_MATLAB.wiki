@@ -11,7 +11,7 @@ In the following sections, it is possible to find a description of all the eleme
 
 ## Index of content
 
-The goGPS Edit interface is structured with a Menu, a Main SideBar and a list of Tabs:
+The goGPS Edit interface is structured with a Menu, a Main SideBar, a list of Tabs and a bar in the bottom:
 
 1. [Menu](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#menu)
 2. [Sidebar](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#sidebar)
@@ -24,6 +24,9 @@ The goGPS Edit interface is structured with a Menu, a Main SideBar and a list of
    6. [Tab Pre-Pprocessing](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-pre-processing)
    7. [Tab Processing](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-processing)
    8. [Tab Athmosphere](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-athmosphere)
+3. [Bottom bar](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#bottom_bar)
+
+Note: In the main window flags on the left of file or directory paths indicate if the file/directory exists or if it is missing
 
 ## Menu
 
@@ -47,18 +50,30 @@ At the moment it allows to do the following operations:
 
 On the left side of goGPS Edit Interface, there is a side-bar containing basic information about the data that will be available for processing. 
 
-A section dedicated to the processing Sessions recap is located at the top, it contains:
+A section dedicated to the processing *sessions* is located at the top, it contains:
 * a **Check** button to update the Session limits in the case they are not automatically updated
 * **First** and **Last epoch** to be processed
 * **Duration** (length) of each single session 
 * **Buffer** dimension in seconds of the data intervals to be used in addition to the one of the session. (e.g. with a session of 86400 seconds - one day - and buffers of 10800 seconds - 3 hours - a total of 30 hours of data will be processed for each session, each session will overlap with the next, thus allowing a smoother estimation of tropospheric parameters and a better arc ambiguity estimation)
 
-A section dedicated to the Receiver List is at the bottom of the sidebar.
+A section dedicated to the **receiver list** is at the bottom of the sidebar. There you can find 3 buttons:
+
+1. **Check** to refresh the list of receivers when is not automatically updated
+2. **Plot** to generate a plot showing the time span covered by each RINEX file that will be used for the project
+3. **Trackings** to generate a table displaying all the code observation types tracked (works best on RINEX 3 files this tool is still experimental)
+
+Below there is a list of all the stations of the project. For each station, there are two columns reporting how many requested files are present or missing (e.g. in a processing of 1 month of daily files some of the RINEX could be missing)
 
 ## Tabs
+At the right of the sidebar there are some tabs containing the various global settings that can be defined
 
 ### Tab Advanced
+This tab is used to change all the settings including the hidden ones.
 ![goGPS Advanced Tab](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Advanced.png)
+In the **editor** a copy of the current ini config file is present and it can be modified directly. Two **buttons** are used to refresh the UI when the ini file is changed.
+
+**Communication dir** is the directory used by goGPS parallelism to communicate with the slave processors. This must be seen by all the Slave processes and the Master (a.k.a. the MATLAB process running the full goGPS)
+
 ### Tab Resources
 ![goGPS Resources](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Resources.png)
 ### Tab Commands
@@ -73,3 +88,5 @@ A section dedicated to the Receiver List is at the bottom of the sidebar.
 ![goGPS Processing](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Processing.png)
 ### Tab Athmosphere
 ![goGPS Athmosphere](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Atmosphere.png)
+
+## Bottom Bar
