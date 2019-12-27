@@ -17,13 +17,13 @@ The goGPS Edit interface is structured with a Menu, a Main SideBar and a list of
 2. [Sidebar](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#sidebar)
 3. [Tabs](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tabs)
    1. [Tab Advanced](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-advanced)
-   1. [Tab Resources](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-resources)
-   1. [Tab Commands](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-commands)
-   1. [Tab Data Sources](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-data-sources)
-   1. [Tab Receiver Info](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-receiver-info)
-   1. [Tab Pre-Pprocessing](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-pre-processing)
-   1. [Tab Processing](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-processing)
-   1. [Tab Athmosphere](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-athmosphere)
+   2. [Tab Resources](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-resources)
+   3. [Tab Commands](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-commands)
+   4. [Tab Data Sources](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-data-sources)
+   5. [Tab Receiver Info](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-receiver-info)
+   6. [Tab Pre-Pprocessing](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-pre-processing)
+   7. [Tab Processing](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-processing)
+   8. [Tab Athmosphere](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-athmosphere)
 
 ## Menu
 
@@ -44,6 +44,16 @@ At the moment it allows to do the following operations:
    - **Save As** save the current configuration at the given location
 
 ## Sidebar
+
+On the left side of goGPS Edit Interface, there is a side-bar containing basic information about the data that will be available for processing. 
+
+A section dedicated to the processing Sessions recap is located at the top, it contains:
+* a **Check** button to update the Session limits in the case they are not automatically updated
+* **First** and **Last epoch** to be processed
+* **Duration** (length) of each single session 
+* **Buffer** dimension in seconds of the data intervals to be used in addition to the one of the session. (e.g. with a session of 86400 seconds - one day - and buffers of 10800 seconds - 3 hours - a total of 30 hours of data will be processed for each session, each session will overlap with the next, thus allowing a smoother estimation of tropospheric parameters and a better arc ambiguity estimation)
+
+A section dedicated to the Receiver List is at the bottom of the sidebar.
 
 ## Tabs
 
