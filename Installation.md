@@ -1,0 +1,38 @@
+# Requirements
+goGPS have been developed to work in MATLAB environment, it specifically avoids to use any non-free toolboxes and mex-functions to avoid compilation and additional requirements.
+A full license of MATLAB is needed to run the software from code, although in future compiled versions of goGPS will be released so that they will just require the free MATLAB runtime libraries.
+
+### List of minimum requirements:
+ - **MATLAB 2016a** (needed for the extended usage of newer functions such as 'movmedian', 'movstd', ...)
+ - **[GUI Layout Toolbox](https://www.mathworks.com/matlabcentral/fileexchange/47982-gui-layout-toolbox)** (free toolbox - needed for the graphical user interface)
+
+### Additional requirements:
+ - **[LAMBDA v3](http://saegnss2.curtin.edu.au/gnssweb/index.php?request=getlambda)** (unfortunately the redistribution of this useful set of algorithms to fix integer ambiguities cannot be re-distributed but a copy can be requested on [curtin webpage](http://saegnss2.curtin.edu.au/gnssweb/index.php?request=getlambda))
+ - **[aria2](https://aria2.github.io)** (needed for speedup automatic downloads, a compiled version for windows is included in the goGPS package)
+
+### Third-party functions included in goGPS:
+
+A full set of additional third-party functions can be found in the folder goGPS/utility/thirdParty
+they are redistributed with this software together with their license.
+
+Many thanks to all the developers sharing their work for the entire community!
+
+# Installation
+
+The best way to try goGPS at the moment is through the GitHub repository that is continuously updated.
+When any bug is found and reported on GitHub we try to fix it as fast as we can.
+
+1. Clone the repo in the folder you prefer `git clone https://github.com/goGPS-Project/goGPS_MATLAB.git goGPS_MATLAB`
+2. Install [GUI Layout Toolbox](https://www.mathworks.com/matlabcentral/fileexchange/47982-gui-layout-toolbox). It will be automatically prompted at the first execution of goGPS GUI
+3. Request LAMBDA v3 to have its support for Integer Ambiguity Fixing
+   - copy the LAMBDA folder into `<install_dir>/goGPS/positioning/lambda/lambda_v3`
+4. download and install [aria2](https://aria2.github.io) for faster downloads
+   - **Windows**: nothing to do (a version of aria2 is already included in goGPS)
+   - **Linux** (Debian based): `sudo apt-get install aria2`
+   - **Mac OS** (Using [brew](https://brew.sh)): `brew install aria2`
+
+# Execution
+To use go GPS you just need to move into goGPS folder and execute goGPS
+1. Move into goGPS folder `cd <install_dir>/goGPS`
+2. Execute `goGPS`
+
