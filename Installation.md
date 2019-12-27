@@ -36,3 +36,5 @@ To use go GPS you just need to move into goGPS folder and execute goGPS
 1. Move into goGPS folder `cd <install_dir>/goGPS`
 2. Execute `goGPS`
 
+If everything works a GUI like this should appear on your screen:
+![goGPS Main Window](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_MainWindow.png)
