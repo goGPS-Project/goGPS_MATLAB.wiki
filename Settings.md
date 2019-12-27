@@ -62,4 +62,4 @@ At the moment it allows to do the following operations:
 ### Tab Processing
 ![goGPS Processing](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Processing.png)
 ### Tab Athmosphere
-![goGPS Athmosphere](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Athmosphere.png)
+![goGPS Athmosphere](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Atmosphere.png)
