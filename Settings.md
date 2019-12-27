@@ -48,10 +48,18 @@ At the moment it allows to do the following operations:
 ## Tabs
 
 ### Tab Advanced
+![goGPS Advanced Tab](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Advanced.png)
 ### Tab Resources
+![goGPS Resources](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Resources.png)
 ### Tab Commands
+![goGPS Commands](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_MainWindow.png)
 ### Tab Data Sources
+![goGPS Data Sources](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_DataSource.png)
 ### Tab Receiver Info
+![goGPS Receiver Info](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_RecInfo.png)
 ### Tab Pre-Processing
+![goGPS Pre-Processing](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_PrePro.png)
 ### Tab Processing
+![goGPS Processing](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Processing.png)
 ### Tab Athmosphere
+![goGPS Athmosphere](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Athmosphere.png)
