@@ -60,7 +60,7 @@ A section dedicated to the **receiver list** is at the bottom of the sidebar. Th
 
 1. **Check** to refresh the list of receivers when is not automatically updated
 2. **Plot** to generate a plot showing the period covered by each RINEX file that will be used for the project
-3. **Trackings** to generate a table displaying all the code observation types tracked (works best on RINEX 3 files this tool is still experimental)
+3. **Trackings** to generate a table displaying all the code observation types tracked (works best on RINEX 3 files, this tool is still experimental)
 
 Below there is a list of all the stations of the project. For each station, two columns are reporting how many requested files are present or missing (e.g. in the processing of 1 month of daily files some of the RINEX could be missing)
 
@@ -162,7 +162,29 @@ As long as the resources and observations files are defined with time keywords g
 ![goGPS Ocean Loading Helper](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_OceanLoading.png)
  
 ### Tab Receiver Info
+This is a tab reserved for receiver specific parameters. In here in the future, it will be possible to set individual parameters for each station to override the generic ones (e.g. trackings to use, cut-off, etc...) but at the moment only coordinates can be provided.
+
 ![goGPS Receiver Info](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_RecInfo.png)
+
+* **"CRD filename"** - points to the coordinate file of all the stations. This is the only field in this tab to have a corresponding matching in the `.ini` setting file, goGPS import the coordinate file before starting the computations, for this reason, any **unsaved modification** to the coordinates will be **ignored** during the processing.
+* **"Coordinate table"** - this is a table containing information loaded from the coordinate files, to modify them the user can directly manipulate the file with a text editor or through this interface. At the moment the data stored into the coordinate file are:
+   - Earth Centered Earth Fixed (ECEF) XYZ coordinates
+   - a flag explaining how to consider these coordinates
+       - **"0"** use the coordinates as a rough a-priori position (>100 meters of error) 
+       - **"1"** use the coordinates as a good a-priori position
+       - **"2"** consider the coordinates as fixed (they will not be estimated by goGPS) 
+       - **"3"** consider the coordinates as fixed only by the pre-processing (they will not be estimated by goGPS in the pre-processing step unless detected to be not good enough), this allows a faster and more homogeneous pre-processing and outlier detection.
+   - Temporal validity limits of the coordinates
+   - Speed of the coordinates as a linear trend. The reference epoch for computing coordinates at a different time is the "start" epoch.
+* **"Clear All"** - clear the coordinates table.
+* **"Add a line"** - adds an empty line to the coordinates table.
+* **"Remove selected"** - remove lines with selected cells from the coordinates table.
+* **"Import from RINEX"** - will try to fill the table of coordinates reading the XYZ values from the header of the RINEX files that will be read by goGPS during its execution.
+* **"Save"** - will save the current status  of the coordinates as visualized in the table to the current coordinate file 
+* **"Save as"** - will save the current status  of the coordinates as visualized in the table asking for the path of the file
+* **"Save (Default)"** - will save the current status of the coordinates as visualized in the table to a file named `stations.crd` in the folder `<prj_home>/station/CRD/`
+* **"Inspect Trackings"** - generates a table displaying all the code observation types tracked (works best on RINEX 3 files, this tool is still experimental)
+* **"ShowMap"** will display a map of the stations at the coordinates present into the table overlaying Google satellite images. This tool can be useful for a fast overview of the stations.
 
 ### Tab Pre-Processing
 ![goGPS Pre-Processing](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_PrePro.png)
