@@ -23,7 +23,7 @@ The goGPS Edit interface is structured with a Menu, a Main SideBar, a list of Ta
    5. [Tab Receiver Info](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-receiver-info)
    6. [Tab Pre-Pprocessing](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-pre-processing)
    7. [Tab Processing](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-processing)
-   8. [Tab Athmosphere](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-athmosphere)
+   8. [Tab Atmosphere](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-atmosphere)
 3. [Bottom bar](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#bottom_bar)
 
 Note: In the main window flags on the left of file or directory paths indicate if the file/directory exists or if it is missing
@@ -75,11 +75,12 @@ In the **editor** a copy of the current ini config file is present and it can be
 **Communication dir** is the directory used by goGPS parallelism to communicate with the slave processors. This must be seen by all the Slave processes and the Master (a.k.a. the MATLAB process running the full goGPS)
 
 ### Tab Resources
-The Resource tab contains all the settings defining the kind of orbits that need to be used, and the location of all the downloadable resources. Note that goGPS will always try to download the needed resources by itself, these will be automatically saved into the specified folders.
+The Resource tab contains all the settings defining the kind of orbits that need to be used, and the location of all the downloadable resources. **Note:** the Antenna file, the Geoid, and the Geomagnetic reference field are provided together with the code of goGPS, and updated constantly on the GitHub repository, while all the other resources are **automatically downloaded** and saved into the specified folders by goGPS (if the download flag is checked).
 ![goGPS Resources](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Resources.png)
-In this tab many commands and fields are present, the first information that can be seen here is the location of the resources .ini file that can be found at the top of the tab. This **resource file** contains all the information needed to find and download a goGPS resource (e.g. orbits, clock errors, Vienna Mapping Functions). Generally, this file must never be changed, a more detailed guide on about file will be added to this wiki.
+In this tab many commands and fields are present, the first information that can be seen here is the location of the remote_resources.ini file that can be found at the top of the tab. This **resource file** contains all the information needed to find and download a goGPS resource (e.g. orbits, clock errors, Vienna Mapping Functions), together with their names. Generally, this file must never be changed, a more detailed guide on about file will be added to this wiki.
+To use orbits or other resources from a center not available in the list of goGPS centers the remote_resource.ini file must be modified manually (if you have a center to suggest and want it to be added to the remote_resource file open a ticket in GitHub and we will add it as soon as we can).
 
-List of commands / fields
+List of commands/fields
 * **"Allow automatic download [...]"** - this command is a flag, if enabled it allows goGPS to search for the resources it needs online (always recommended)
 * **Center** pop-up list -  this control allow the select the kind of resources/provider to be used, the main centers are already available in goGPS: IGS, EMR, ESOC, JAXA, CODE, ... at the left of the command, the list of supported constellations is reported for the active choice. E.g. selecting JAXA the supported constellations are "GRJ", each letter represents a constellation:
    - G GPS (US)
@@ -92,10 +93,36 @@ List of commands / fields
 * **"Center iono type preference"** - similarly to the orbits different types of ionospheric models are available with descending quality from left to right
 * **"Resource tree inspector"** - this field cannot be modified, it just shows the remote location of all the resources that are required. All the information it displays are built on run-time from the remote_resource.ini file
 * **"Reset all resources path"** - this button comes in handy when importing a project from another computer, in the settings file the location of the resources may be expressed as a full path and it might be no longer existing in the importing computer. Pressing this button all the resources paths will be reset to their default values. The green/red flags shown in this tab are useful to understand if a file/folder is missing.
+
+Below the button follows the list of all the local paths of the resources.
+* Special time keywords can be used in the paths, they will automatically take all the values they can assume in the sessions span:
+  - ${WWWW}    _4 char GPS week_
+  - ${WWWWD}   _4+1 char GPS week + day of the week_
+  - ${D}       _1 char day of the week_
+  - ${3H}      _2 char GPS hour (00, 03, 06, 09, 12, 15, 18, 21)_
+  - ${6H}      _2 char GPS hour (00, 06, 12, 18)_
+  - ${HH}      _2 char GPS hour_
+  - ${QQ}      _2 char GPS quarter of hour (00, 15, 30, 45)_
+  - ${5M}      _2 char GPS five minutes (05, 10, ... , 55)_
+  - ${YYDOY}   _2+3 char GPS year + day of year_
+  - ${YYYY}    _4 char GPS year_
+  - ${YY}      _2 char GPS year_
+  - ${MM}      _2 char GPS month_
+  - ${DD}      _2 char GPS day_
+  - ${DOY}     _3 char GPS day of the year_
+  - ${S}       _1 char session_
+
 * **"Antenna (ATX) filename"** - here the user has to set the path that points to the antenna file (usually the last IGS file available). This file contains information about Phase Center Offsets (PCOs) and Phase Center Variations (PCVs) of the antennas of the satellites and of the receivers. It is a mandatory file, without it, the error in computing a solution can be extremely high. When the antenna for a certain receiver is not found with the proper radome the "NONE" radome is used instead. If no information about a frequency is found the data corresponding to the closest frequency will be used. If no information about a constellation is found the data corresponding to GPS with the closest frequency will be used. **Note:** additional antenna files (in ANTEX format) with custom values can be passed to goGPS, to load them they must be saved into a folder contained in the home of the project you are running, this folder is `<prj_home>/station/ATX/custom/`, the file can have any name but its extension must be `.ATX`.
 * **"Geoid local path"** - in this line the user has to set the location of the geoid grid file (in MATLAB .mat format) used to compute orthometric heights, note that passing a grid of a quasigeoid in here will lead to use normal heights. For 99.9% of the processing, the included goGPS grid of EGM2008 is more than enough; when a point does not fall on the exact knot of the grid a bilinear (or cubic) interpolation is performed.
-* **"CRX path"** - this is the path to the folder containing CRX files (satellite problem file), these are automatically downloaded from the CODE ftp, they contain useful information on the status of the satellites (maneuvers, outage, and other unusual behaviors).
-*
+* **"CRX path"** - this is the path to the folder containing CRX files (satellite problem file), these are automatically downloaded from the CODE FTP server, they contain useful information on the status of the satellites (maneuvers, outage, and other unusual behaviors).
+* **"Eph local dir"** - Orbits ephemerides are loaded from their standard exchange format SP3, this is the location of storage of them, the name of the orbit is automatically generated depending on the selected "center orbit type". The orbits are automatically downloaded in the right location by goGPS but it is possible to put them manually in their local location.
+* **"Clk local dir"** similar to the ephemeris path this is the path of the corresponding clock file of the orbits. Some orbits have different clock files (e.g. @30 seconds, @5 seconds) they are chosen with the priority sequence listed into the remote_resource file. Generally, also this path must not be changed, goGPS will try to download the resources it needs by itself.
+* **"ERP local dir"** this is the folder containing the Earth Rotation Parameter files to be used together with their corresponding orbits.
+* **"IONO local path"** ionospheric models can be used to reduce the ionospheric delay to allow a better single-frequency positioning or to just help convergence and improve interpolation techniques.
+* **"IGRF local path"** this is the folder pointing to the International Geomagnetic Reference Field Schmidt semi-normalized spherical harmonic coefficients, usually the user does not need to change this files or folder cause they are provided together with the goGPS code.
+* **"DCB local path"** points to the local folder where the Differential Code Biases will be downloaded by goGPS. Differential Code Biases are automatically used by goGPS when available.
+* **"VMF local path"** points to the local folder where the Vienna Mapping Function files are automatically downloaded by goGPS. 
+* **"ATM local path"** points to the local folder where the Atmospheric Loading files are automatically downloaded by goGPS. 
 
 
 
@@ -109,7 +136,7 @@ List of commands / fields
 ![goGPS Pre-Processing](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_PrePro.png)
 ### Tab Processing
 ![goGPS Processing](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Processing.png)
-### Tab Athmosphere
-![goGPS Athmosphere](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Atmosphere.png)
+### Tab Atmosphere
+![goGPS Atmosphere](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Atmosphere.png)
 
 ## Bottom Bar
