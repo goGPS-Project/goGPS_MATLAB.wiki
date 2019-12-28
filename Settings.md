@@ -126,7 +126,7 @@ Below the button follows the list of all the local paths of the resources.
 
 ### Tab Commands
 This is the main tab where the sequence of commands that goGPS will perform during his execution are defined.
-[goGPS Commands](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_MainWindow.png)
+![goGPS Commands](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_MainWindow.png)
 The components that can be seen here are just 3:
 * On the right there is an editor containing some command list *Execution examples* for various kinds of processing. The user cannot interact with this, it can only copy parts of the code present here.
 * On the left there is another editor where the user can type to commands to be executed by goGPS. The commands must be written according to the [goGPS command language](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#gogps-command-language)
