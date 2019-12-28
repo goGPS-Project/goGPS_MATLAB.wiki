@@ -124,10 +124,14 @@ Below the button follows the list of all the local paths of the resources.
 * **"VMF local path"** - this points to the local folder where the Vienna Mapping Function files are automatically downloaded by goGPS. 
 * **"ATM local path"** points to the local folder where the Atmospheric Loading files are automatically downloaded by goGPS. 
 
-
-
 ### Tab Commands
-![goGPS Commands](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_MainWindow.png)
+This is the main tab where the sequence of commands that goGPS will perform during his execution are defined.
+[goGPS Commands](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_MainWindow.png)
+The components that can be seen here are just 3:
+* On the right there is an editor containing some command list *Execution examples* for various kinds of processing. The user cannot interact with this, it can only copy parts of the code present here.
+* On the left there is another editor where the user can type to commands to be executed by goGPS. The commands must be written according to the [goGPS command language](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#gogps-command-language)
+* At the bottom of the editor, there is a button that will open a window that displays a simple command language help with the list of all the commands available and their corresponding parameters.
+![goGPS Language Help](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_LanguageHelp.png)
 ### Tab Data Sources
 ![goGPS Data Sources](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_DataSource.png)
 ### Tab Receiver Info
