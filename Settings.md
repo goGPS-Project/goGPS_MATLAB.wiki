@@ -204,6 +204,23 @@ In this tab, the user can select the data to be processed, set some thresholds f
 * **"Max code positioning error"** - if the pre-processing of a station returns a sigma0 (from the LS adjustment) larger than this value, the station is considered having problems, pre-processing fails and PPP or network adjustment can not be computed.
 * **"Max code observation error"** - all the pseudo-range observations having a residual from the last step of pre-processing larger than this value are deleted and a new LS adjustment is performed without them.
 
+* **"Trackings combination"** - when this flag is selected carrier-phase observations from multiple trackings of the same frequency are combined using their approximate noise levels as weights, tracking biases and cycle-slips not present on all the trackings are estimated and corrected (experimental - default "on").
+
+* **"Clock re-alignment"** - the satellite clocks estimated by many providers have severe jumps at the end of the day. These are spanning from some centimeters to a few meters; selecting this flag goGPS will try to compensate and correct this jumps (experimental - default "off"). This effect is probably due to the independent estimation of the clock errors among different days. Here follows an example of this jump, seen as a spike in the clock drift of a satellite (expressed in meters):
+
+![goGPS clock re-alignment](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_clock_re_alignment.png)
+
+The effect of this flag influences the solution near the end of ephemerides' validity. In the following example using different orbit providers and processing the ZIMM (Zimmerwald) station with the PPP uncombined goGPS engine we can see how the orbit of GFZ and CNES produce larger deviation in the estimated ZTD with respect to the other solutions:
+
+![goGPS clock re-alignment off](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_u2_clock_re_alignment_off.png)
+
+when the re-alignment flag is selected the solutions change showing the following behaviors:
+
+![goGPS clock re-alignment on](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_u2_clock_re_alignment_on.png)
+
+solutions computed with GFZ and CNES orbits are better, while some of the others are now worse. Use this flag carefully checking case-by-case if this adjustment improves the solution.
+
+
 ### Tab Processing
 ![goGPS Processing](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Processing.png)
 
