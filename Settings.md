@@ -184,10 +184,25 @@ This is a tab reserved for receiver specific parameters. In here in the future, 
 * **"Save as"** - will save the current status  of the coordinates as visualized in the table asking for the path of the file
 * **"Save (Default)"** - will save the current status of the coordinates as visualized in the table to a file named `stations.crd` in the folder `<prj_home>/station/CRD/`
 * **"Inspect Trackings"** - generates a table displaying all the code observation types tracked (works best on RINEX 3 files, this tool is still experimental)
-* **"ShowMap"** will display a map of the stations at the coordinates present into the table overlaying Google satellite images. This tool can be useful for a fast overview of the stations.
+* **"ShowMap"** - will display a map of the stations at the coordinates present into the table overlaying Google satellite images. This tool can be useful for a fast overview of the stations.
 
 ### Tab Pre-Processing
+In this tab, the user can select the data to be processed, set some thresholds for the pre-processing and activate some input modifiers.
 ![goGPS Pre-Processing](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_PrePro.png)
+* **"Constellation Selection"** - this panel allows to activate and de-activate some satellite systems / frequencies. **Note:** 
+   1. the user needs to select the proper orbits for the enabled constellations (e.g. use MGEX orbits when various systems are selected);
+   2. when processing with the combined engine only the best frequencies are used for creating a iono-free combination;
+   3. be aware that due to the inter-frequency clock bias with L5 not automatically handled by goGPS, selecting GPS L5 may produce bad results;
+   4. to use more than two frequency at a time the uncombined engine must be used for the processing;
+   5. if a frequency/constellation is not present in a receiver goGPS should be able with the remaining observables.
+* **"Min satellite per epoch"** - under this threshold the epoch is discarded from the processing (default value is 2).
+* **"Data cut-off angle"** - during the preprocessing, after the estimation of a good position of the receiver, all the observations of a satellite below this elevation are deleted from the workspace and not considered in the rest of the processing.
+* **"SNR absolute threshold"** - Signal to Noise Ratio provides a good insight on the quality of the observations registered by the receiver, in particular, it is severely affected by multi-path. When this index goes below a certain value it indicates that the observations (especially the pseudo-ranges) might be degraded, setting a threshold allows goGPS to discard these bad data.
+* **"SNR scaled threshold"** - 
+* **"Min arc length"** - 
+
+* **"Max code positioning error"** - 
+* **"Max code observation error"** - 
 
 ### Tab Processing
 ![goGPS Processing](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Processing.png)
