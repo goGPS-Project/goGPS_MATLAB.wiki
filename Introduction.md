@@ -19,6 +19,7 @@ Developers of the original core:
 * Eugenio Realini
 
 Founding fathers:
+* Alessio Dominioni
 * Roberto Terruzzi
 * Marco Colla
 * Marcello Palmulli
