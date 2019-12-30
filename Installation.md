@@ -2,11 +2,11 @@
 goGPS have been developed to work in MATLAB environment, it specifically avoids to use any non-free toolboxes and mex-functions to avoid compilation and additional requirements.
 A full license of MATLAB is needed to run the software from code, although in future compiled versions of goGPS will be released so that they will just require the free MATLAB runtime libraries.
 
-### List of minimum requirements:
+### List of minimum software requirements:
  - **MATLAB 2016a** (needed for the extended usage of newer functions such as 'movmedian', 'movstd', ...)
  - **[GUI Layout Toolbox](https://www.mathworks.com/matlabcentral/fileexchange/47982-gui-layout-toolbox)** (free toolbox - needed for the graphical user interface)
 
-### Additional requirements:
+### Additional software requirements:
  - **[LAMBDA v3](http://saegnss2.curtin.edu.au/gnssweb/index.php?request=getlambda)** (unfortunately the redistribution of this useful set of algorithms to fix integer ambiguities cannot be re-distributed but a copy can be requested on [curtin webpage](http://saegnss2.curtin.edu.au/gnssweb/index.php?request=getlambda))
  - **[aria2](https://aria2.github.io)** (needed for speedup automatic downloads, a compiled version for windows is included in the goGPS package)
 
