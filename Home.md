@@ -3,8 +3,8 @@
 
 Welcome to the goGPS wiki pages, here we will try to write useful information for users and developers.
 
-Index
-* [Home](https://github.com/goGPS-Project/goGPS_MATLAB/wiki)
+**Index of contents:**
+
 1. [Introduction](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Introduction)
    - [A bit of history](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Introduction#a-bit-of-history)
    - [About](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Introduction#about)
