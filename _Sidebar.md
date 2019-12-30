@@ -1,13 +1,13 @@
-* [Home](https://github.com/goGPS-Project/goGPS_MATLAB/wiki)
-* [Introduction](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Introduction)
+* **[Home](https://github.com/goGPS-Project/goGPS_MATLAB/wiki)**
+* **[Introduction](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Introduction)**
    - [A bit of history](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Introduction#a-bit-of-history)
    - [About](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Introduction#about)
-* [Installation](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Installation)
+* **[Installation](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Installation)**
    - [Requirements](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Installation#requirements)
    - [Install procedure](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Installation#installation)
    - [goGPS directories](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Installation#directories-of-gogps)
    - [Execution](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Installation#execution) 
-* [Settings](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings)
+* **[Settings](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings)**
    - [Index of content](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#index-of-content)
    - [Menu](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#menu)
    - [Sidebar](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#sidebar)
@@ -21,4 +21,4 @@
       * [Processing](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-processing)
       * [Atmosphere](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-atmosphere)
    * [Bottom Bar](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-bottom-bar)
-* [Command language](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language)
+* **[Command language](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language)**
