@@ -247,54 +247,57 @@ An offset in a satellite clock in a network solution causes no problems, while i
 ### Tab Processing
 In the processing tab, the user can manipulate the options (PPP and Network adjustment) of the processing engines and select the output to be kept in the output container object.
 
+![goGPS Processing](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Processing.png)
+
 **Coordinate estimation**
  * **"Separate antenna center for each GNSS"** - when selected goGPS internally computes different phase antenna centers for each constellation
- * **"Additional coordinates rates"** - this function at the moment is used mostly for debugging, it allows to compute up to 3 separate coordinates sets at a different rate. To view their computed values you need to access directly to the object `GNSS_Station`, at the end of execution they will be in `rec(rec_number).work.add_coo` (for the last computed work-space) and `rec(rec_number).out.add_coo` (for the complete series of outputs)
+ * **"Additional coordinates rates"** - this function at the moment is used mostly for debugging, it allows to compute up to 3 separate coordinates sets at a different rate. To view their computed values you need to access directly to the object `GNSS_Station`, at the end of execution they will be in `rec(rec_number).work.add_coo` (for the last computed work-space) and `rec(rec_number).out.add_coo` (for the complete series of outputs).
 
 **Generic Options**
- * **""** - 
- * **""** - 
- * **""** - 
+ * **"Observation weighting"** - Select the type of observation weighting function. These are the available options:
+   - uniform
+   - satellite elevation 
+ * **"Max code observation err"** - the pseudo-range observations having residuals above this threshold are excluded from the LS adjustment (this threshold works only for the uncombined engine).
+ * **"Max code observation err"** - the carrier phase observations having residuals above this threshold are excluded from the LS adjustment.
 
 **PPP only Options** 
- * **""** - 
- * **""** - 
- * **""** - 
+These options are dedicated to the Precise Point Positioning adjustment.
+ * **"PPP Snooping / Reweight"** - 
+ * **"PPP Try to fix Ambiguity (Experimental)"** - when this flag is enabled the PPP engine will try to fix ambiguities, note that this option at the moment works only with CNES orbits (they provide BIASes), receivers with precise code, and the combined engine.
+ * **"Enable PPP for receivers containing only a single frequency"** - by default goGPS does not compute any PPP solutions for single frequency receivers due to the high ionospheric errors that might be introduced. In some cases, the ionospheric delay is removed from the observations by interpolation or models and the user might want to re-enable the PPP processing.
 
 **Network only Options** 
- * **""** - 
- * **""** - 
+These options are dedicated to the NETWORK adjustment.
+ * **"NET Snooping / Reweight"** - 
+ * **"NET fixing approach"** - select the 
 
 **PPP corrections** 
- * **""** - 
- * **""** - 
- * **""** - 
- * **""** - 
- * **""** - 
- * **""** - 
- * **""** - 
- * **""** - 
- * **""** - 
+ * **"Receiver PCO//PPCV"** - 
+ * **"Solid Earth Tide"** - 
+ * **"Pole Earth Tide"** - 
+ * **"Phase Wind Up"** - 
+ * **"Shaphiro Delay"** - 
+ * **"Ocean Loading"** - 
+ * **"Athmospheric Loading"** - 
+ * **"High Order Ionosphere"** - 
+ * **"Use a-priori Iono Model"** - 
 
 **Results to store** 
- * **""** - 
- * **""** - 
- * **""** - 
- * **""** - 
- * **""** - 
- * **""** - 
- * **""** - 
- * **""** - 
- * **""** - 
- * **""** - 
- * **""** - 
- * **""** - 
- * **""** - 
- * **""** - 
- * **""** - 
- * **""** - 
-
-![goGPS Processing](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Processing.png)
+ * **"Dt (clock errors)"** - 
+ * **"PWV"** - 
+ * **"ZWD"** - 
+ * **"ZTD"** - 
+ * **"Tropo Gradients"** - 
+ * **"A-priori tropo"** - 
+ * **"P / T / H"** - 
+ * **"Outliers / CS"** - 
+ * **"Quality (SNR)"** - 
+ * **"Number of Sat. per Epoch"** - 
+ * **"Azimuth / Elevation"** - 
+ * **"Combined Residuals"** - 
+ * **"Uncombined Code Res."** - 
+ * **"Uncombined Phase Res."** - 
+ * **"Mapping functions"** - 
 
 ### Tab Atmosphere
 ![goGPS Atmosphere](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Atmosphere.png)
