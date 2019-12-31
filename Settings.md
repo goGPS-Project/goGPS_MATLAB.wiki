@@ -197,22 +197,33 @@ In this tab, the user can select the data to be processed, set some thresholds f
    5. if a frequency/constellation is not present in a receiver goGPS should be able with the remaining observables.
 * **"Min satellite per epoch"** - under this threshold the epoch is discarded from the processing (default value is 2).
 * **"Data cut-off angle"** - during the preprocessing, after the estimation of a good position of the receiver, all the observations of a satellite below this elevation are deleted from the workspace and not considered in the rest of the processing.
-* **"SNR absolute threshold"** - Signal to Noise Ratio provides a good insight on the quality of the observations registered by the receiver, in particular, it is severely affected by multi-path. When this index goes below a certain value it indicates that the observations (especially the pseudo-ranges) might be degraded, setting a threshold allows goGPS to discard these bad data.
-* **"SNR scaled threshold"** - unfortunately different trackings (e.g. GPS C1C, C1W or GLONASS C1P and C1C) and different frequency have different SNR scaling. Setting a threshold on 28dB for GLONASS C1P might be good, but the same value for C1C tends to delete too many values. For this second _"relative"_ threshold goGPS try to rescale all the SNR from different systems/frequencies/trackings to the one of C1C (or comparable) to be able to set up a unique SNR limit valid for all the observables, a value between 25-32 dB is generally perfect.
+* **"SNR absolute threshold"** - Signal to Noise Ratio provides a good insight on the quality of the observations registered by the receiver, in particular, it is severely affected by multi-path. When this index goes below a certain value it indicates that the observations (especially the pseudo-ranges) might be degraded, setting a threshold allows goGPS to discard these bad data. For more information see the function _remUnderSnrThr_ in _Receiver_Work_Space.m_.
+* **"SNR scaled threshold"** - different trackings (e.g. GPS C1C, C1W or GLONASS C1P and C1C) and different frequencies have different SNR scaling. Setting a threshold on 28dB might be good for one tracking, but the same value for another could delete too many values. goGPS try to rescale all the SNR from different systems/frequencies/trackings to the one of C1C (or comparable) to be able to set up a unique SNR limit valid for all the observables instead of setting a different one for each observable. A value between 25-32 dB is generally good. To scale the SNR a rough estimation of the pseudo-ranges noise is performed reducing the data with their synthetic version, biases are removed and the standard deviation of the residuals is computed on a moving window arc by arc. 
+Pseudo-ranges below the threshold are deleted from the receiver before the last estimation of the code-only solution in pre-processing. For more information see the function _remUnderSnrThr_ in _Receiver_Work_Space.m_. In the following figure, the level of noise of a WTZZ (Wetzel) station for GLONASS C1 is compared, C1P has lower noise but also lower SNR, its SNR is scaled to have similar values for the same level of noise of C1C.
+
+![goGPS clock re-alignment](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/SNR_Scaling.png)
+
 * **"Min arc length"** - goGPS will delete any arc smaller than this value, the number is expressed in epochs and not seconds. Remember that the ambiguity of a small arc is generally badly estimated, a reasonable value for this parameter in a 30 seconds processing is 10-12 epochs
 
 * **"Max code positioning error"** - if the pre-processing of a station returns a sigma0 (from the LS adjustment) larger than this value, the station is considered having problems, pre-processing fails and PPP or network adjustment can not be computed.
 * **"Max code observation error"** - all the pseudo-range observations having a residual from the last step of pre-processing larger than this value are deleted and a new LS adjustment is performed without them.
 
-* **"Trackings combination"** - when this flag is selected carrier-phase observations from multiple trackings of the same frequency are combined using their approximate noise levels as weights, tracking biases and cycle-slips not present on all the trackings are estimated and corrected (experimental - default "on").
+* **"Trackings combination"** - when this flag is selected carrier-phase observations from multiple trackings of the same frequency are combined using their approximate noise levels as weights, tracking biases and cycle-slips not present on all the trackings are estimated and corrected (experimental - default "on"). 
+For more details see the function _combinePhTrackings_ in _Receiver_Work_Space.m_. To estimate the noise level of each carrier-phase (_ph_) and then the weights the following algorithm is applied:
+   1. using the position computed at the end of pre-processing (code positioning) compute the synthesized pseudo-ranges (_spr_) for the satellites seen by the receiver
+   2. compute the residuals: _ph_ - _spr_
+   3. remove relative tracking biases
+   4. compute the moving variance (5 epoch window) for each tracking of the same observable (e.g. L1C L1W)
+   5. compute a cubic interpolation of the variance with respect to the elevation
+   6. compute the weight as 1 / this interpolated index
 
-* **"Clock re-alignment"** - the satellite clocks estimated by many providers have severe jumps at the end of the day. These are spanning from some centimeters to a few meters; selecting this flag goGPS will try to compensate and correct this jumps (experimental - default "off"). This effect is probably due to the independent estimation of the clock errors among different days. Here follows an example of this jump, seen as a spike in the clock drift of a satellite (expressed in meters):
+* **"Clock re-alignment"** - the satellite clocks estimated by many providers have severe jumps at the end of the day. These are spanning from some centimeters to a few meters; selecting this flag goGPS will try to compensate and correct this jumps (experimental - default "off"). This effect is probably due to the independent estimation of the clock errors among different days. For more details see the function _addClk_ in _Core_Sky.m_. Here follows an example of this jump, seen as a spike in the clock drift of a satellite (expressed in meters):
 
 
 ![goGPS clock re-alignment](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_clock_re_alignment.png)
 
 
-The effect of this flag influences the solution near the end of ephemerides' validity. In the following example using different orbit providers and processing the ZIMM (Zimmerwald) station with the PPP uncombined goGPS engine we can see how the orbit of GFZ and CNES produce larger deviation in the estimated ZTD with respect to the other solutions:
+The effect of this flag influences the solution near midnight GMT when two sets of old and new ephemeris connect. Removing this jump improves the smoothness of the orbits and thus the outlier detection phase that otherwise may find false-positive outliers. In the following example using different orbit providers and processing the ZIMM (Zimmerwald) station with the PPP uncombined goGPS engine we can see how the orbit of GFZ and CNES produce larger deviation in the estimated ZTD with respect to the other solutions:
 
 
 ![goGPS clock re-alignment off](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_u2_clock_re_alignment_off.png)
@@ -224,8 +235,14 @@ when the re-alignment flag is selected the solutions change showing the followin
 ![goGPS clock re-alignment on](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_u2_clock_re_alignment_on.png)
 
 
-solutions computed with GFZ and CNES orbits are better, while some of the others are now worse. Use this flag carefully checking case-by-case if this adjustment improves the solution.
+solutions computed with GFZ and CNES orbits improve, while some of the others are now worse. Use this flag carefully checking case-by-case if this adjustment improves the solution.
 
+The correction algorithm at the moment is very simple and works as follows:
+1. `Take 200 epochs at the left of the file change epoch, and 200 at the right`
+2. `compute std of the drift of the two subsets of data`
+3. `if the jump is greater than the standard deviation compute a correction`
+4. `(correction) perform a linear interpolation of the two subsets predicting one epoch of the clock from the two sides and offset the right side to minimize the jump`
+An offset in a satellite clock in a network solution causes no problems, while in PPP might influence the ambiguity estimation of an arc, this correction is still experimental and needs additional investigations to be applied safely. 
 
 ### Tab Processing
 ![goGPS Processing](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Processing.png)
