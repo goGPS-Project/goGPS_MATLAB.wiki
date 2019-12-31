@@ -112,7 +112,7 @@ Below the button follows the list of all the local paths of the resources.
   - ${DOY}     _3 char GPS day of the year_
   - ${S}       _1 char session_
 
-* **"Antenna (ATX) filename"** - here the user has to set the path that points to the antenna file (usually the last IGS file available). This file contains information about Phase Center Offsets (PCOs) and Phase Center Variations (PCVs) of the antennas of the satellites and of the receivers. It is a mandatory file, without it, the error in computing a solution can be extremely high. When the antenna for a certain receiver is not found with the proper radome the "NONE" radome is used instead. If no information about a frequency is found the data corresponding to the closest frequency will be used. If no information about a constellation is found the data corresponding to GPS with the closest frequency will be used. **Note:** additional antenna files (in ANTEX format) with custom values can be passed to goGPS, to load them they must be saved into a folder contained in the home of the project you are running, this folder is `<prj_home>/station/ATX/custom/`, the file can have any name but its extension must be `.ATX`.
+* **"Antenna (ATX) filename"** - here the user has to set the path that points to the antenna file (usually the last IGS file available). This file contains information about Phase Center Offsets (PCOs) and Phase Center Variations (PCVs) of the antennas of the satellites and the receivers. It is a mandatory file, without it, the error in computing a solution can be extremely high. When the antenna for a certain receiver is not found with the proper radome the "NONE" radome is used instead. If no information about a frequency is found the data corresponding to the closest frequency will be used. If no information about a constellation is found the data corresponding to GPS with the closest frequency will be used. **Note:** additional antenna files (in ANTEX format) with custom values can be passed to goGPS, to load them they must be saved into a folder contained in the home of the project you are running, this folder is `<prj_home>/station/ATX/custom/`, the file can have any name but its extension must be `.ATX`.
 * **"Geoid local path"** - in this line the user has to set the location of the geoid grid file (in MATLAB .mat format) used to compute orthometric heights, note that passing a grid of a quasigeoid in here will lead to use normal heights (look at [Vanicek et al 2012](https://www2.unb.ca/gge/Personnel/Vanicek/Vanicek-et-al_CGG-42-1_PROOF.pdf) for more info). For 99.9% of the processing, the included goGPS grid of EGM2008 is more than enough; when a point does not fall on the exact knot of the grid a bilinear (or cubic) interpolation is performed.
 * **"CRX path"** - this is the path to the folder containing CRX files (satellite problem file), these are automatically downloaded from the CODE FTP server, they contain useful information on the status of the satellites (maneuvers, outage, and other unusual behaviors).
 * **"Eph local dir"** - orbits ephemerides are loaded from their standard exchange format SP3, this is the location of storage of them, the name of the orbit is automatically generated depending on the selected "center orbit type". The orbits are automatically downloaded in the right location by goGPS but it is possible to put them manually in their local location.
@@ -210,12 +210,12 @@ Pseudo-ranges below the threshold are deleted from the receiver before the last 
 
 * **"Trackings combination"** - when this flag is selected carrier-phase observations from multiple trackings of the same frequency are combined using their approximate noise levels as weights, tracking biases and cycle-slips not present on all the trackings are estimated and corrected (experimental - default "on"). 
 For more details see the function _combinePhTrackings_ in _Receiver_Work_Space.m_. To estimate the noise level of each carrier-phase (_ph_) and then the weights the following algorithm is applied:
-   1. using the position computed at the end of pre-processing (code positioning) compute the synthesized pseudo-ranges (_spr_) for the satellites seen by the receiver
-   2. compute the residuals: _ph_ - _spr_
-   3. remove relative tracking biases
-   4. compute the moving variance (5 epoch window) for each tracking of the same observable (e.g. L1C L1W)
-   5. compute a cubic interpolation of the variance with respect to the elevation
-   6. compute the weight as 1 / this interpolated index
+   1. `using the position computed at the end of pre-processing (code positioning) compute the synthesized pseudo-ranges (_spr_) for the satellites seen by the receiver`
+   2. `compute the residuals: _ph_ - _spr_`
+   3. `remove relative tracking biases`
+   4. `compute the moving variance (5 epoch window) for each tracking of the same observable (e.g. L1C L1W)`
+   5. `compute a cubic interpolation of the variance with respect to the elevation`
+   6. `compute the weight as 1 / this interpolated index`
 
 * **"Clock re-alignment"** - the satellite clocks estimated by many providers have severe jumps at the end of the day. These are spanning from some centimeters to a few meters; selecting this flag goGPS will try to compensate and correct this jumps (experimental - default "off"). This effect is probably due to the independent estimation of the clock errors among different days. For more details see the function _addClk_ in _Core_Sky.m_. Here follows an example of this jump, seen as a spike in the clock drift of a satellite (expressed in meters):
 
@@ -245,6 +245,55 @@ The correction algorithm at the moment is very simple and works as follows:
 An offset in a satellite clock in a network solution causes no problems, while in PPP might influence the ambiguity estimation of an arc, this correction is still experimental and needs additional investigations to be applied safely. 
 
 ### Tab Processing
+In the processing tab, the user can manipulate the options (PPP and Network adjustment) of the processing engines and select the output to be kept in the output container object.
+
+**Coordinate estimation**
+ * **"Separate antenna center for each GNSS"** - when selected goGPS internally computes different phase antenna centers for each constellation
+ * **"Additional coordinates rates"** - this function at the moment is used mostly for debugging, it allows to compute up to 3 separate coordinates sets at a different rate. To view their computed values you need to access directly to the object `GNSS_Station`, at the end of execution they will be in `rec(rec_number).work.add_coo` (for the last computed work-space) and `rec(rec_number).out.add_coo` (for the complete series of outputs)
+
+**Generic Options**
+ * **""** - 
+ * **""** - 
+ * **""** - 
+
+**PPP only Options** 
+ * **""** - 
+ * **""** - 
+ * **""** - 
+
+**Network only Options** 
+ * **""** - 
+ * **""** - 
+
+**PPP corrections** 
+ * **""** - 
+ * **""** - 
+ * **""** - 
+ * **""** - 
+ * **""** - 
+ * **""** - 
+ * **""** - 
+ * **""** - 
+ * **""** - 
+
+**Results to store** 
+ * **""** - 
+ * **""** - 
+ * **""** - 
+ * **""** - 
+ * **""** - 
+ * **""** - 
+ * **""** - 
+ * **""** - 
+ * **""** - 
+ * **""** - 
+ * **""** - 
+ * **""** - 
+ * **""** - 
+ * **""** - 
+ * **""** - 
+ * **""** - 
+
 ![goGPS Processing](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Processing.png)
 
 ### Tab Atmosphere
