@@ -262,7 +262,16 @@ In the processing tab, the user can manipulate the options (PPP and Network adju
 
 **PPP only Options** 
 These options are dedicated to the Precise Point Positioning adjustment.
- * **"PPP Snooping / Reweight"** - 
+ * **"PPP Snooping / Reweight"** - This pop-up menu allow the user to chose different types of outlier rejection / data re-wight. The list of methods currently available is:
+   - **1 - none**
+   - **2 - re-weight Huber** see Table2 in (Gökalp et al, 2008 - _Evaluation of Different Outlier Detection Methods for GPS Networks_)[https://www.mdpi.com/1424-8220/8/11/7344/pdf] is applied on all the observations having residuals greater than a threshold level, set to be 2 * std(residuals)
+   - **3 - re-weight Huber (no threshold)** Huber M-estimator applied on all the residuals
+   - **4 - re-weight Danish**  see Table2 in (Gökalp et al, 2008 - _Evaluation of Different Outlier Detection Methods for GPS Networks_)[https://www.mdpi.com/1424-8220/8/11/7344/pdf]  is applied on all the observations having residuals greater than a threshold level, set to be 2 * std(residuals)
+   - **5 - re-weight DanishWM** Modified Danish M-estimator,  is applied on all the observations having residuals greater than a threshold level, set to be 2 * std(residuals)
+   - **6 - re-weight Tukey** see Table2 in (Gökalp et al, 2008 - _Evaluation of Different Outlier Detection Methods for GPS Networks_)[https://www.mdpi.com/1424-8220/8/11/7344/pdf]  is applied on all the observations having residuals greater than a threshold level, set to be 2 * std(residuals)
+   - **7 - simple snooping** all the observations having residuals greater than 2.5 * std(residuals) are removed from the adjustment
+   - **8 - smart snooping** it's a method based on two threshold levels, the first one trigger the removal of the observations, that follow the arc until its residuals re-enter below the second threshold (e.g. detection on 6 sigma0, removal of data till their residuals are below 2.5 sigma0).
+   - **9 - smart snooping + arc trim** 
  * **"PPP Try to fix Ambiguity (Experimental)"** - when this flag is enabled the PPP engine will try to fix ambiguities, note that this option at the moment works only with CNES orbits (they provide BIASes), receivers with precise code, and the combined engine.
  * **"Enable PPP for receivers containing only a single frequency"** - by default goGPS does not compute any PPP solutions for single frequency receivers due to the high ionospheric errors that might be introduced. In some cases, the ionospheric delay is removed from the observations by interpolation or models and the user might want to re-enable the PPP processing.
 
