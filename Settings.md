@@ -244,6 +244,19 @@ The correction algorithm at the moment is very simple and works as follows:
 4. `(correction) perform a linear interpolation of the two subsets predicting one epoch of the clock from the two sides and offset the right side to minimize the jump`
 An offset in a satellite clock in a network solution causes no problems, while in PPP might influence the ambiguity estimation of an arc, this correction is still experimental and needs additional investigations to be applied safely. 
 
+**PPP corrections** 
+This panel allows applying all the corrections needed for a Precise Point Positioning. All the corrections are applied at the end of the pre-processing phase, using fixed coordinates. Although all these corrections are not necessary for a network adjustment, applying them allows a better outlier detection. Among all the available corrections "Atmospheric Loading" and "High Order Ionosphere" are the ones with a lesser impact and can be disabled safely. 
+This is the list of corrections that can be computed along the satellite-receiver line-of-sight and applied to the observations:
+ * **"Receiver PCO/PCV"** - Phase center offsets and variations 
+ * **"Solid Earth Tide"** - Solid Earth tide correction terms 
+ * **"Pole Earth Tide"** - Ocean loading correction terms
+ * **"Phase Wind Up"** - 
+ * **"Shaphiro Delay"** - 
+ * **"Ocean Loading"** - 
+ * **"Athmospheric Loading"** - 
+ * **"High Order Ionosphere"** - 
+ * **"Use a-priori Iono Model"** - 
+
 ### Tab Processing
 In the processing tab, the user can manipulate the options (PPP and Network adjustment) of the processing engines and select the output to be kept in the output container object.
 
@@ -263,7 +276,7 @@ In the processing tab, the user can manipulate the options (PPP and Network adju
 **PPP only Options** 
 These options are dedicated to the Precise Point Positioning adjustment.
  * **"PPP Snooping / Reweight"** - This pop-up menu allow the user to chose different types of outlier rejection / data re-wight. The list of methods currently available is:
-   - **1 - none**
+   - **1 - none** perform neither snooping nor reweight
    - **2 - re-weight Huber** see Table2 in [Gökalp et al, 2008 - _Evaluation of Different Outlier Detection Methods for GPS Networks_](https://www.mdpi.com/1424-8220/8/11/7344/pdf) is applied on all the observations having residuals greater than a threshold level, set to be 2 * std(residuals)
    - **3 - re-weight Huber (no threshold)** Huber M-estimator applied on all the residuals
    - **4 - re-weight Danish**  see Table2 in [Gökalp et al, 2008 - _Evaluation of Different Outlier Detection Methods for GPS Networks_](https://www.mdpi.com/1424-8220/8/11/7344/pdf)  is applied on all the observations having residuals greater than a threshold level, set to be 2 * std(residuals)
@@ -276,20 +289,19 @@ These options are dedicated to the Precise Point Positioning adjustment.
  * **"Enable PPP for receivers containing only a single frequency"** - by default goGPS does not compute any PPP solutions for single frequency receivers due to the high ionospheric errors that might be introduced. In some cases, the ionospheric delay is removed from the observations by interpolation or models and the user might want to re-enable the PPP processing.
 
 **Network only Options** 
-These options are dedicated to the NETWORK adjustment.
- * **"NET Snooping / Reweight"** - 
- * **"NET fixing approach"** - select the 
-
-**PPP corrections** 
- * **"Receiver PCO//PPCV"** - 
- * **"Solid Earth Tide"** - 
- * **"Pole Earth Tide"** - 
- * **"Phase Wind Up"** - 
- * **"Shaphiro Delay"** - 
- * **"Ocean Loading"** - 
- * **"Athmospheric Loading"** - 
- * **"High Order Ionosphere"** - 
- * **"Use a-priori Iono Model"** - 
+These options are dedicated to NETWORK adjustment.
+ * **"NET Snooping / Reweight"** - Network snooping and reweight have not been fully implemented. A different strategy is applied here: the uncombined engine just disregard all the observations set above the limit for maximum phase and code residuals in the generic options (see `Network.adjustNew` for more details); the combined approach instead have three options:
+   - **1 - none** perform neither snooping nor reweight
+   - **2 - simple 4 loops** - this procedure removes outliers iteratively on residuals. At first, try to remove the worse data till the solution (in maximum 4 iterations) converges to a final adjustment (see `Network.adjust` for more details)
+   - **3 - 4 loops + remove bad satellites** In addition to the previous approach, goGPS remove "bad" satellites, i.e. all the observations having residuals not having zero mean (see `Network.adjust` for more details)
+ * **"NET fixing approach"** - select the fixing approach to be used (remember that to use lambda3 you need to have requested the code for applying it), the current options are:
+   - **1 - none**
+   - **2 - lambda3 search and shrink**
+   - **3 - lambda3 integer bootstrapping**
+   - **4 - lambda partial**
+   - **5 - bayesian**
+   - **6 - bayesian best integer equivariant**
+   - **7 - sequential best integer equivariant**
 
 **Results to store** 
  * **"Dt (clock errors)"** - 
