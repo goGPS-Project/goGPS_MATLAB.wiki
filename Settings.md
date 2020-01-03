@@ -191,7 +191,7 @@ In this tab, the user can select the data to be processed, set some thresholds f
 ![goGPS Pre-Processing](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_PrePro.png)
 * **"Constellation Selection"** - this panel allows to activate and de-activate some satellite systems / frequencies. **Note:** 
    1. the user needs to select the proper orbits for the enabled constellations (e.g. use MGEX orbits when various systems are selected);
-   2. when processing with the combined engine only the best frequencies are used for creating a iono-free combination;
+   2. when processing with the combined engine only the best frequencies are used for creating an iono-free combination;
    3. be aware that due to the inter-frequency clock bias with L5 not automatically handled by goGPS, selecting GPS L5 may produce bad results;
    4. to use more than two frequency at a time the uncombined engine must be used for the processing;
    5. if a frequency/constellation is not present in a receiver goGPS should be able with the remaining observables.
@@ -254,7 +254,7 @@ The list of corrections that can be applied to the GNSS observations are:
  * **"Shapiro Delay"** - relativistic effect (less than 2 cm).
  * **"Ocean Loading"** - due to ocean tides deformations of the seafloor and a surface displacement of adjacent land (few centimeters).
  * **"Atmospheric Loading"** - this effect is due to the variation of the atmospheric pressure.
- * **"High Order Ionosphere"** - effect due to the second, and third order due to the signal passing through the ionosphere.
+ * **"High Order Ionosphere"** - effect due to the second, and third-order due to the signal passing through the ionosphere.
  * **"Use a-priori Iono Model"** - effect of ionosphere computed with a model (selected in the tab Atmosphere), this is very useful in case of ionospheric interpolation.
 
 ### Tab Processing
@@ -304,14 +304,14 @@ These options are dedicated to NETWORK adjustment.
    - **7 - sequential best integer equivariant**
 
 **Results to store** 
-goGPS is object oriented, every receiver is considered a unique GNSS_Station, internally the software stores data in two objects: _work_, and _out_. _Work_ is an object of class Receiver_Work_Space and contains the observations and everything is needed for the computation of the results of a single session, _out_ is an object of class Receiver_Output and collects the output of a receiver for all the sessions. The results stored in the _work_ object are pushed to _out_ only when the `PUSHOUT` command is issued. The following flags select the output to be kept. **Note:** the data stored in _out_ can take a lot of RAM space, this is the reason of the possibility of selecting what must be kept.
+goGPS is object-oriented, every receiver is considered a unique GNSS_Station, internally the software stores data in two objects: _work_, and _out_. _Work_ is an object of class Receiver_Work_Space and contains the observations and everything is needed for the computation of the results of a single session, _out_ is an object of class Receiver_Output and collects the output of a receiver for all the sessions. The results stored in the _work_ object are pushed to _out_ only when the `PUSHOUT` command is issued. The following flags select the output to be kept. **Note:** the data stored in _out_ can take a lot of RAM space, this is the reason for the possibility of selecting what must be kept.
  * **"Dt (clock errors)"** - Clock Errors
  * **"PWV"** - Precipitable Water Vapour
  * **"ZWD"** - Zenith Wet Delay
  * **"ZTD"** - Zenith Total Delay
  * **"Tropo Gradients"** - Tropospheric gradients (North, East)
- * **"A-priori tropo"** - A-priori tropospheric delay as compputed from the model
- * **"P / T / H"** - Ppressure / Temperature / Humidity
+ * **"A-priori tropo"** - A-priori tropospheric delay as computed from the model
+ * **"P / T / H"** - Pressure / Temperature / Humidity
  * **"Outliers / CS"** - Outliers and Cycle slips (per satellite to keep them small)
  * **"Quality (SNR)"** - This is an index that might be improved in the future (per satellite to keep them small), at the moment it is storing just SNR
  * **"Number of Sat. per Epoch"** - Number of satellites used per epoch (and by constellation) 
