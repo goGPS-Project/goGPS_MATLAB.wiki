@@ -245,16 +245,17 @@ The correction algorithm at the moment is very simple and works as follows:
 An offset in a satellite clock in a network solution causes no problems, while in PPP might influence the ambiguity estimation of an arc, this correction is still experimental and needs additional investigations to be applied safely. 
 
 **PPP corrections** 
-This panel allows to apply all the corrections needed for a Precise Point Positioning. All the corrections are applied at the end of the pre-processing phase, using fixed coordinates. Altough all these corrections are not necessary for a network adjustment, applying them allows a better outlier detection. Among all the available corrections "Athmospheric Loading" and "High Order Ionosphere" are the one with a lesser inpact and can be disabled safely. 
- * **"Receiver PCO/PCV"** - Apply phase center offsets and variations 
- * **"Solid Earth Tide"** - Compute and apply the solid Earth tide correction terms (along the satellite-receiver line-of-sight)
- * **"Pole Earth Tide"** - 
- * **"Phase Wind Up"** - 
- * **"Shaphiro Delay"** - 
- * **"Ocean Loading"** - 
- * **"Athmospheric Loading"** - 
- * **"High Order Ionosphere"** - 
- * **"Use a-priori Iono Model"** - 
+This panel allows applying all the corrections needed for a Precise Point Positioning. All the corrections are applied at the end of the pre-processing phase, using fixed coordinates. Although all these corrections are not necessary for a network adjustment, applying them allows a better outlier detection. Among all the available corrections "Atmospheric Loading" and "High Order Ionosphere" are the ones with a lesser impact and can be disabled safely. 
+The list of corrections that can be applied to the GNSS observations are:
+ * **"Receiver PCO/PCV"** - phase center offsets and variations, the magnitude of this effect depends on the antenna type
+ * **"Solid Earth Tide"** - tides due to Earth's crust movements (tens of centimeter).
+ * **"Pole Earth Tide"** - tides due to the wobbling of the Earth rotation axis (up to 2.5 cm vertical - 0.7 cm horizontal).
+ * **"Phase Wind Up"** - effect only phases due to the electromagnetic nature of circularly polarised waves, it depends on the relative orientation of satellite and receiver antennas (some centimeters).
+ * **"Shapiro Delay"** - relativistic effect (less than 2 cm).
+ * **"Ocean Loading"** - due to ocean tides deformations of the seafloor and a surface displacement of adjacent land (few centimeters).
+ * **"Atmospheric Loading"** - this effect is due to the variation of the atmospheric pressure.
+ * **"High Order Ionosphere"** - effect due to the second, and third order due to the signal passing through the ionosphere.
+ * **"Use a-priori Iono Model"** - effect of ionosphere computed with a model (selected in the tab Atmosphere), this is very useful in case of ionospheric interpolation.
 
 ### Tab Processing
 In the processing tab, the user can manipulate the options (PPP and Network adjustment) of the processing engines and select the output to be kept in the output container object.
