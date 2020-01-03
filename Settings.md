@@ -245,11 +245,10 @@ The correction algorithm at the moment is very simple and works as follows:
 An offset in a satellite clock in a network solution causes no problems, while in PPP might influence the ambiguity estimation of an arc, this correction is still experimental and needs additional investigations to be applied safely. 
 
 **PPP corrections** 
-This panel allows applying all the corrections needed for a Precise Point Positioning. All the corrections are applied at the end of the pre-processing phase, using fixed coordinates. Although all these corrections are not necessary for a network adjustment, applying them allows a better outlier detection. Among all the available corrections "Atmospheric Loading" and "High Order Ionosphere" are the ones with a lesser impact and can be disabled safely. 
-This is the list of corrections that can be computed along the satellite-receiver line-of-sight and applied to the observations:
- * **"Receiver PCO/PCV"** - Phase center offsets and variations 
- * **"Solid Earth Tide"** - Solid Earth tide correction terms 
- * **"Pole Earth Tide"** - Ocean loading correction terms
+This panel allows to apply all the corrections needed for a Precise Point Positioning. All the corrections are applied at the end of the pre-processing phase, using fixed coordinates. Altough all these corrections are not necessary for a network adjustment, applying them allows a better outlier detection. Among all the available corrections "Athmospheric Loading" and "High Order Ionosphere" are the one with a lesser inpact and can be disabled safely. 
+ * **"Receiver PCO/PCV"** - Apply phase center offsets and variations 
+ * **"Solid Earth Tide"** - Compute and apply the solid Earth tide correction terms (along the satellite-receiver line-of-sight)
+ * **"Pole Earth Tide"** - 
  * **"Phase Wind Up"** - 
  * **"Shaphiro Delay"** - 
  * **"Ocean Loading"** - 
