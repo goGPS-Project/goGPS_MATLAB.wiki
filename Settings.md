@@ -304,21 +304,22 @@ These options are dedicated to NETWORK adjustment.
    - **7 - sequential best integer equivariant**
 
 **Results to store** 
- * **"Dt (clock errors)"** - 
- * **"PWV"** - 
- * **"ZWD"** - 
- * **"ZTD"** - 
- * **"Tropo Gradients"** - 
- * **"A-priori tropo"** - 
- * **"P / T / H"** - 
- * **"Outliers / CS"** - 
- * **"Quality (SNR)"** - 
- * **"Number of Sat. per Epoch"** - 
- * **"Azimuth / Elevation"** - 
- * **"Combined Residuals"** - 
- * **"Uncombined Code Res."** - 
- * **"Uncombined Phase Res."** - 
- * **"Mapping functions"** - 
+goGPS is object oriented, every receiver is considered a unique GNSS_Station, internally the software stores data in two objects: _work_, and _out_. _Work_ is an object of class Receiver_Work_Space and contains the observations and everything is needed for the computation of the results of a single session, _out_ is an object of class Receiver_Output and collects the output of a receiver for all the sessions. The results stored in the _work_ object are pushed to _out_ only when the `PUSHOUT` command is issued. The following flags select the output to be kept. **Note:** the data stored in _out_ can take a lot of RAM space, this is the reason of the possibility of selecting what must be kept.
+ * **"Dt (clock errors)"** - Clock Errors
+ * **"PWV"** - Precipitable Water Vapour
+ * **"ZWD"** - Zenith Wet Delay
+ * **"ZTD"** - Zenith Total Delay
+ * **"Tropo Gradients"** - Tropospheric gradients (North, East)
+ * **"A-priori tropo"** - A-priori tropospheric delay as compputed from the model
+ * **"P / T / H"** - Ppressure / Temperature / Humidity
+ * **"Outliers / CS"** - Outliers and Cycle slips (per satellite to keep them small)
+ * **"Quality (SNR)"** - This is an index that might be improved in the future (per satellite to keep them small), at the moment it is storing just SNR
+ * **"Number of Sat. per Epoch"** - Number of satellites used per epoch (and by constellation) 
+ * **"Azimuth / Elevation"** - Azimuth and Elevation of all the satellites in view
+ * **"Combined Residuals"** - Residuals of the processing (one per satellite)
+ * **"Uncombined Code Res."** - Residuals of the processing for pseudo-range observations (one per observables)
+ * **"Uncombined Phase Res."** - Residuals of the processing for carrier-phase observations (one per observables)
+ * **"Mapping functions"** - Mapping function of the troposphere (one per satellite)
 
 ### Tab Atmosphere
 ![goGPS Atmosphere](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Atmosphere.png)
