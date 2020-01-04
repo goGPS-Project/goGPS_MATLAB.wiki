@@ -322,7 +322,32 @@ goGPS is object-oriented, every receiver is considered a unique GNSS_Station, in
  * **"Mapping functions"** - Mapping function of the troposphere (one per satellite)
 
 ### Tab Atmosphere
+This tab is used to select the options for better management of the atmospheric effects.  
+
 ![goGPS Atmosphere](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Atmosphere.png)
+
+**Ionosphere options**
+ * **Ionosphere Management** - 
+ * **Ionosphere a-priori Model** - 
+
+**Tropospheric options**
+ * **Estimate ZTD** - 
+ * **Estimate ZTD gradients** - 
+ * **Absolute tropo in network** - 
+ * **Mapping function** - 
+ * **A-priori zenith delay** - 
+ * **Meteo Data** - 
+ * **MET files** - 
+
+**Advanced regularization options**
+ * **Clock regularization** -
+
+**ZTD (and gradients) estimation**
+ * **Absolute regularization** -
+ * **First derivate regularization** -
+ * **Spline rate** -
+ * Order of the spline** - 
+
 
 ## Bottom Bar
 In the bottom bar, there are the buttons to load and save the current settings and the full path of the current `.ini` file in use.
