@@ -80,7 +80,7 @@ The Resource tab contains all the settings defining the kind of orbits that need
 In this tab many commands and fields are present, the first information that can be seen here is the location of the remote_resources.ini file that can be found at the top of the tab. This **resource file** contains all the information needed to find and download a goGPS resource (e.g. orbits, clock errors, Vienna Mapping Functions), together with their names. Generally, this file must never be changed, a more detailed guide on about file will be added to this wiki.
 To use orbits or other resources from a center not available in the list of goGPS centers the remote_resource.ini file must be modified manually (if you have a center to suggest and want it to be added to the remote_resource file open a ticket in GitHub and we will add it as soon as we can).
 
-List of commands/fields
+List of commands/fields:
 * **"Allow automatic download [...]"** - this command is a flag, if enabled it allows goGPS to search for the resources it needs online (always recommended)
 * **Center** pop-up list -  this control allow the select the kind of resources/provider to be used, the main centers are already available in goGPS: IGS, EMR, ESOC, JAXA, CODE, ... at the left of the command, the list of supported constellations is reported for the active choice. E.g. selecting JAXA the supported constellations are "GRJ", each letter represents a constellation:
    - G GPS (US)
@@ -244,8 +244,7 @@ The correction algorithm at the moment is very simple and works as follows:
 4. `(correction) perform a linear interpolation of the two subsets predicting one epoch of the clock from the two sides and offset the right side to minimize the jump`
 An offset in a satellite clock in a network solution causes no problems, while in PPP might influence the ambiguity estimation of an arc, this correction is still experimental and needs additional investigations to be applied safely. 
 
-**PPP corrections** 
-This panel allows applying all the corrections needed for a Precise Point Positioning. All the corrections are applied at the end of the pre-processing phase, using fixed coordinates. Although all these corrections are not necessary for a network adjustment, applying them allows a better outlier detection. Among all the available corrections "Atmospheric Loading" and "High Order Ionosphere" are the ones with a lesser impact and can be disabled safely. 
+**PPP corrections** - This panel allows applying all the corrections needed for a Precise Point Positioning. All the corrections are applied at the end of the pre-processing phase, using fixed coordinates. Although all these corrections are not necessary for a network adjustment, applying them allows a better outlier detection. Among all the available corrections "Atmospheric Loading" and "High Order Ionosphere" are the ones with a lesser impact and can be disabled safely. 
 The list of corrections that can be applied to the GNSS observations are:
  * **"Receiver PCO/PCV"** - phase center offsets and variations, the magnitude of this effect depends on the antenna type
  * **"Solid Earth Tide"** - tides due to Earth's crust movements (tens of centimeter).
@@ -326,28 +325,44 @@ This tab is used to select the options for better management of the atmospheric 
 
 ![goGPS Atmosphere](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Atmosphere.png)
 
+There are 3 main panels in this tab: one for the management of the ionosphere, one for the management of the troposphere and one for the regularization values to be used in the estimation of the tropospheric parameters.
+
 **Ionosphere options**
- * **Ionosphere Management** - 
- * **Ionosphere a-priori Model** - 
+ * **Ionosphere Management** - here it is possible to select the kind of management for the iono, these options are valid only when using the combined engine
+   - **1 - Iono-free** - when selected goGPS uses the iono-free combination to process dual-frequency data.
+   - **2 - Smooth GF** - when selected goGPS will use the geometry-free combination pf L1 and L2 (only these two) to compute a smooth ionospheric delay that will be removed from the observations. This is similar to using an iono-free approach but with a slightly smoother final result.
+   - **3 - External-model** - when this option is selected (or only one frequency is logged by the receiver) no combinations are used, an a-priori external model should be applied (see tab pre-processing) to have reasonable results
+ * **Ionosphere a-priori Model** - in this pop-up menu the user can select the type of a-priori model to remove from the observations. A good model helps the outlier-detection and pre-processing phase. The available options are:
+  - **1 - none**
+  - **2 - Klobuchar** - standard Klobuchar model, it requires ionospheric parameters that are usually read from broadcast orbits (goGPS can automatically fetch them)
+  - **3 - IONEX** - this is the most precise model that can be applied, it is read from IONEX files, depending on the preferred type selected in the resources tab it can be a model from observed values or just a prediction.
 
 **Tropospheric options**
- * **Estimate ZTD** - 
- * **Estimate ZTD gradients** - 
- * **Absolute tropo in network** - 
- * **Mapping function** - 
- * **A-priori zenith delay** - 
- * **Meteo Data** - 
- * **MET files** - 
+ * **Estimate ZTD** - when this flag is selected the Zenit Total Delay is estimated during the step of processing, it may be useful to disable this option executing a network adjustment of very short baselines.
+ * **Estimate ZTD gradients** - this option enables the computation of north and east tropospheric gradients.
+ * **Absolute tropo in network** - activating this flag when performing a network adjustment with long base-lines the full tropospheric delay is estimated for each station.
+ * **Mapping function** - in this pop-up menu it is possible to select the tropospheric mapping function, at the moment only 3 models are available, the additional model can be implemented into _Receiver_Work_Space.getSlantMF_.
+  - **1 GMF** - Global Mapping Function
+  - **2 VMF gridded** - Vienna Mapping Function (they are automatically downloaded when needed)
+  - **3 Neil** - Niel Mapping Function
+ * **A-priori zenith delay** - this is the a-priori model to be used for computing tropospheric delays, two options are available:
+  - **1 Saastamoinen from meteo data** - this option makes goGPS use as a-priori model Saastamoinen, the origin of the data to be used depends on the next field in the GUI
+  - **2 VMF gridded zenith delays** - these are Zenith delays coming from the Vienna gridded maps of ZTD
+ * **Meteo Data** - here the user can select the source of the meteorological data to be used:
+  - **1 Standard Atmosphere** - Standard values of Pressure (1013.25 mbar), Temperature (18 °Celsius), Humidity (50 %)
+  - **2 GPT ** -
+  - **3 MET files** -
+ * **MET files** - goGPS can use meteorological RINEX files to import temperature, pressure, and humidity from meteorological stations. It automatically interpolates the data at the right elevation and at the station positions (See Meteo_Data.getVMS for more details).
 
 **Advanced regularization options**
- * **Clock regularization** -
+ The regularization of the tropospheric parameters plays a very important factor in their estimation. goGPS is very flexible and many parameters can be tweaked:
+ * **Clock regularization** - this is a critical parameter, usually it must not be changed, is set to a very high value meaning basically no regularization. (lower value means higher regularization).
 
-**ZTD (and gradients) estimation**
- * **Absolute regularization** -
- * **First derivate regularization** -
- * **Spline rate** -
- * Order of the spline** - 
-
+**ZTD (and gradients) estimation** - all the options available for the estimation of ZTD are duplicated for ZTD gradients.
+ * **Absolute regularization** - this parameter is rarely changed, a strong regularization causes goGPS to estimate a smaller correction to the a-priori value.
+ * **First derivate regularization** - a regularization on the first derivate means to limit the speed of variation of ZTD, a smaller value causes a smoother ZTD estimation.
+ * **Spline rate** - goGPS usually estimate an epoch by epoch ZTD but this rapidly increases the size of the normal equations matrix; when processing big networks it might be useful to speed-up the computations by using splines. 
+ * **Order of the spline** - goGPS is able to use linear or cubic spline for computing ZTD; when "none" is selected the software will compute an epoch by epoch solution.
 
 ## Bottom Bar
-In the bottom bar, there are the buttons to load and save the current settings and the full path of the current `.ini` file in use.
+In the bottom bar, the user can find buttons to load and save the current settings and the full path of the current `.ini` file in use.
