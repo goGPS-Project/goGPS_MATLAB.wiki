@@ -333,26 +333,26 @@ There are 3 main panels in this tab: one for the management of the ionosphere, o
    - **2 - Smooth GF** - when selected goGPS will use the geometry-free combination pf L1 and L2 (only these two) to compute a smooth ionospheric delay that will be removed from the observations. This is similar to using an iono-free approach but with a slightly smoother final result.
    - **3 - External-model** - when this option is selected (or only one frequency is logged by the receiver) no combinations are used, an a-priori external model should be applied (see tab pre-processing) to have reasonable results
  * **Ionosphere a-priori Model** - in this pop-up menu the user can select the type of a-priori model to remove from the observations. A good model helps the outlier-detection and pre-processing phase. The available options are:
-  - **1 - none**
-  - **2 - Klobuchar** - standard Klobuchar model, it requires ionospheric parameters that are usually read from broadcast orbits (goGPS can automatically fetch them)
-  - **3 - IONEX** - this is the most precise model that can be applied, it is read from IONEX files, depending on the preferred type selected in the resources tab it can be a model from observed values or just a prediction.
+   - **1 - none**
+   - **2 - Klobuchar** - standard Klobuchar model, it requires ionospheric parameters that are usually read from broadcast orbits (goGPS can automatically fetch them)
+   - **3 - IONEX** - this is the most precise model that can be applied, it is read from IONEX files, depending on the preferred type selected in the resources tab it can be a model from observed values or just a prediction.
 
 **Tropospheric options**
  * **Estimate ZTD** - when this flag is selected the Zenit Total Delay is estimated during the step of processing, it may be useful to disable this option executing a network adjustment of very short baselines.
  * **Estimate ZTD gradients** - this option enables the computation of north and east tropospheric gradients.
  * **Absolute tropo in network** - activating this flag when performing a network adjustment with long base-lines the full tropospheric delay is estimated for each station.
  * **Mapping function** - in this pop-up menu it is possible to select the tropospheric mapping function, at the moment only 3 models are available, the additional model can be implemented into _Receiver_Work_Space.getSlantMF_.
-  - **1 GMF** - Global Mapping Function
-  - **2 VMF gridded** - Vienna Mapping Function (they are automatically downloaded when needed)
-  - **3 Neil** - Niel Mapping Function
+   - **1 GMF** - Global Mapping Function
+   - **2 VMF gridded** - Vienna Mapping Function (they are automatically downloaded when needed)
+   - **3 Neil** - Niel Mapping Function
  * **A-priori zenith delay** - this is the a-priori model to be used for computing tropospheric delays, two options are available:
-  - **1 Saastamoinen from meteo data** - this option makes goGPS use as a-priori model Saastamoinen, the origin of the data to be used depends on the next field in the GUI
-  - **2 VMF gridded zenith delays** - these are Zenith delays coming from the Vienna gridded maps of ZTD
+   - **1 Saastamoinen from meteo data** - this option makes goGPS use as a-priori model Saastamoinen, the origin of the data to be used depends on the next field in the GUI
+   - **2 VMF gridded zenith delays** - these are Zenith delays coming from the Vienna gridded maps of ZTD
  * **Meteo Data** - here the user can select the source of the meteorological data to be used:
-  - **1 Standard Atmosphere** - Standard values of Pressure (1013.25 mbar), Temperature (18 °Celsius), Humidity (50 %)
-  - **2 GPT ** -
-  - **3 MET files** -
- * **MET files** - goGPS can use meteorological RINEX files to import temperature, pressure, and humidity from meteorological stations. It automatically interpolates the data at the right elevation and at the station positions (See Meteo_Data.getVMS for more details).
+   - **1 Standard Atmosphere** - Standard values of Pressure (1013.25 mbar), Temperature (18 °Celsius), Humidity (50 %)
+   - **2 GPT** -
+   - **3 MET files** - use the Meteorological RINEX specified in the following fields.
+ * **MET files** - goGPS can use meteorological RINEX files to import temperature, pressure, and humidity from meteorological stations. It automatically interpolates the data at the right elevation and at the station positions (See Meteo_Data.getVMS for more details). The syntax for these files are like  
 
 **Advanced regularization options**
  The regularization of the tropospheric parameters plays a very important factor in their estimation. goGPS is very flexible and many parameters can be tweaked:
