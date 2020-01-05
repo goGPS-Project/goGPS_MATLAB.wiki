@@ -1,9 +1,12 @@
 # goGPS command language
 goGPS have been designed to be flexible and expandable. To allow different types of processing and complex operations a pseudo-language have been created. It allows sequential and parallel operations. On this page, the meaning of all the commands can be found. For a short Help on all the commands available type `goHelpCommands` in MATLAB command window.
 ![goGPS Language Help](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_LanguageHelp.png)
+
+## Receiver data organization
 To be able to understand how goGPS works it is necessary to make a brief recap on the internal organization of the data. goGPS is object-oriented, every receiver is considered a unique _GNSS_Station_, internally the software stores data in two objects: _work_, and _out_. _Work_ is an object of class Receiver_Work_Space and contains the observations and everything is needed for the computation of the results of a single session, _out_ is an object of class Receiver_Output and collects the output of a receiver for all the sessions. The results stored in the _work_ object are pushed to _out_ only when the `PUSHOUT` command is issued. The following flags select the output to be kept. **Note:** the data stored in _out_ can take a lot of RAM space, this is the reason for the possibility of selecting what must be kept.
 
-The goGPS language uses a basic fixed structure to perform commands: an external `FOR` loop running on the sessions to process, and optionally internal loops on the receivers to process. 
+## Minimal script
+The goGPS language uses a basic fixed structure to perform commands: an external `FOR` loop running on the sessions to process, and optionally internal loops on the receivers to process. Without a session loop, goGPS cannot basically do anything, this loop initializes the receiver work-spaces and prepares the needed resources (e.g. load orbits).
 
 A basic example structure is the following:
 
@@ -40,4 +43,41 @@ As for the sessions, the user can apply the same numbering convention of the ses
  * **`T10:END`** the keyword `END` or `E` indicates the last receiver. 
 
 Combinations of the above are possible: e.g. **`T1:3,6,24:2:30`** will select receivers 1,2,3,6,24,26,28,30.
+
+## Main commands
+The minimal commands needed for processing GNSS data are three: `LOAD`, `PREPRO`, `PPP` or optionally `NET`, knowing these plus the session loop allows processing some data.
+
+An example of PPP processing can be
+```
+FOR S*
+   LOAD T*
+   PREPRO T*
+   PPP T*
+   PUSHOUT T*
+END
+```
+
+or a Network adjustment with the first receiver used as reference:
+
+```
+FOR S*
+   LOAD T*
+   PREPRO T*
+   NET T* R1
+   PUSHOUT T*
+END
+```
+
+The [setting panels](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#gogps-settings) are used to define the main options of these parameters but some modifiers can be used in the goGPS language.
+
+Here it follows the description of each command.
+
+### LOAD
+
+### PREPRO
+
+### PPP
+
+### NET
+
 
