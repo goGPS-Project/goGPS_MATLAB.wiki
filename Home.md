@@ -28,7 +28,7 @@ Welcome to the goGPS wiki pages, here we will try to write useful information fo
       * [Atmosphere](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-atmosphere)
    * [Bottom Bar](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-bottom-bar)
 4. [Command language](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language)
-   * [Receiver data organization](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#receivers-data-organization)
+   * [Receiver data organization](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#receiver-data-organization)
    * [Minimal script](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#minimal-script)
    * [How to select sessions](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#how-to-select-sessions)
    * [How to select receivers](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#how-to-select-receivers)
