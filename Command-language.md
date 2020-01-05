@@ -3,7 +3,6 @@ goGPS have been designed to be flexible and expandable. To allow different types
 ![goGPS Language Help](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_LanguageHelp.png)
 To be able to understand how goGPS works it is necessary to make a brief recap on the internal organization of the data. goGPS is object-oriented, every receiver is considered a unique _GNSS_Station_, internally the software stores data in two objects: _work_, and _out_. _Work_ is an object of class Receiver_Work_Space and contains the observations and everything is needed for the computation of the results of a single session, _out_ is an object of class Receiver_Output and collects the output of a receiver for all the sessions. The results stored in the _work_ object are pushed to _out_ only when the `PUSHOUT` command is issued. The following flags select the output to be kept. **Note:** the data stored in _out_ can take a lot of RAM space, this is the reason for the possibility of selecting what must be kept.
 
-
 The goGPS language uses a basic fixed structure to perform commands: an external `FOR` loop running on the sessions to process, and optionally internal loops on the receivers to process. 
 
 A basic example structure is the following:
@@ -13,6 +12,32 @@ FOR S*
    <some commands>
    PUSHOUT T*
 END
+<some commands>
 ```
 
 Every `FOR` loop must be terminated with an `END`. To save the results of the processing in the out part of the receiver `PUSHOUT` is called on all the target receivers.
+
+## How to select sessions
+After the keyword `FOR` the letter S (**S**ession) follows, to indicate the number of the session(s) to process iteratively various options are given to the user:
+ * **`S*`** - the symbol `'*'` is used to indicate ALL the sessions, and will make goGPS iterate from session 1 (the first) to the last that is set to be processed;
+ * **`S1,2,5,6`** - separating numbers with the `','` symbol makes goGPS process the session in the selected order;
+ * **`S3:6`** - using the symbol `':'` it is possible to select a list of sessions, in this example, the sessions 3,4,5,6 will be processed;
+ * **`S1:7:30`** - similarly to the previous case, like in MATLAB syntax it is possible to provide a _step_ to generate the list of sessions to be processed, in this example, the sessions 1,8,22,29 will be processed;
+ * **`S10:END`** the  keyword `END` or `E` indicates the last session.
+
+Combinations of the above are possible: e.g. **`S1:3,6,24:2:30`** will select sessions 1,2,3,6,24,26,28,30.
+
+## How to select receivers
+In goGPS language, the user needs to define the receivers that have to be processed or used for particular goals, some commands require different "types" of receivers:
+ * **`T*`** this indicates **T**arget receivers, these are the receivers on which the commands will act directly;
+ * **`R*`** this indicates **R**eference receivers, these are the receiver used by the commands for special purposes, e.g. reference receiver in a network adjustment, or reference receiver in an interpolation procedure;
+ * **`P*`** this indicates receivers to be **P**assed as is, in a parallel loop the receiver indicates with the "P" letter will be sent to all the parallel slaves.
+As for the sessions, the user can apply the same numbering convention of the sessions:
+ * **`T*`** - the symbol `'*'` is used to indicate ALL the receivers, and will make goGPS iterate from receiver 1 (the first) to the last available;
+ * **`T1,2,5,6`** - separating numbers with the `','` symbol makes goGPS process the receiver in the selected order;
+ * **`T3:6`** - using the symbol `':'` it is possible to select a list of receivers, in this example, the receivers 3,4,5,6 will be processed;
+ * **`T1:7:30`** - similarly to the previous case, like in MATLAB syntax it is possible to provide a _step_ to generate the list of receivers to be processed, in this example, the receivers 1,8,22,29 will be processed;
+ * **`T10:END`** the keyword `END` or `E` indicates the last receiver. 
+
+Combinations of the above are possible: e.g. **`T1:3,6,24:2:30`** will select receivers 1,2,3,6,24,26,28,30.
+
