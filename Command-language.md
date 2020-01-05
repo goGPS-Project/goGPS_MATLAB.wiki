@@ -284,3 +284,36 @@ FOR S*
 END
 PKILL
 ```
+
+## Plots and export
+
+### SHOW
+### EXPORT
+
+## Validation
+
+### VALIDATE
+
+## Ionospheric interpolation
+
+### SEID
+### SID
+### REMIONO
+
+## Other Commands
+
+### RENAME
+### EMPTY
+### EMPTYWORK
+### EMPTYOUT
+### AZEL
+### BASICPP
+### CODEPP
+### OUTDET
+### FIXPOS
+### KEEP
+### SYNC
+### REMSAT
+### REMOBS
+### REMTMP
+### PSRALIGN
