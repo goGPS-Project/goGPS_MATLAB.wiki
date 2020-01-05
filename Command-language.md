@@ -18,7 +18,15 @@ END
 <some commands>
 ```
 
-Every `FOR` loop must be terminated with an `END`. To save the results of the processing in the out part of the receiver `PUSHOUT` is called on all the target receivers.
+Every `FOR` loop must be terminated with an `END`. Sessions must be selected according to "[How to select sessions](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#how-to-select-sessions)" and receivers according to "[How to select receivers](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#how-to-select-receivers)"
+
+###PUSHOUT
+To save the results of the processing in the out part of the receiver `PUSHOUT` is called on all the target receivers. At least one target receiver must be specified. The results to be copied from the receiver work-space (of a single session) to the receiver output (of multiple sessions) are specified in the [processing panel](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-processing)
+
+_**Usage example:**_
+```
+PUSHOUT T*
+```
 
 ## How to select sessions
 After the keyword `FOR` the letter S (**S**ession) follows, to indicate the number of the session(s) to process iteratively various options are given to the user:
@@ -74,10 +82,27 @@ Here it follows the description of each command.
 
 ### LOAD
 
+_**Usage example:**_
+```
+LOAD T* @30s -s=GE
+```
 ### PREPRO
+_**Usage example:**_
+```
+PREPRO T* -s=G
+```
 
 ### PPP
 
+_**Usage example:**_
+```
+PPP T*
+```
 ### NET
+
+_**Usage example:**_
+```
+NET T* R1 -IONO -U
+```
 
 
