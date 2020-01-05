@@ -389,7 +389,10 @@ The command `SHOW` allows creating plots and maps. It requires that results are 
  * **RES_STD** -            Slants Total Delay residuals (polar plot)
 
 ### EXPORT
-This command is used to save on disk the results computed with goGPS
+This command is used to save on disk the results computed with goGPS.
+The tabs "export" in goInspector provides shortcuts to manually call the export methods.
+
+![goInspector_export](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goInspector_export.png)
 
 **Command modifiers:**
  * **CORE_MAT** -           Save the core object as .mat file - this object contains the entire status of the processing, including all the receivers, it is very useful to have it so that the results might be inspected in the future. This modifier ignores the target parameter.
