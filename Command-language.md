@@ -15,4 +15,4 @@ FOR S*
 END
 ```
 
-Every FOR loop must be terminated with an `END`. To save the results of the processing in the out part of the receiver PUSHOUT is called on all the target receivers.
+Every `FOR` loop must be terminated with an `END`. To save the results of the processing in the out part of the receiver `PUSHOUT` is called on all the target receivers.
