@@ -355,8 +355,8 @@ The command `SHOW` allows creating plots and maps. It requires that results are 
  * **DA** -                 Data Availability
  * **ENU** -                East Nord Up positions
  * **PUP** -                Planar Up positions
- * **ENUBSL** -             East Nord Up baseline
- * **PUPBSL** -             Planar Up baseline
+ * **ENUBSL** -             East Nord Up baseline - this modifier requires to specify both targets and reference receiver
+ * **PUPBSL** -             Planar Up baseline - this modifier requires to specify both targets and reference receiver
  * **XYZ** -                XYZ Earth-Fixed - Earth-Centered positions
  * **CKW** -                Clock errors of the last session
  * **CK** -                 Clock errors
