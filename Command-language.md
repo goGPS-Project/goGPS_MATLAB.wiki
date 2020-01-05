@@ -34,7 +34,7 @@ After the keyword `FOR` the letter S (**S**ession) follows, to indicate the numb
  * **`S1,2,5,6`** - separating numbers with the `','` symbol makes goGPS process the session in the selected order;
  * **`S3:6`** - using the symbol `':'` it is possible to select a list of sessions, in this example, the sessions 3,4,5,6 will be processed;
  * **`S1:7:30`** - similarly to the previous case, like in MATLAB syntax it is possible to provide a _step_ to generate the list of sessions to be processed, in this example, the sessions 1,8,22,29 will be processed;
- * **`S10:END`** the  keyword `END` or `E` indicates the last session.
+ * **`S10:END`** - the keyword `END` or `E` indicates the last session.
 
 Combinations of the above are possible: e.g. **`S1:3,6,24:2:30`** will select sessions 1,2,3,6,24,26,28,30.
 
@@ -100,7 +100,7 @@ The pre-processing command is a mandatory command to prepare the loaded observat
  1. computation of **clock delays** (from code observations)
  1. computation of **satellite positions** at the time of signals transmission
  1. **synchronization** of the receiver to the nominal epoch of observation - low-cost receivers, and some geodetic ones may read the observations with an incorrect inconstant rate. To avoid problems in network solutions, and to restore a constant observation rate goGPS apply a correction term to all the observations to "move" them to the proper epoch. This term is computed by taking the difference of the synthesized pseudo-ranges at the nominal (transmission) time and at the observed (transmission) time (e.g. shifted by a few milliseconds).
- 1. computation of a-priori **athmospheric delays**
+ 1. computation of a-priori **atmospheric delays**
  1. application of all the **PPP corrections** enabled in the settings
  1. **outliers** detection
 
@@ -156,4 +156,131 @@ The uncombined engine for Network solutions is slower than the combined version 
 NET T* R1 -IONO -U
 ```
 
+## Looping on receivers
+Now that the main commands have been described the for loop on receivers can be introduced. To use it the keyword `FOR` must be followed by the receivers to target and the subset of commands to be executed in the loop must be closed with an END keyword
 
+**Usage example:**
+_This example uses the `FOR` loop to perform PPP sequentially, then computes a Network Adjustment on all the receivers_
+```
+FOR S*
+   FOR T*
+      LOAD T$
+      PREPRO T$ -s=G
+      PPP T$
+   END
+   NET T* R* -free -iono -U
+   PUSHOUT T*
+END
+```
+
+Note that the `$` symbol is used within the target loop, this symbol indicates the current target. At each iteration, it will assume the value of the current target, in this case: 1,2,...till the number of receivers.
+
+## Parallel execution
+goGPS uses a custom implementation of parallelism based on a master-slaves approach. This approach may have different drawbacks but does not require the MATLAB Parallel toolbox. goGPS automatically executes new instances of MATLAB in the background (sometimes on the Windows platform some of them fail to start properly and they are visible), then for each of these new instances, the software will start a function capable of waiting or executing limited tasks. To start a slave manually a user can execute:
+```
+gos = Go_Slave.getInstance(); gos.live();
+```
+The MATLAB executing goGPS is the Master that dispatches jobs and collects results. All the communications are managed by writing and reading files on a disk, it is important for speed purposes that this folder is created on a fast drive. The "communication" directory path is set in the project ini file and can be modified in the [Advanced tab](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-advanced) of the GUI.
+
+The class `Parallel_Manager` have been created to manage the parallel slaves:
+ * **`Parallel_Manager.killAll();`** run this to kill background slaves
+ * **`Parallel_Manager.testSlaves();`** run this to test the status of the background slaves
+ * **`Parallel_Manager.requestSlaves(<num_of_slaves>);`** run this to initialize "num_of_slaves" slaves
+ 
+To simplify the generation and maintenance of the slaves two goGPS commands have been created:
+
+### PINIT
+This command is used to initialize or check the existence of parallel slaves running in the background
+
+**Command modifiers:**
+ * **-n=<num of slaves>** - this is the only parameter (mandatory) that specify the number of background tasks to be executed in parallel (e.g. PINIT n=7, or alternative syntax PINIT N7)
+
+**Usage example:**
+```
+PINIT -n=7
+```
+
+### PKILL
+This command has no parameters and allows to kill all the slaves in the background (all the MATLAB instances running slaves will be closed)
+
+**Usage example:**
+```
+PKILL
+```
+
+**Note 1:** unfortunately due to bugs or unexpected operations some of the background instances may be still alive even after issuing a `PKILL` command. in this case, it is recommended to manually kill the MATLABs running in the backround using a task manager.
+
+**Note 2:** closing goGPS without issuing this command will leave the slaves running in backround alive.
+
+### PAR
+Once slaves have been created a parallel execution can be used. There are two types of supported parallel executions in goGPS:
+ 1. Parallel session processing
+ 2. Parallel targets processing
+
+It is possible to use only one type of execution at a time. They work just like a `FOR` loop but with the keyword `PAR`
+
+**Usage example 1:**
+_This example uses the `PAR` loop to perform PPP processing on all the targets parallelizing the sessions_
+```
+PINIT N5
+PAR S*
+   FOR T*
+      LOAD T$
+      PREPRO T$ -s=G
+      PPP T$
+   END
+   NET T* R* -free -iono -U
+   PUSHOUT T*
+END
+PKILL
+```
+
+**Usage example 2:**
+_This example uses the `PAR` loop to perform parallel PPP processing on all the targets for all the sessions_
+```
+PINIT N5
+FOR S*
+   PAR T*
+      LOAD T$
+      PREPRO T$ -s=G
+      PPP T$
+      PUSHOUT T$
+   END
+END
+PKILL
+```
+
+**Note:** parallel slaves do not receive automatically all the receivers as stored in the Master process when they start an execution they have empty receivers unless the modifier **P** is used.
+
+**Command modifiers:**
+ * **P*** - work-spaces to be passed to the slaves
+
+This means that this code to compute all the baselines with respect to the first receiver is not working:
+```
+PINIT N5
+FOR S*
+   LOAD T1
+   PREPRO T1 -s=G
+   PPP T1
+   PAR T2:END
+      NET T1,$ R1   <= the receiver 1 for the slaves is empty
+   END
+   PUSHOUT T$
+END
+PKILL
+```
+
+while this is ok:
+```
+PINIT N5
+FOR S*
+   LOAD T1
+   PREPRO T1 -s=G
+   PPP T1
+   PAR T2:END P1    <= the work-space of receiver 1 is passed to all the slaves
+      NET T1,$ R1
+   END
+   PUSHOUT T$
+END
+PKILL
+```
