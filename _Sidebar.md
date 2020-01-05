@@ -22,7 +22,7 @@
       * [Atmosphere](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-atmosphere)
    * [Bottom Bar](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-bottom-bar)
 * **[Command language](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language)**
-   * [Receivers data organization](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#receivers-data-organization)
+   * [Receiver data organization](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#receivers-data-organization)
    * [Minimal script](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#minimal-script)
    * [How to select sessions](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#how-to-select-sessions)
    * [How to select receivers](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#how-to-select-receivers)
