@@ -248,9 +248,9 @@ This command has no parameters and allows to kill all the slaves in the backgrou
 PKILL
 ```
 
-**Note 1:** unfortunately due to bugs or unexpected operations some of the background instances may be still alive even after issuing a `PKILL` command. in this case, it is recommended to manually kill the MATLABs running in the backround using a task manager.
+**Note 1:** unfortunately due to bugs or unexpected operations some of the background instances may be still alive even after issuing a `PKILL` command. in this case, it is recommended to manually kill the MATLABs running in the background using a task manager.
 
-**Note 2:** closing goGPS without issuing this command will leave the slaves running in backround alive.
+**Note 2:** closing goGPS without issuing this command will leave the slaves running in background alive.
 
 ### PAR
 Once slaves have been created a parallel execution can be used. There are two types of supported parallel executions in goGPS:
@@ -396,7 +396,7 @@ The tabs "export" in goInspector provides shortcuts to manually call the export 
 
 **Command modifiers:**
  * **CORE_MAT** -           Save the core object as .mat file - this object contains the entire status of the processing, including all the receivers, it is very useful to have it so that the results might be inspected in the future. This modifier ignores the target parameter.
- * **PLAIN_MAT** -          Save the receiver as plain .mat files (no objects) - this modifier is useful when the results of goGPS must be opened from other languages or older MATLABs, the receivers will be exported as struct.
+ * **PLAIN_MAT** -          Save the receiver as plain .mat files (no objects) - this modifier is useful when the results of goGPS must be opened from other languages or older MATLABs, the receivers will be exported as a struct.
  * **REC_MAT** -            Receiver object as .mat file - similar to the previous modifier, this option allows to save any receiver as GNSS_Receiver object.
  * **REC_RIN** -            RINEX file containing the actual data stored in rec.work - this export can be useful to save filtered/synced receiver observations. All the applied PPP corrections and satellite clocks will be removed from the observations before the export.
  * **COO_CRD** -            Coordinates .CRD file - the median coordinates stored in the receiver will be saved in a file that can be used in the [Receiver Info tab](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-receiver-info).
@@ -481,7 +481,7 @@ This command can be used similarly to `SEID` it has been created as an experimen
 Additional commands may be used to do minor operations, such as clean part of the objects to free up space, rename receivers, compute simplified positions, or filter observations:
 
 ### RENAME
-Rename is a simple command that allow to set the Marker Name of a receiver, this may be useful when comparing the same receiver processed with different approaches 
+Rename is a simple command that allows setting the Marker Name of a receiver, this may be useful when comparing the same receiver processed with different approaches 
 
 
 **Usage example:**
@@ -584,7 +584,7 @@ SHOW T* ZWD
 ```
 
 ### AZEL
-Compute Azimuth and elevation of a receiver, if a position have been computed or its present in the coordinate file.
+Compute Azimuth and elevation of a receiver, if a position has been computed or it's present in the coordinate file.
 
 **Usage example:**
 _Computing azimuth and elevation to display a polar plot of the SNR of a receiver_
@@ -618,7 +618,7 @@ CODEPP T1
 ```
 
 ### OUTDET
-Perform outlier detection on phases, normally this is done in pre-processing but there are cases when this is useful, in fact PPP and NET processing modify the status of the outliers.
+Perform outlier detection on phases, normally this is done in pre-processing but there are cases when this is useful, in fact, PPP and NET processing modify the status of the outliers.
 
 **Usage example:**
 _In this case `OUTDET` is used to reset the flagged outliers at each iteration_
@@ -636,7 +636,7 @@ END
 ```
 
 ### FIXPOS
-This command allow changing the reference coordinate type (by default it set the position as fixed)
+This command allows changing the reference coordinate type (by default it set the position as fixed).
 
 **Command modifiers:**
  * **FROM_WORK** -          (flag) use data from Work Space (current session)
@@ -660,8 +660,51 @@ END
 
 ```
 
-
 ### KEEP
+This command can be used to remove some data from the receiver's work-space by telling goGPS what to keep.
+
+**Command modifiers:**
+ * **@<rate>** -        Rate in seconds (e.g. @30s, -r=30s)
+ * **-s=<sat_list>      Active constellations (e.g. -s=GRE)
+ * **-e=<elevation>     Cut-off elevation in degree (e.g. -e=7)
+ * **-q=<snrthr>        SNR threshold in dbHZ (e.g. -q=7)
+
+**Usage example:**
+_Keep only observations of GPS satellites having elevation greater than 15deg_
+```
+KEEP T1 -s=G -e=15
+```
+
 ### SYNC
+Syncronize all the receivers at the same rate, keeping only the epochs between the first and the last among all the receivers.
+
+**Command modifiers:**
+ * **@<rate>** -        Rate in seconds (e.g. @30s, -r=30s)
+
+**Usage example:**
+```
+SYNC T* @60s 
+```
+
 ### REMSAT
+Remove all the observations of a satellite from a target receiver. The function accepts a single list of satellites to be removed with the first letter of the constellation (GREJCI) and two digits for the PRN number.
+
+**format:** `<1ch sat. sys. (GREJCI)><2ch sat. prn>`
+
+**Usage example:**
+_Remove GPS satellite with PRN 4 or PRN 29, and the Galileo satellite with PRN 25.
+```
+REMSAT T* G04,G29,E25
+```
+
 ### REMOBS
+Remove some observation types from a target receiver.
+
+**format:** `<1ch obs. type (CPDS)><1ch freq><1ch tracking>`
+
+**Usage example:**
+_Remove from the first receiver all the doppler observations, the SNR of the second frequency and the second frequency of carrier-phases of the civilian tracking_
+```
+REMOBS T1 D,S2,L2C
+```
+
