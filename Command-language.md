@@ -426,10 +426,56 @@ This command allows comparing the results obtained with goGPS with external sour
 To display this map run `Radiosonde.showMap(Radiosonde.getRaobList)` from the MATLAB command line. If anyone finds that a radiosonde site is missing in goGPS is invited to open a goGPS issue on GitHub. For a map with all the close radiosonde sites exec `SHOW T* DTM_MAP_R` on goGPS inspector.
 
 ## Ionospheric interpolation
+In the beginning, goGPS have been created to work specifically with low-cost receivers, before 2019 most of them were single-frequency receivers and even today in 2020 most of the low-cost GNSS stations already deployed are not able to track more than one frequency. Having at least two different signals with different wave-lengths is important to compensate for ionospheric delays and apply PPP, to overcome this limit goGPS can interpolate ionospheric delays by using some reference receivers and then generate a synthetic set of L2 observations.
 
-### SEID
+All the interpolating techniques are based on the paper ["Satellite specific Epoch differenced Ionospheric Delay" (Deng et al 2009)](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2009GL040018)
+
+### SEID 
+The Satellite specific Epoch differenced Ionospheric Delay algorithm works satellite by satellite in the following way: 
+1. compute all the ionospheric piercing point (thin shell approximation) 
+2. compute the ionosphere from the geometry-free combination of the reference receivers
+3. differentiate the ionosphere in time (i.e. compute the speed of variation)
+4. compute the interpolated differenced ionosphere weighted on the inverse of the spherical distance on the target receivers
+5. synthesize L2 by adding to L1 the integration of the interpolated values
+
+**Usage example:**
+_Using 4 reference stations and one target to compute Precise Point Positioning with the paper version of SEID_
+```
+PINIT N5
+FOR S1
+   PAR T*
+      LOAD T$
+      PREPRO T$
+   END
+   SEID R1:4 T5 PLANE
+   PPP T*
+END
+SHOW T* ZTD
+```
+
+**Command modifiers:**
+ * **PLANE** - (flag) use a plane for the interpolation of the differenced geometry free, this is the original implementation as described in the paper but requires a minimum of 3 reference receivers.
+
 ### SID
+SID (Satellite specific Ionospheric Delay) is a modified version of the SEID approach, it does not use time differentiation. The interpolated ionosphere is computed jointly with a Least Squares (LS) adjustment taking as input both pseudo-range and carrier-phase Geometry-Free (GF) combinations, a bias parameter is added for each arc, and the rank-deficiency of the system is resolved by using a Lagrange multiplier (set the mean to the mean of the GF of code).
+
+**Usage example:**
+_Using 4 reference stations and one target to compute Precise Point Positioning with SID approach_
+```
+PINIT N5
+FOR S1
+   PAR T*
+      LOAD T$
+      PREPRO T$
+   END
+   SID R1:4 T5 PLANE
+   PPP T*
+END
+SHOW T* ZTD
+```
+
 ### REMIONO
+This command can be used similarly to `SEID` it has been created as an experimental Satellite specific Epoch differenced Ionospheric Delay algorithm, in addition to the original approach it tries to smooth the computed geometry-free. Instead of generating a synthetic L2 it removes the ionospheric delay to the phase observations of the target receiver. Without generating the second frequency it generally behaves worse than the previous approaches because outlier rejection works differently and a stronger regularization is required to have a comparable result, for these reasons the command is present but kept as experimental under testing.
 
 ## Other Commands
 
