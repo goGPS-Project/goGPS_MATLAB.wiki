@@ -493,4 +493,3 @@ This command can be used similarly to `SEID` it has been created as an experimen
 ### REMSAT
 ### REMOBS
 ### REMTMP
-### PSRALIGN
