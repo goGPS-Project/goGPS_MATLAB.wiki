@@ -41,7 +41,6 @@ goGPS have been designed to be flexible and expandable. To allow different types
       * [REMSAT](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#remsat)
       * [REMOBS](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#remobs)
       * [REMTMP](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#remtmp)
-      * [PSRALIGN](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#psalign)
 
 ## Receiver data organization
 To be able to understand how goGPS works it is necessary to make a brief recap on the internal organization of the data. goGPS is object-oriented, every receiver is considered a unique _GNSS_Station_, internally the software stores data in two objects: _work_, and _out_. _Work_ is an object of class Receiver_Work_Space and contains the observations and everything is needed for the computation of the results of a single session, _out_ is an object of class Receiver_Output and collects the output of a receiver for all the sessions. The results stored in the _work_ object are pushed to _out_ only when the `PUSHOUT` command is issued. The following flags select the output to be kept. **Note:** the data stored in _out_ can take a lot of RAM space, this is the reason for the possibility of selecting what must be kept.
@@ -271,10 +270,11 @@ PAR S*
       PPP T$
    END
    NET T* R* -free -iono -U
-   PUSHOUT T*
 END
 PKILL
 ```
+
+**Note:** the PAR loop on sessions automatically executes `PUSHOUT` after loading the data processed by each slave. Slaves only save the work-space of each processed receivers and not the output part.
 
 **Usage example 2:**
 _This example uses the `PAR` loop to perform parallel PPP processing on all the targets for all the sessions_
@@ -291,7 +291,7 @@ END
 PKILL
 ```
 
-**Note:** parallel slaves do not receive automatically all the receivers as stored in the Master process when they start an execution they have empty receivers unless the modifier **P** is used.
+**Note:** parallel slaves do not receive automatically all the receivers as stored in the Master process; when they start an execution they have empty receivers unless the modifier **P** is used. On the contrary, the object `GNSS_Station` (containing both `work` and `out`) is imported by the master process as is found in the Slave at the end of its computations.
 
 **Command modifiers:**
  * **P*** - work-spaces to be passed to the slaves
@@ -442,10 +442,10 @@ The Satellite specific Epoch differenced Ionospheric Delay algorithm works satel
 _Using 4 reference stations and one target to compute Precise Point Positioning with the paper version of SEID_
 ```
 PINIT N5
-FOR S1
+FOR S*
    PAR T*
       LOAD T$
-      PREPRO T$
+      PREPRO T$ -s=G
    END
    SEID R1:4 T5 PLANE
    PPP T*
@@ -463,10 +463,10 @@ SID (Satellite specific Ionospheric Delay) is a modified version of the SEID app
 _Using 4 reference stations and one target to compute Precise Point Positioning with SID approach_
 ```
 PINIT N5
-FOR S1
+FOR S*
    PAR T*
       LOAD T$
-      PREPRO T$
+      PREPRO T$ -s=G
    END
    SID R1:4 T5 PLANE
    PPP T*
@@ -478,18 +478,190 @@ SHOW T* ZTD
 This command can be used similarly to `SEID` it has been created as an experimental Satellite specific Epoch differenced Ionospheric Delay algorithm, in addition to the original approach it tries to smooth the computed geometry-free. Instead of generating a synthetic L2 it removes the ionospheric delay to the phase observations of the target receiver. Without generating the second frequency it generally behaves worse than the previous approaches because outlier rejection works differently and a stronger regularization is required to have a comparable result, for these reasons the command is present but kept as experimental under testing.
 
 ## Other Commands
+Additional commands may be used to do minor operations, such as clean part of the objects to free up space, rename receivers, compute simplified positions, or filter observations:
 
 ### RENAME
+Rename is a simple command that allow to set the Marker Name of a receiver, this may be useful when comparing the same receiver processed with different approaches 
+
+
+**Usage example:**
+_Suppose to compare the station ZIMM processed with GPS only, GLONASS only and Galileo only, one may rename the station, loaded tree times from the same RINEX file, as ZIMG, ZIMR, ZIME, to display different labels in the plot_
+```
+FOR S*   
+   LOAD T1 -s=G
+   LOAD T2 -s=R
+   LOAD T3 -s=E
+   PREPRO T*
+   PPP T*
+   RENAME T1 ZIMG
+   RENAME T2 ZIMR
+   RENAME T3 ZIME
+END
+SHOW T* ZTD
+```
+
 ### EMPTY
+This function resets the content of the target GNSS_Station like it was not yet loaded and processed freeing up all of the memory
+
+**Usage example:**
+_Computing ZTD for 100 stations freeing the memory after export (one session)_
+```
+FOR S1
+   FOR T1:100
+      LOAD T$
+      PREPRO T$
+      PPP T$
+      EXPORT T$ TRP_SNX
+      SHOW T$ ZTD -e -c
+      EMPTY T$
+   END
+END
+```
+
 ### EMPTYWORK
+This function resets the content of the Work-space (the current session) of the target GNSS_Station freeing up some of the memory occupied by the receiver
+
+**Usage example:**
+_Computing PWV for 100 stations freeing the memory after export (multiple session)_
+```
+FOR S*
+   FOR T1:100
+      LOAD T$
+      PREPRO T$
+      PPP T$
+      PUSHOUT T$
+      EMPTYWORK T$
+   END
+END
+SHOW T* PWV
+```
+
 ### EMPTYOUT
+This function resets the content of the Output object of the target `GNSS_Station` freeing up some of the memory occupied by the receiver
+
+**Usage example:**
+_Computing two images of PWV comparison, one for the first 10 sessions one for the second 10 sessions_
+```
+FOR S1:10
+   FOR T*
+      LOAD T$
+      PREPRO T$
+      PPP T$
+      PUSHOUT T$
+      EMPTYWORK T$
+   END
+END
+SHOW T* PWV -e
+
+FOR S11:20
+   FOR T*
+      LOAD T$
+      PREPRO T$
+      PPP T$
+      PUSHOUT T$
+      EMPTYWORK T$
+   END
+END
+SHOW T* PWV -e
+```
+
+### REMTMP
+Similar to the `EMPTYWORK` command this function removes from the Work-Space all the data not needed for the push of the results, might be useful in parallel computations to limit the number of data saved on disk and to free some memory.
+
+**Usage example:**
+_Computing ZWD for multiple parallel sessions. Remember that the PAR loop on sessions automatically execute `PUSHOUT` after loading the data processed by each slave and so it requires the object `work` to be exportable (EMPTYWORK cannot be used here)_
+```
+PINIT N5
+PAR S*
+   FOR T*
+      LOAD T$
+      PREPRO T$
+      PPP T$
+      REMTMP T$
+   END
+END
+SHOW T* ZWD
+```
+
 ### AZEL
+Compute Azimuth and elevation of a receiver, if a position have been computed or its present in the coordinate file.
+
+**Usage example:**
+_Computing azimuth and elevation to display a polar plot of the SNR of a receiver_
+```
+FOR S1
+   LOAD T1
+   AZEL T1
+   SHOW T1 SNR
+END
+```
+
 ### BASICPP
+Compute a simple but fast code position on a target receiver without applying any range correction
+
+**Usage example:**
+_Creating an a-priori coordinate file for all the receivers_
+```
+FOR S1
+   LOAD T*
+   BASICPP T*
+   EXPORT COO_CRD 
+END
+```
+
 ### CODEPP
+Running this command goGPS will compute a Code Positioning, this command does not perform any outlier rejection and does not apply any desync of the observations, it should not be used without running a pre-processing on the target receives.
+
+**Usage example:**
+```
+CODEPP T1
+```
+
 ### OUTDET
+Perform outlier detection on phases, normally this is done in pre-processing but there are cases when this is useful, in fact PPP and NET processing modify the status of the outliers.
+
+**Usage example:**
+_In this case `OUTDET` is used to reset the flagged outliers at each iteration_
+```
+FOR S*
+   LOAD T1
+   PREPRO T1 -s=G
+   PPP T1
+   FOR T2:END P1
+      OUTDET T1
+      NET T1,$ R1
+   END
+   PUSHOUT T$
+END
+```
+
 ### FIXPOS
+This command allow changing the reference coordinate type (by default it set the position as fixed)
+
+**Command modifiers:**
+ * **FROM_WORK** -          (flag) use data from Work Space (current session)
+ * **FROM_OUT** -           (flag) use data from Receiver Output object
+ * **AS_APR** -             (flag) use position as a new a-priori position (not as fixed)
+
+**Usage example:**
+_In this example a PPP solution is computed in the first session, later the other 29 sessions are processed with the fixed position of the first session_
+```
+FOR S1 
+   LOAD T1
+   PREPRO T1 -s=G
+   PPP T1
+   FIXPOS T1
+END
+FOR S2:30
+   LOAD T1
+   PREPRO T1 -s=G
+   PPP T1
+END
+
+```
+
+
 ### KEEP
 ### SYNC
 ### REMSAT
 ### REMOBS
-### REMTMP
