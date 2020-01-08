@@ -6,9 +6,10 @@ A full license of MATLAB is needed to run the software from code, although in fu
  - **MATLAB 2016a** (needed for the extended usage of newer functions such as 'movmedian', 'movstd', ...)
  - **[GUI Layout Toolbox](https://www.mathworks.com/matlabcentral/fileexchange/47982-gui-layout-toolbox)** (free toolbox - needed for the graphical user interface)
 
-### Additional software requirements:
+### Additional requirements:
  - **[LAMBDA v3](http://saegnss2.curtin.edu.au/gnssweb/index.php?request=getlambda)** (unfortunately the redistribution of this useful set of algorithms to fix integer ambiguities cannot be re-distributed but a copy can be requested on [curtin webpage](http://saegnss2.curtin.edu.au/gnssweb/index.php?request=getlambda))
  - **[aria2](https://aria2.github.io)** (needed for speedup automatic downloads, a compiled version for windows is included in the goGPS package)
+ - **Google Maps API** - to use Google Maps the user API key must be copied into a .mat file `<install_dir>/goGPS/utility/thirdParty/plotGoogleMap/api_key.mat`, this is a MATLAB file containing a single string variable called `apiKey` containing the string of your API KEY. (If you don't have an API key [request it here](https://developers.google.com/maps/documentation/javascript/get-api-key))
 
 ### Third-party functions included in goGPS:
 
