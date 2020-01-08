@@ -403,9 +403,9 @@ The tabs "export" in goInspector provides shortcuts to manually call the export 
  * **XYZ_TXT** -            Coordinates XYZ in plain text format.
  * **ENU_TXT** -            Coordinates local ENU in plain text format.
  * **GEO_TXT** -            Coordinates Geodetic in plain text format.
- * **TRP_SNX** -            Tropo parameters as SINEX file.
- * **TRP_MAT** -            Tropo parameters as .mat file.
- * **TRP_CSV** -            Tropo parameters as .csv file.
+ * **TRP_SNX** -            Tropo parameters (epoch, ZTD, Gradient North, Gradient East) as SINEX file.
+ * **TRP_MAT** -            Tropo parameters (position, UTC time, ZTD, ZWD) as .mat file.
+ * **TRP_CSV** -            Tropo parameters (epoch, ZTD, ZWD, Gradient East, Gradient North) as .csv file.
  * **TRP_HN** -             Tropo parameters as a HydroNet (CSV like) file.
 
 ## Validation
