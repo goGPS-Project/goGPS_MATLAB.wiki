@@ -62,3 +62,4 @@
       * [REMSAT](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#remsat)
       * [REMOBS](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#remobs)
       * [REMTMP](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#remtmp)
+* **[How to create a new project](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/How-to-create-a-new-project)**
