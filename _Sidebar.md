@@ -8,7 +8,7 @@
    - [goGPS directories](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Installation#directories-of-gogps)
    - [Execution](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Installation#execution) 
 * **[Settings](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings)**
-   - [Index of content](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#index-of-content)
+   - [Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#index-of-contents)
    - [Menu](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#menu)
    - [Sidebar](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#sidebar)
    - [Tabs](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tabs)
@@ -22,7 +22,7 @@
       * [Atmosphere](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-atmosphere)
    * [Bottom Bar](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-bottom-bar)
 * **[Command language](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language)**
-   * [Index of content](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-content)
+   * [Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
    * [Receiver data organization](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#receiver-data-organization)
    * [Minimal script](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#minimal-script)
       * [PUSHOUT](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#pushout)
