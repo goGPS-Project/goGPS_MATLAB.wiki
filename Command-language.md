@@ -1,7 +1,7 @@
 # goGPS command language
 goGPS have been designed to be flexible and expandable. To allow different types of processing and complex operations a pseudo-language have been created. It allows sequential and parallel operations. On this page, the meaning of all the commands can be found. For a short Help on all the commands available type `goHelpCommands` in MATLAB command window.
 ![goGPS Language Help](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_LanguageHelp.png)
-## Index of content
+## Index of contents
    1. [Receiver data organization](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#receiver-data-organization)
    1. [Minimal script](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#minimal-script)
       * [PUSHOUT](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#pushout)
@@ -134,6 +134,9 @@ _Import the observations for the GPS and Galileo constellations @30 seconds rate
 ```
 LOAD T* @30s -s=GE
 ```
+
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
+
 ### PREPRO
 The pre-processing command is a mandatory command to prepare the loaded observations for further operations. In this function goGPS performs different tasks: 
  1. code **positioning** - needed for computing a good a-priori position of the receiver, this is done unless a-priori coordinates are provided with a coordinate file in [Receiver Info tab](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-receiver-info);
@@ -156,6 +159,8 @@ It might be useful to speed-up computation to enable the data of a single conste
 PREPRO T* -s=G
 ```
 
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
+
 ### PPP
 Perform a Precise Point Positioning on all the target receivers. The strategy to be adopted for the atmospheric parametrization and for the applied corrections must be pre-selected in the settings and can be changed in the GUI before executing the processing.
 
@@ -173,6 +178,8 @@ The uncombined engine for PPP solutions is a bit slower than the combined versio
 ```
 PPP T*
 ```
+
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
 
 ### NET
 Perform a Network adjustment on all the target receivers, using the selected reference receiver(s). This command allows computing individual baselines (e.g. `NET T1:2 R1`) or full network adjustments with many receivers (e.g. `NET T1:10 R*`)
@@ -195,6 +202,8 @@ The uncombined engine for Network solutions is slower than the combined version 
 ```
 NET T* R1 -IONO -U
 ```
+
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
 
 ## Looping on receivers
 Now that the main commands have been described the for loop on receivers can be introduced. To use it the keyword `FOR` must be followed by the receivers to target and the subset of commands to be executed in the loop must be closed with an END keyword
@@ -240,6 +249,8 @@ This command is used to initialize or check the existence of parallel slaves run
 PINIT -n=7
 ```
 
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
+
 ### PKILL
 This command has no parameters and allows to kill all the slaves in the background (all the MATLAB instances running slaves will be closed)
 
@@ -251,6 +262,8 @@ PKILL
 **Note 1:** unfortunately due to bugs or unexpected operations some of the background instances may be still alive even after issuing a `PKILL` command. in this case, it is recommended to manually kill the MATLABs running in the background using a task manager.
 
 **Note 2:** closing goGPS without issuing this command will leave the slaves running in background alive.
+
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
 
 ### PAR
 Once slaves have been created a parallel execution can be used. There are two types of supported parallel executions in goGPS:
@@ -326,6 +339,8 @@ END
 PKILL
 ```
 
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
+
 ## Plots and export
 goGPS includes many functions for the visualization and export of the results, they are accessible as methods of some classes (e.g. GNSS_Station, Receiver_Work_Space, ...) that can be called from the MATLAB command window, as commands in the goGPS language, and from a dedicated GUI.
 
@@ -388,6 +403,8 @@ The command `SHOW` allows creating plots and maps. It requires that results are 
  * **STD** -                Zenith Total Delay with slants
  * **RES_STD** -            Slants Total Delay residuals (polar plot)
 
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
+
 ### EXPORT
 This command is used to save on disk the results computed with goGPS.
 The tabs "export" in goInspector provides shortcuts to manually call the export methods.
@@ -408,6 +425,8 @@ The tabs "export" in goInspector provides shortcuts to manually call the export 
  * **TRP_CSV** -            Tropo parameters (epoch, ZTD, ZWD, Gradient East, Gradient North) as .csv file.
  * **TRP_HN** -             Tropo parameters as a HydroNet (CSV like) file.
 
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
+
 ## Validation
 Go goGPS is probably the only GNSS processing software that includes functions for automatic comparison with Radiosondes and IGS official solutions (open an issue if this is wrong, I'm curious ^_^). At the moment it is possible to automatically make 3 automatic comparisons using the command `VALIDATE`.
 
@@ -424,6 +443,8 @@ This command allows comparing the results obtained with goGPS with external sour
 ![all_RAOB](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/all_RAOB.png)
 
 To display this map run `Radiosonde.showMap(Radiosonde.getRaobList)` from the MATLAB command line. If anyone finds that a radiosonde site is missing in goGPS is invited to open a goGPS issue on GitHub. For a map with all the close radiosonde sites exec `SHOW T* DTM_MAP_R` on goGPS inspector.
+
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
 
 ## Ionospheric interpolation
 In the beginning, goGPS have been created to work specifically with low-cost receivers, before 2019 most of them were single-frequency receivers and even today in 2020 most of the low-cost GNSS stations already deployed are not able to track more than one frequency. Having at least two different signals with different wave-lengths is important to compensate for ionospheric delays and apply PPP, to overcome this limit goGPS can interpolate ionospheric delays by using some reference receivers and then generate a synthetic set of L2 observations.
@@ -456,6 +477,8 @@ SHOW T* ZTD
 **Command modifiers:**
  * **PLANE** - (flag) use a plane for the interpolation of the differenced geometry free, this is the original implementation as described in the paper but requires a minimum of 3 reference receivers.
 
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
+
 ### SID
 SID (Satellite specific Ionospheric Delay) is a modified version of the SEID approach, it does not use time differentiation. The interpolated ionosphere is computed jointly with a Least Squares (LS) adjustment taking as input both pseudo-range and carrier-phase Geometry-Free (GF) combinations, a bias parameter is added for each arc, and the rank-deficiency of the system is resolved by using a Lagrange multiplier (set the mean to the mean of the GF of code).
 
@@ -474,8 +497,12 @@ END
 SHOW T* ZTD
 ```
 
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
+
 ### REMIONO
 This command can be used similarly to `SEID` it has been created as an experimental Satellite specific Epoch differenced Ionospheric Delay algorithm, in addition to the original approach it tries to smooth the computed geometry-free. Instead of generating a synthetic L2 it removes the ionospheric delay to the phase observations of the target receiver. Without generating the second frequency it generally behaves worse than the previous approaches because outlier rejection works differently and a stronger regularization is required to have a comparable result, for these reasons the command is present but kept as experimental under testing.
+
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
 
 ## Other Commands
 Additional commands may be used to do minor operations, such as clean part of the objects to free up space, rename receivers, compute simplified positions, or filter observations:
@@ -500,6 +527,8 @@ END
 SHOW T* ZTD
 ```
 
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
+
 ### EMPTY
 This function resets the content of the target GNSS_Station like it was not yet loaded and processed freeing up all of the memory
 
@@ -518,6 +547,8 @@ FOR S1
 END
 ```
 
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
+
 ### EMPTYWORK
 This function resets the content of the Work-space (the current session) of the target GNSS_Station freeing up some of the memory occupied by the receiver
 
@@ -535,6 +566,8 @@ FOR S*
 END
 SHOW T* PWV
 ```
+
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
 
 ### EMPTYOUT
 This function resets the content of the Output object of the target `GNSS_Station` freeing up some of the memory occupied by the receiver
@@ -565,6 +598,8 @@ END
 SHOW T* PWV -e
 ```
 
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
+
 ### REMTMP
 Similar to the `EMPTYWORK` command this function removes from the Work-Space all the data not needed for the push of the results, might be useful in parallel computations to limit the number of data saved on disk and to free some memory.
 
@@ -583,6 +618,8 @@ END
 SHOW T* ZWD
 ```
 
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
+
 ### AZEL
 Compute Azimuth and elevation of a receiver, if a position has been computed or it's present in the coordinate file.
 
@@ -595,6 +632,8 @@ FOR S1
    SHOW T1 SNR
 END
 ```
+
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
 
 ### BASICPP
 Compute a simple but fast code position on a target receiver without applying any range correction
@@ -609,6 +648,8 @@ FOR S1
 END
 ```
 
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
+
 ### CODEPP
 Running this command goGPS will compute a Code Positioning, this command does not perform any outlier rejection and does not apply any desync of the observations, it should not be used without running a pre-processing on the target receives.
 
@@ -616,6 +657,8 @@ Running this command goGPS will compute a Code Positioning, this command does no
 ```
 CODEPP T1
 ```
+
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
 
 ### OUTDET
 Perform outlier detection on phases, normally this is done in pre-processing but there are cases when this is useful, in fact, PPP and NET processing modify the status of the outliers.
@@ -634,6 +677,8 @@ FOR S*
    PUSHOUT T$
 END
 ```
+
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
 
 ### FIXPOS
 This command allows changing the reference coordinate type (by default it set the position as fixed).
@@ -660,6 +705,8 @@ END
 
 ```
 
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
+
 ### KEEP
 This command can be used to remove some data from the receiver's work-space by telling goGPS what to keep.
 
@@ -675,6 +722,8 @@ _Keep only observations of GPS satellites having elevation greater than 15deg_
 KEEP T1 -s=G -e=15
 ```
 
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
+
 ### SYNC
 Syncronize all the receivers at the same rate, keeping only the epochs between the first and the last among all the receivers.
 
@@ -685,6 +734,8 @@ Syncronize all the receivers at the same rate, keeping only the epochs between t
 ```
 SYNC T* @60s 
 ```
+
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
 
 ### REMSAT
 Remove all the observations of a satellite from a target receiver. The function accepts a single list of satellites to be removed with the first letter of the constellation (GREJCI) and two digits for the PRN number.
@@ -697,6 +748,8 @@ _Remove GPS satellite with PRN 4 or PRN 29, and the Galileo satellite with PRN 2
 REMSAT T* G04,G29,E25
 ```
 
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
+
 ### REMOBS
 Remove some observation types from a target receiver.
 
@@ -707,4 +760,6 @@ _Remove from the first receiver all the doppler observations, the SNR of the sec
 ```
 REMOBS T1 D,S2,L2C
 ```
+
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
 
