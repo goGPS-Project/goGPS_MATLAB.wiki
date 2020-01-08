@@ -1,9 +1,14 @@
 # goGPS 1.0 Open Edition
 ![goGPS](https://github.com/goGPS-Project/goGPS_graphics/blob/master/logo/PNGs/goGPS_logo_128.png?raw=true)
 
-Welcome to the goGPS wiki pages, here we will try to write useful information for users and developers.
+_Welcome to the goGPS wiki pages, here we will try to write useful information for users and developers._
 
-**Index of contents:**
+**goGPS** is a software created for processing GNSS raw data. It was originally written specifically to work with GPS single-frequency low-cost receivers but now it can fully exploit **multi-constellation**, **multi-frequency**, **multi-tracking** observations. goGPS implements multiple algorithms to analyze the data, and at the moment these include two main Least Squares (LS) engines: one working on combination of observables (e.g. iono-free observations) and one able to use all the frequencies and trackings logged without performing any combinations (ionospheric delay are parameters of the normal equations).
+The **combined and uncombined engines** can both compute Precise Point Positioning (PPP) solutions and Network adjustments (NET).
+
+**Note:** At the moment the software is focused on the processing of permanent stations (geodetic or low-cost) but it does not yet include the possibility to analyze moving receivers.
+
+## Index of contents:
 
 1. [Introduction](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Introduction)
    - [A bit of history](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Introduction#a-bit-of-history)
@@ -69,3 +74,7 @@ Welcome to the goGPS wiki pages, here we will try to write useful information fo
       * [REMOBS](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#remobs)
       * [REMTMP](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#remtmp)
 1. **[How to create a new project](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/How-to-create-a-new-project)**
+
+### Coding goGPS
+For a bit old presentation on the goGPS coding have a look at this presentation:
+[Coding goGPS](https://github.com/goGPS-Project/goGPS_MATLAB/blob/goGPS_1.0_beta/docs/coding%20goGPS.pdf)
