@@ -9,7 +9,7 @@ You can also modify 99% of the settings using the goGPS Edit GUI that will be au
 
 In the following sections, it is possible to find a description of all the elements present in the current goGPS Edit Settings Interface and the corresponding parameter present in the setting file.
 
-## Index of content
+## Index of contents
 
 The goGPS Edit interface is structured with a Menu, a Main SideBar, a list of Tabs and a bar in the bottom:
 
