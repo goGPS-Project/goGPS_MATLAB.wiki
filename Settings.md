@@ -269,7 +269,7 @@ The list of corrections that can be applied to the GNSS observations are:
  * **"Ocean Loading"** - due to ocean tides deformations of the seafloor and a surface displacement of adjacent land (few centimeters).
  * **"Atmospheric Loading"** - this effect is due to the variation of the atmospheric pressure.
  * **"High Order Ionosphere"** - effect due to the second, and third-order due to the signal passing through the ionosphere.
- * **"Use a-priori Iono Model"** - effect of ionosphere computed with a model (selected in the tab Atmosphere), this is very useful in case of ionospheric interpolation.
+ * **"Use a-priori Iono Model"** - effect of ionosphere computed with the model selected in the [Athmosphere tab](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-atmosphere), this is very useful in case of ionospheric interpolation.
 
 [Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#index-of-contents)
 
@@ -298,7 +298,7 @@ In the processing tab, the user can manipulate the options (PPP and Network adju
  * **Ionosphere Management** - here it is possible to select the kind of management for the ionospheric delay, this option is valid only when using the combined engine
    - **1 - Iono-free** - when selected goGPS uses the iono-free combination to process dual-frequency data.
    - **2 - Smooth GF** - when selected goGPS will use the geometry-free combination pf L1 and L2 (only these two) to compute a smooth ionospheric delay that will be removed from the observations. This is similar to using an iono-free approach but with a slightly smoother final result.
-   - **3 - External-model** - when this option is selected (or only one frequency is logged by the receiver) no combinations are used, an a-priori external model should be applied (see tab pre-processing) to have reasonable results. The model to be used is set in the [Athmosphere tab](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-atmosphere).
+   - **3 - External-model** - when this option is selected (or only one frequency is logged by the receiver) no combinations are used, an a-priori external model should be applied (see tab pre-processing) to have reasonable results. The model to be used is set in the [Atmosphere tab](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-atmosphere).
 
 **PPP only Options** 
 These options are dedicated to the Precise Point Positioning adjustment.
@@ -376,7 +376,7 @@ This tab is used to select the options for better management of the atmospheric 
 ![goGPS Atmosphere](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Atmosphere.png)
 
 **Ionosphere options**
- * **Ionosphere a-priori Model** - in this pop-up menu the user can select the type of a-priori model to remove from the observations. A good model helps the outlier-detection and pre-processing phase. The available options are:
+ * **Ionosphere a-priori Model** - in this pop-up menu the user can select the type of a-priori model to be removed from the observations. A good model helps the outlier-detection and pre-processing phase. The available options are:
    - **1 - none**
    - **2 - Klobuchar** - standard Klobuchar model, it requires ionospheric parameters that are usually read from broadcast orbits (goGPS can automatically fetch them)
    - **3 - IONEX** - this is the most precise model that can be applied, it is read from IONEX files, depending on the preferred type selected in the resources tab it can be a model from observed values or just a prediction.
