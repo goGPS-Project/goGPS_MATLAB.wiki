@@ -19,6 +19,7 @@
       * [Receiver Info](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-receiver-info)
       * [Pre-Processing](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-pre-processing)
       * [Processing](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-processing)
+      * [Tab Regularization](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-regularization)
       * [Atmosphere](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-atmosphere)
    * [Bottom Bar](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-bottom-bar)
 * **[Command language](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language)**
