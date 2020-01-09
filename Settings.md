@@ -23,7 +23,8 @@ The goGPS Edit interface is structured with a Menu, a Main SideBar, a list of Ta
    5. [Tab Receiver Info](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-receiver-info)
    6. [Tab Pre-Pprocessing](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-pre-processing)
    7. [Tab Processing](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-processing)
-   8. [Tab Atmosphere](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-atmosphere)
+   8. [Tab Regularization](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-regularization)
+   9. [Tab Atmosphere](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-atmosphere)
 3. [Bottom bar](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#bottom_bar)
 
 Note: In the main window flags on the left of file or directory paths indicate if the file/directory exists or if it is missing
@@ -288,6 +289,17 @@ In the processing tab, the user can manipulate the options (PPP and Network adju
  * **"Max code observation err"** - the pseudo-range observations having residuals above this threshold are excluded from the LS adjustment (this threshold works only for the uncombined engine).
  * **"Max code observation err"** - the carrier phase observations having residuals above this threshold are excluded from the LS adjustment.
 
+**Tropospheric options**
+ * **Estimate ZTD** - when this flag is selected the Zenit Total Delay is estimated during the step of processing, it may be useful to disable this option executing a network adjustment of very short baselines.
+ * **Estimate ZTD gradients** - this option enables the computation of north and east tropospheric gradients.
+ * **Absolute tropo in-network** - activating this flag when performing a network adjustment with long base-lines the full tropospheric delay is estimated for each station.
+
+**Ionosphere Options**
+ * **Ionosphere Management** - here it is possible to select the kind of management for the ionospheric delay, this option is valid only when using the combined engine
+   - **1 - Iono-free** - when selected goGPS uses the iono-free combination to process dual-frequency data.
+   - **2 - Smooth GF** - when selected goGPS will use the geometry-free combination pf L1 and L2 (only these two) to compute a smooth ionospheric delay that will be removed from the observations. This is similar to using an iono-free approach but with a slightly smoother final result.
+   - **3 - External-model** - when this option is selected (or only one frequency is logged by the receiver) no combinations are used, an a-priori external model should be applied (see tab pre-processing) to have reasonable results. The model to be used is set in the [Athmosphere tab](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-atmosphere).
+
 **PPP only Options** 
 These options are dedicated to the Precise Point Positioning adjustment.
  * **"PPP Snooping / Reweight"** - This pop-up menu allow the user to chose different types of outlier rejection / data re-wight. The list of methods currently available is:
@@ -336,6 +348,26 @@ goGPS is object-oriented, every receiver is considered a unique GNSS_Station, in
  * **"Uncombined Phase Res."** - Residuals of the processing for carrier-phase observations (one per observables)
  * **"Mapping functions"** - Mapping function of the troposphere (one per satellite)
 
+**Output folder**
+In this tab the folder of final storage of the results can be changed. Note that some results will be saved into sub-folders automatically created.
+
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#index-of-contents)
+
+### Tab Regularization
+In this tab, the user can set all the regularization values to be used in the estimation process.
+
+![goGPS Regularization](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Regularization.png)
+
+**Regularization options**
+ The regularization of the tropospheric parameters plays a very important factor in their estimation. goGPS is very flexible and many parameters can be tweaked:
+ * **Clock regularization** - this is a critical parameter, usually it must not be changed, is set to a very high value meaning basically no regularization. (lower value means higher regularization).
+
+**ZTD (and gradients) estimation** - all the options available for the estimation of ZTD are duplicated for ZTD gradients.
+ * **Absolute regularization** - this parameter is rarely changed, a strong regularization causes goGPS to estimate a smaller correction to the a-priori value.
+ * **First derivate regularization** - a regularization on the first derivate means to limit the speed of variation of ZTD, a smaller value causes a smoother ZTD estimation.
+ * **Spline rate** - goGPS usually estimate an epoch by epoch ZTD but this rapidly increases the size of the normal equations matrix; when processing big networks it might be useful to speed-up the computations by using splines. 
+ * **Order of the spline** - goGPS is able to use linear or cubic spline for computing ZTD; when "none" is selected the software will compute an epoch by epoch solution.
+
 [Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#index-of-contents)
 
 ### Tab Atmosphere
@@ -343,22 +375,13 @@ This tab is used to select the options for better management of the atmospheric 
 
 ![goGPS Atmosphere](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Atmosphere.png)
 
-There are 3 main panels in this tab: one for the management of the ionosphere, one for the management of the troposphere and one for the regularization values to be used in the estimation of the tropospheric parameters.
-
 **Ionosphere options**
- * **Ionosphere Management** - here it is possible to select the kind of management for the iono, these options are valid only when using the combined engine
-   - **1 - Iono-free** - when selected goGPS uses the iono-free combination to process dual-frequency data.
-   - **2 - Smooth GF** - when selected goGPS will use the geometry-free combination pf L1 and L2 (only these two) to compute a smooth ionospheric delay that will be removed from the observations. This is similar to using an iono-free approach but with a slightly smoother final result.
-   - **3 - External-model** - when this option is selected (or only one frequency is logged by the receiver) no combinations are used, an a-priori external model should be applied (see tab pre-processing) to have reasonable results
  * **Ionosphere a-priori Model** - in this pop-up menu the user can select the type of a-priori model to remove from the observations. A good model helps the outlier-detection and pre-processing phase. The available options are:
    - **1 - none**
    - **2 - Klobuchar** - standard Klobuchar model, it requires ionospheric parameters that are usually read from broadcast orbits (goGPS can automatically fetch them)
    - **3 - IONEX** - this is the most precise model that can be applied, it is read from IONEX files, depending on the preferred type selected in the resources tab it can be a model from observed values or just a prediction.
 
 **Tropospheric options**
- * **Estimate ZTD** - when this flag is selected the Zenit Total Delay is estimated during the step of processing, it may be useful to disable this option executing a network adjustment of very short baselines.
- * **Estimate ZTD gradients** - this option enables the computation of north and east tropospheric gradients.
- * **Absolute tropo in network** - activating this flag when performing a network adjustment with long base-lines the full tropospheric delay is estimated for each station.
  * **Mapping function** - in this pop-up menu it is possible to select the tropospheric mapping function, at the moment only 3 models are available, the additional model can be implemented into _Receiver_Work_Space.getSlantMF_.
    - **1 GMF** - Global Mapping Function
    - **2 VMF gridded** - Vienna Mapping Function (they are automatically downloaded when needed)
@@ -371,16 +394,6 @@ There are 3 main panels in this tab: one for the management of the ionosphere, o
    - **2 GPT** -
    - **3 MET files** - use the Meteorological RINEX specified in the following fields.
  * **MET files** - goGPS can use meteorological RINEX files to import temperature, pressure, and humidity from meteorological stations. It automatically interpolates the data at the right elevation and at the station positions (See Meteo_Data.getVMS for more details). The syntax for these files are like  
-
-**Advanced regularization options**
- The regularization of the tropospheric parameters plays a very important factor in their estimation. goGPS is very flexible and many parameters can be tweaked:
- * **Clock regularization** - this is a critical parameter, usually it must not be changed, is set to a very high value meaning basically no regularization. (lower value means higher regularization).
-
-**ZTD (and gradients) estimation** - all the options available for the estimation of ZTD are duplicated for ZTD gradients.
- * **Absolute regularization** - this parameter is rarely changed, a strong regularization causes goGPS to estimate a smaller correction to the a-priori value.
- * **First derivate regularization** - a regularization on the first derivate means to limit the speed of variation of ZTD, a smaller value causes a smoother ZTD estimation.
- * **Spline rate** - goGPS usually estimate an epoch by epoch ZTD but this rapidly increases the size of the normal equations matrix; when processing big networks it might be useful to speed-up the computations by using splines. 
- * **Order of the spline** - goGPS is able to use linear or cubic spline for computing ZTD; when "none" is selected the software will compute an epoch by epoch solution.
 
 [Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#index-of-contents)
 
