@@ -402,6 +402,7 @@ The command `SHOW` allows creating plots and maps. It requires that results are 
  * **PWV** -                Precipitable Water Vapour
  * **STD** -                Zenith Total Delay with slants
  * **RES_STD** -            Slants Total Delay residuals (polar plot)
+ * **TGRAD** -              Tropospheric gradients table - Display a line of arrows (100) for each receiver indicating the direction and magnitude of the tropospheric gradient.
 
 [Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
 
