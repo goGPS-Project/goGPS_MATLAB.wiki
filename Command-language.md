@@ -375,6 +375,8 @@ The command `SHOW` allows creating plots and maps. It requires that results are 
  * **XYZ** -                XYZ Earth-Fixed - Earth-Centered positions - (one plot per receiver)
  * **CKW** -                Clock errors of the last session - (one plot per receiver)
  * **CK** -                 Clock errors - (one plot per receiver)
+ * **MP1** -                Zernike interpolated multipath maps stored in the target receiver (polar plot) - (one plot per frequency/receiver)
+ * **MP2** -                Multipath stacking maps stored in the target receiver (polar plot) - (one plot per frequency/receiver)
  * **SNR** -                Signal to Noise Ratio (polar plot) - (one plot per receiver)
  * **SNRI** -               Signal to Noise Ratio (polar plot, interpolated map) - (one plot per receiver)
  * **OSTAT** -              Observation stats (last session) - (one plot per receiver)
@@ -417,6 +419,7 @@ The tabs "export" in goInspector provides shortcuts to manually call the export 
  * **PLAIN_MAT** -          Save the receiver as plain .mat files (no objects) - this modifier is useful when the results of goGPS must be opened from other languages or older MATLABs, the receivers will be exported as a struct.
  * **REC_MAT** -            Receiver object as .mat file - similar to the previous modifier, this option allows to save any receiver as GNSS_Receiver object.
  * **REC_RIN** -            RINEX file containing the actual data stored in rec.work - this export can be useful to save filtered/synced receiver observations. All the applied PPP corrections and satellite clocks will be removed from the observations before the export.
+ * **MP** -                 Export the multipath maps stored in the GNSS_Station object.
  * **COO_CRD** -            Coordinates .CRD file - the median coordinates stored in the receiver will be saved in a file that can be used in the [Receiver Info tab](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-receiver-info).
  * **XYZ_TXT** -            Coordinates XYZ in plain text format.
  * **ENU_TXT** -            Coordinates local ENU in plain text format.
@@ -505,12 +508,45 @@ This command can be used similarly to `SEID` it has been created as an experimen
 
 [Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
 
+## Multi-path management
+goGPS integrates the possibility of creating and using multi-path maps to mitigate the effect of reflections in the GNSS carrier-phase signals. We create our maps by processing a long period of data (10 days minimum are suggested) with the goGPS uncombined engine, from the obtained carrier phase residuals we can then generate maps of the common "geographical" errors in the polar coordinate system (e.g. Multi-path effects coming from structures are always affecting the signal in the same way, so each satellite transmitting from a certain elevation and angle is always affected by the same multi-path disturbance). Multi-path maps can be then used to mitigate the range errors allowing a better positioning. Our preliminary test shows that coordinates estimated for short sessions (e.g. every 15 minutes / hourly) can be improved by about 15-30% depending on the level of multipath.
+
+Before interpolating the residuals these are selected by filtering the worse observations, in particular in addition to the snooping methods applied in the PPP/NET solutions a 3sigma threshold is used to discard outliers. Residuals falling in a bin of 1 degree in latitude and 360 in longitude are used to evaluate latitude by latitude the variance of the residuals, all the observation above the 3sigma level are ignored in the interpolation process (about 1-1.5% of the data are usually disregarded).
+
+To regularize the solution for each cell of 1x1 degree with less than 2 observations 1 null pseudo-observation is added to the dataset to be interpolated.
+
+For each frequency present in the receiver, two basics methods had been implemented to create multi-path maps:
+1. Stacking maps can be generated from uncombined carrier-phase residuals. The gridding procedure uses cells of 5 degrees in longitude and 1 in latitude, for each cell the mean is taken, each value is converted in polar coordinates and a final grid at the resolution of 0.5 degrees in cartesian coordinate (elevation x azimuth) is created by bi-linear interpolation in the polar coordinate system.
+2. Uncombined carrier-phase residuals are all used in a LS solution to compute the [Zernike expansion](https://www.osapublishing.org/abstract.cfm?uri=josa-66-3-207) coefficients up to degree 47 (can be changed in the code). These coefficients are then used to synthesize a map of 0.5x0.5 degree in the cartesian coordinate system elevation x azimuth (180x720). Zernike polynomials are exceptional to map low degree changes on the disk (e.g. PCV) but for Multipath maps, a higher degree is preferable. Zernike polynomials are capable of describing changes in the signal depending on the distance from the center of the disk, with a radius close to 1 higher frequencies can be represented. In goGPS we perform two analyses at the same degree level using two mapping functions to map the elevation to the unitary radius so that we can better describe the undulations due to multi-path. The two mapping functions are:
+1. m1 = pi/2 * (1-cos(el))
+2. m2 = pi/2 * (1-cos(m1))
+After a first analysis, the second is performed on the residuals of the first and a synthetic final map is computed by adding the two matrixes.
+
+### MPEST
+The command MPEST can be used on a target receiver previously processed in PPP/NET with the uncombined engine that still contains uncombined phase residuals. It automatically generates two maps for each frequency: one estimated from Zernike interpolation and the second by simple stacking. If multi-path mitigation is enabled, at the end of the computations, the command applies the corrections to the phase observations contained into the receiver. The result of the command is stored in the obj of class GNSS_Staion in the field ant_mp.
+
+Use `EXPORT T* MP` to export a multipath map.
+
+**Usage example:**
+_Multipath maps creation_
+```
+PAR S*
+   FOR T*
+      LOAD T$ @30s
+      PREPRO T$ -s=G
+      PPP T$ -U
+   END
+   PUSHOUT T*
+END
+MPEST T*
+EXPORT T* MP
+```
+
 ## Other Commands
 Additional commands may be used to do minor operations, such as clean part of the objects to free up space, rename receivers, compute simplified positions, or filter observations:
 
 ### RENAME
 Rename is a simple command that allows setting the Marker Name of a receiver, this may be useful when comparing the same receiver processed with different approaches 
-
 
 **Usage example:**
 _Suppose to compare the station ZIMM processed with GPS only, GLONASS only and Galileo only, one may rename the station, loaded tree times from the same RINEX file, as ZIMG, ZIMR, ZIME, to display different labels in the plot_
