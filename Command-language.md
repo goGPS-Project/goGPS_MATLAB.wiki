@@ -520,8 +520,8 @@ To regularize the solution for each cell of 1x1 degree with less than 2 observat
 For each frequency present in the receiver, two basics methods had been implemented to create multipath maps:
 1. Stacking maps can be generated from uncombined carrier-phase residuals. The gridding procedure uses cells of 5 degrees in longitude and 1 in latitude, for each cell the mean is taken, each value is converted in polar coordinates and a final grid at the resolution of 0.5 degrees in cartesian coordinate (elevation x azimuth) is created by bi-linear interpolation in the polar coordinate system.
 2. Uncombined carrier-phase residuals are all used in a LS solution to compute the [Zernike expansion](https://www.osapublishing.org/abstract.cfm?uri=josa-66-3-207) coefficients up to degree 47 (can be changed in the code). These coefficients are then used to synthesize a map of 0.5x0.5 degree in the cartesian coordinate system elevation x azimuth (180x720). Zernike polynomials are exceptional to map low degree changes on the disk (e.g. PCV) but for Multipath maps, a higher degree is preferable. Zernike polynomials are capable of describing changes in the signal depending on the distance from the center of the disk, with a radius close to 1 higher frequencies can be represented. In goGPS we perform two analyses at the same degree level using two mapping functions to map the elevation to the unitary radius so that we can better describe the undulations due to multipath. The two mapping functions are:
-* m1 = pi/2 * (1-cos(el))
-* m2 = pi/2 * (1-cos(m1))
+   * m1 = pi/2 * (1-cos(el))
+   * m2 = pi/2 * (1-cos(m1))
 After a first analysis, the second is performed on the residuals of the first and a synthetic final map is computed by adding the two matrixes.
 
 ### MPEST
