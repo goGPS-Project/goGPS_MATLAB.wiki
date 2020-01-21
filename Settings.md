@@ -266,12 +266,13 @@ The list of corrections that can be applied to the GNSS observations are:
  * **"Receiver PCO/PCV"** - phase center offsets and variations, the magnitude of this effect depends on the antenna type
  * **"Solid Earth Tide"** - tides due to Earth's crust movements (tens of centimeter).
  * **"Pole Earth Tide"** - tides due to the wobbling of the Earth rotation axis (up to 2.5 cm vertical - 0.7 cm horizontal).
- * **"Phase Wind Up"** - effect only phases due to the electromagnetic nature of circularly polarised waves, it depends on the relative orientation of satellite and receiver antennas (some centimeters).
+ * **"Phase Wind Up"** - affect only phases due to the electromagnetic nature of circularly polarised waves, it depends on the relative orientation of satellite and receiver antennas (some centimeters).
  * **"Shapiro Delay"** - relativistic effect (less than 2 cm).
  * **"Ocean Loading"** - due to ocean tides deformations of the seafloor and a surface displacement of adjacent land (few centimeters).
  * **"Atmospheric Loading"** - this effect is due to the variation of the atmospheric pressure.
  * **"High Order Ionosphere"** - effect due to the second, and third-order due to the signal passing through the ionosphere.
  * **"Use a-priori Iono Model"** - effect of ionosphere computed with the model selected in the [Athmosphere tab](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-atmosphere), this is very useful in case of ionospheric interpolation.
+ * **"Multipath mitigation"** - with this pop-up menu the user can choose to try to mitigate multipath using previously generated multipath maps. It is possible to choose between a map based on a Zernike polynomials expansion or a staking map of residuals, see the command section **[Multipath management](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#multi-path-management)** for further details.
 
 [Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#index-of-contents)
 
