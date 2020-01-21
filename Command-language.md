@@ -26,6 +26,8 @@ goGPS have been designed to be flexible and expandable. To allow different types
       * [SEID](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#seid)
       * [SID](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#sid)
       * [REMIONO](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#remiono)
+   1. [Multi-path management](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#multi-path-management)
+      * [MPTEST](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#mptest)
    1. [Other Commands](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#other-commands)
       * [RENAME](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#rename)
       * [EMPTY](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#empty)
@@ -541,6 +543,8 @@ END
 MPEST T*
 EXPORT T* MP
 ```
+
+[Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
 
 ## Other Commands
 Additional commands may be used to do minor operations, such as clean part of the objects to free up space, rename receivers, compute simplified positions, or filter observations:
