@@ -23,7 +23,7 @@ Many thanks to all the developers sharing their work for the entire community!
 The best way to try goGPS at the moment is through the GitHub repository that is continuously updated.
 When any bug is found and reported on GitHub we try to fix it as fast as we can.
 
-1. Clone the repo in the folder you prefer `git clone https://github.com/goGPS-Project/goGPS_MATLAB.git goGPS_MATLAB`
+1. Clone the repo in the folder you prefer, either by the standard git clone command `git clone https://github.com/goGPS-Project/goGPS_MATLAB.git goGPS_MATLAB`, or by using your preferred Git client (e.g. Github Desktop, GitKraken, SourceTree, ...)
 2. Install [GUI Layout Toolbox](https://www.mathworks.com/matlabcentral/fileexchange/47982-gui-layout-toolbox). It will be automatically prompted at the first execution of goGPS GUI
 3. Request LAMBDA v3 to have its support for Integer Ambiguity Fixing
    - copy the LAMBDA folder into `<install_dir>/goGPS/positioning/lambda/lambda_v3`
