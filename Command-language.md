@@ -511,18 +511,32 @@ This command can be used similarly to `SEID` it has been created as an experimen
 [Go back to the Index of contents](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#index-of-contents)
 
 ## Multipath management
-goGPS integrates the possibility of creating and using multipath maps to mitigate the effect of reflections in the GNSS carrier-phase signals. We create our maps by processing a long period of data (10 days minimum are suggested) with the goGPS uncombined engine, from the obtained carrier phase residuals we can then generate maps of the common "geographical" errors in the polar coordinate system (e.g. Multipath effects coming from structures are always affecting the signal in the same way, so each satellite transmitting from a certain elevation and angle is always affected by the same multipath disturbance). Multipath maps can be then used to mitigate the range errors allowing a better positioning. Our preliminary test shows that coordinates estimated for short sessions (e.g. every 15 minutes/hourly) can be improved by about 15-30% depending on the level of multipath.
+goGPS integrates the possibility of creating and using multipath maps to mitigate the effect of reflections in the GNSS carrier-phase signals. We create our maps by processing a long period of data (10 days minimum are suggested) with the goGPS uncombined engine. From the obtained carrier phase residuals we can then generate maps of the common "geographical" errors in the polar coordinate system (e.g. Multipath effects coming from structures are always affecting the signals the same way, so each satellite transmitting from a certain elevation and angle is always affected by the same multipath disturbance). Multipath maps can be then used to mitigate the range errors allowing a better positioning. Our preliminary test shows that coordinates estimated for short sessions (e.g. every 15 minutes/hourly) can be improved by about 15-30% depending on the level of multipath.
 
 Before interpolating the residuals these are selected by filtering the worse observations, in particular in addition to the snooping methods applied in the PPP/NET solutions a 3sigma threshold is used to discard outliers. Residuals falling in a bin of 1 degree in latitude and 360 in longitude are used to evaluate latitude by latitude the variance of the residuals, all the observation above the 3sigma level are ignored in the interpolation process (about 1-1.5% of the data are usually disregarded).
 
+![Residuals and outliers](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/ResOutliers.png)
+
 To regularize the solution for each cell of 1x1 degree with less than 2 observations 1 null pseudo-observation is added to the dataset to be interpolated.
 
-For each frequency present in the receiver, two basics methods had been implemented to create multipath maps:
-1. Stacking maps can be generated from uncombined carrier-phase residuals. The gridding procedure uses cells of 5 degrees in longitude and 1 in latitude, for each cell the mean is taken, each value is converted in polar coordinates and a final grid at the resolution of 0.5 degrees in cartesian coordinate (elevation x azimuth) is created by bi-linear interpolation in the polar coordinate system.
-2. Uncombined carrier-phase residuals are all used in a LS solution to compute the [Zernike expansion](https://www.osapublishing.org/abstract.cfm?uri=josa-66-3-207) coefficients up to degree 47 (can be changed in the code). These coefficients are then used to synthesize a map of 0.5x0.5 degree in the cartesian coordinate system elevation x azimuth (180x720). Zernike polynomials are exceptional to map low degree changes on the disk (e.g. PCV) but for Multipath maps, a higher degree is preferable. Zernike polynomials are capable of describing changes in the signal depending on the distance from the center of the disk, with a radius close to 1 higher frequencies can be represented. In goGPS we perform two analyses at the same degree level using two mapping functions to map the elevation to the unitary radius so that we can better describe the undulations due to multipath. The two mapping functions are:
+For each frequency present in the receiver, a multi-step procedure is used to generate the goGPS multipath maps
+1. Uncombined carrier-phase residuals are all used in a LS solution to compute the [Zernike expansion](https://www.osapublishing.org/abstract.cfm?uri=josa-66-3-207) coefficients up to degree 43 (can be changed in the code). These coefficients are then used to synthesize a map of 0.5x0.5 degree in the cartesian coordinate system elevation x azimuth (180x720). Zernike polynomials are exceptional to map low degree changes on the disk (e.g. PCV) but for Multipath maps, a higher degree is preferable. Zernike polynomials are capable of describing changes in the signal depending on the distance from the center of the disk, with a radius close to 1, higher frequencies can be represented. In goGPS we perform two analyses at the same degree level using two mapping functions to map the elevation to the unitary radius so that we can better describe the undulations due to multipath. The two mapping functions are:
    * m1 = pi/2 * (1-cos(el))
    * m2 = pi/2 * (1-cos(m1))
 After a first analysis, the second is performed on the residuals of the first and a synthetic final map is computed by adding the two matrixes.
+
+![MP Step 1, 2](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/MP_Steps_1_2.png)
+_The figures show the maps retrieved from the two iterations of the Zernike based interpolation for the WTZZ station._
+
+2. Stacking maps can be generated from the residuals of the previous step that provides an interpolation of the lower frequencies. The gridding procedure uses cells of 5 degrees in longitude and 1 in latitude, for each cell the mean is taken, each value is converted in polar coordinates and a final grid at the resolution of 0.5 degrees in cartesian coordinate (elevation x azimuth) is created by bi-linear interpolation in the polar coordinate system.
+
+![MP Step 3](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/MP_Steps_3.png)
+_This is the final gridding step on the residuals of the WTZZ station._
+
+At the final step, the maps are summed all together to generate two possible applicable models, the first smoother, and the second containing the higher frequencies of the staking map. The user can decide the map that works best in his project by selecting it in the settings.
+
+![MP final maps](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/MP_Final.png)
+_On the left the smoother solution, on the right the highest details of the staking are preserved_
 
 ### MPEST
 The command MPEST can be used on a target receiver previously processed in PPP/NET with the uncombined engine that still contains uncombined phase residuals. It automatically generates two maps for each frequency: one estimated from Zernike interpolation and the second by simple stacking. If multipath mitigation is enabled, at the end of the computations, the command applies the corrections to the phase observations contained into the receiver. The result of the command is stored in the obj of class GNSS_Staion in the field ant_mp.
