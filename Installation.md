@@ -26,14 +26,15 @@ When any bug is found and reported on GitHub we try to fix it as fast as we can.
 1. Clone the repo in the folder you prefer, either by the standard git clone command `git clone https://github.com/goGPS-Project/goGPS_MATLAB.git goGPS_MATLAB`, or by using your preferred Git client (e.g. Github Desktop, GitKraken, SourceTree, ...)
 2. Install [GUI Layout Toolbox](https://www.mathworks.com/matlabcentral/fileexchange/47982-gui-layout-toolbox). It will be automatically prompted at the first execution of goGPS GUI
 3. Request LAMBDA v3 to have its support for Integer Ambiguity Fixing
-   - copy the LAMBDA folder into `<install_dir>/goGPS/positioning/lambda/lambda_v3`
-4. download and install [aria2](https://aria2.github.io) for faster downloads
-   - **Windows**: nothing to do (a version of aria2 is already included in goGPS)
-   - **Linux** (Debian based): `sudo apt-get install aria2`
-   - **Mac OS** (Using [brew](https://brew.sh)): `brew install aria2`
+    * copy the LAMBDA folder into `<install_dir>/goGPS/positioning/lambda/lambda_v3`
+4. Download and install [aria2](https://aria2.github.io) for faster downloads
+    * **Windows**: nothing to do (a version of aria2 is already included in goGPS)
+    * **Linux** (Debian based): `sudo apt-get install aria2`
+    * **Mac OS** (Using [brew](https://brew.sh)): `brew install aria2`
 
 # Directories of goGPS
 When a clone of the repository is downloaded from GitHub a set of folders will appear in the installation dir.
+
 * **docs** - contains a collection of some files useful for the development of goGPS
 * **icons** - contains the set of icons to be used by the logging window
 * **goGPS** - is the main folder containing the goGPS code
@@ -105,8 +106,9 @@ goGPS_MATLAB
 
 # Execution
 To use go GPS you just need to move into goGPS folder and execute goGPS
+
 1. Move into goGPS folder `cd <install_dir>/goGPS`
 2. Execute `goGPS`
 
 If everything works a GUI like this should appear on your screen:
-![goGPS Main Window](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_MainWindow.png)
+![goGPS Main Window](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_MainWindow.png?raw=true)
