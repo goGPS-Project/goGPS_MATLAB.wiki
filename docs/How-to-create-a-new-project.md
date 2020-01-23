@@ -4,13 +4,13 @@ The easiest way to create a new goGPS project is by using the provided GUI or co
 
 Open the goGPS interface by executing `goGPS` in the MATLAB Command Window.
 
-![Menu Project New](https://gogps-project.github.io/wiki/images/menu_new_prj.png?raw=true)
+![Menu Project New](./images/menu_new_prj.png?raw=true)
 
 * From the `Menu` choose `Project` -> `New`
 
 goGPS will open this window:
 
-![Create New Project GUI](https://gogps-project.github.io/wiki/images/new_prj.png?raw=true)
+![Create New Project GUI](./images/new_prj.png?raw=true)
 
 Fill all the fields.
 
@@ -35,8 +35,8 @@ At this point, the new project can be customized and executed.
 
 ## **Useful links**
 
- * [Wiki settings page](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings) - for the meaning of all the parameters
- * [Wiki Command language page](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language) - for a description of all the available commands
+ * [Wiki settings page](./Settings) - for the meaning of all the parameters
+ * [Wiki Command language page](./Command-language) - for a description of all the available commands
 
 ## Tip
-A goGPS project is usually stored in a folder with a fixed structure, although all the directories could be changed in the settings file, we suggest to keep the original structure (see the section [Directories of goGPS](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Installation/_edit#directories-of-gogps)). Ephemerides and external resources can be stored within the project folder, but since the same resource could be used in different projects we keep them in folders common among all the projects.
+A goGPS project is usually stored in a folder with a fixed structure, although all the directories could be changed in the settings file, we suggest to keep the original structure (see the section [Directories of goGPS](./Installation/_edit#directories-of-gogps)). Ephemerides and external resources can be stored within the project folder, but since the same resource could be used in different projects we keep them in folders common among all the projects.

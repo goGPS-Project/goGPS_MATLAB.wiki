@@ -63,7 +63,7 @@ END
 Every `FOR` loop must be terminated with an `END`. Sessions must be selected according to "[How to select sessions](#how-to-select-sessions)" and receivers according to "[How to select receivers](#how-to-select-receivers)"
 
 ###PUSHOUT
-To save the results of the processing in the out part of the receiver `PUSHOUT` is called on all the target receivers. At least one target receiver must be specified. The results to be copied from the receiver work-space (of a single session) to the receiver output (of multiple sessions) are specified in the [processing panel](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-processing)
+To save the results of the processing in the out part of the receiver `PUSHOUT` is called on all the target receivers. At least one target receiver must be specified. The results to be copied from the receiver work-space (of a single session) to the receiver output (of multiple sessions) are specified in the [processing panel](./Settings#tab-processing)
 
 **Usage example:**
 ```
@@ -118,12 +118,12 @@ FOR S*
 END
 ```
 
-The [setting panels](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#gogps-settings) are used to define the main options of these parameters but some modifiers can be used in the goGPS language commands.
+The [setting panels](./Settings#gogps-settings) are used to define the main options of these parameters but some modifiers can be used in the goGPS language commands.
 
 Here it follows the description of each command. 
 
 ### LOAD
-The load command allows the software to import data from RINEX files. The files that are going to be loaded are selected in [Data Sources tab](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-data-sources) and are relative to the current session. One or multiple targets need to be specified for the command to work. goGPS imports all the data at the rate stored into the RINEX files for all the constellation enabled in [Pre-Processing tab](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-pre-processing) unless some modifiers are used
+The load command allows the software to import data from RINEX files. The files that are going to be loaded are selected in [Data Sources tab](./Settings#tab-data-sources) and are relative to the current session. One or multiple targets need to be specified for the command to work. goGPS imports all the data at the rate stored into the RINEX files for all the constellation enabled in [Pre-Processing tab](./Settings#tab-pre-processing) unless some modifiers are used
 
 **Command modifiers:**
 
@@ -142,7 +142,7 @@ LOAD T* @30s -s=GE
 
 ### PREPRO
 The pre-processing command is a mandatory command to prepare the loaded observations for further operations. In this function goGPS performs different tasks: 
- 1. code **positioning** - needed for computing a good a-priori position of the receiver, this is done unless a-priori coordinates are provided with a coordinate file in [Receiver Info tab](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-receiver-info);
+ 1. code **positioning** - needed for computing a good a-priori position of the receiver, this is done unless a-priori coordinates are provided with a coordinate file in [Receiver Info tab](./Settings#tab-receiver-info);
  1. computation of **clock delays** (from code observations)
  1. computation of **satellite positions** at the time of signals transmission
  1. **synchronization** of the receiver to the nominal epoch of observation - low-cost receivers, and some geodetic ones may read the observations with an incorrect inconstant rate. To avoid problems in network solutions, and to restore a constant observation rate goGPS apply a correction term to all the observations to "move" them to the proper epoch. This term is computed by taking the difference of the synthesized pseudo-ranges at the nominal (transmission) time and at the observed (transmission) time (e.g. shifted by a few milliseconds).
@@ -235,7 +235,7 @@ goGPS uses a custom implementation of parallelism based on a master-slaves appro
 ```
 gos = Go_Slave.getInstance(); gos.live();
 ```
-The MATLAB executing goGPS is the Master that dispatches jobs and collects results. All the communications are managed by writing and reading files on a disk, it is important for speed purposes that this folder is created on a fast drive. The "communication" directory path is set in the project ini file and can be modified in the [Advanced tab](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-advanced) of the GUI.
+The MATLAB executing goGPS is the Master that dispatches jobs and collects results. All the communications are managed by writing and reading files on a disk, it is important for speed purposes that this folder is created on a fast drive. The "communication" directory path is set in the project ini file and can be modified in the [Advanced tab](./Settings#tab-advanced) of the GUI.
 
 The class `Parallel_Manager` have been created to manage the parallel slaves:
  * **`Parallel_Manager.killAll();`** run this to kill background slaves
@@ -430,7 +430,7 @@ The tabs "export" in goInspector provides shortcuts to manually call the export 
  * **REC_MAT** -            Receiver object as .mat file - similar to the previous modifier, this option allows to save any receiver as GNSS_Receiver object.
  * **REC_RIN** -            RINEX file containing the actual data stored in rec.work - this export can be useful to save filtered/synced receiver observations. All the applied PPP corrections and satellite clocks will be removed from the observations before the export.
  * **MP** -                 Export the multipath maps stored in the GNSS_Station object.
- * **COO_CRD** -            Coordinates .CRD file - the median coordinates stored in the receiver will be saved in a file that can be used in the [Receiver Info tab](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Settings#tab-receiver-info).
+ * **COO_CRD** -            Coordinates .CRD file - the median coordinates stored in the receiver will be saved in a file that can be used in the [Receiver Info tab](./Settings#tab-receiver-info).
  * **XYZ_TXT** -            Coordinates XYZ in plain text format.
  * **ENU_TXT** -            Coordinates local ENU in plain text format.
  * **GEO_TXT** -            Coordinates Geodetic in plain text format.

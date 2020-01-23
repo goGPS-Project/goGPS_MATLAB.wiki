@@ -113,4 +113,4 @@ To use go GPS you just need to move into goGPS folder and execute goGPS
 2. Execute `goGPS`
 
 If everything works a GUI like this should appear on your screen:
-![goGPS Main Window](https://gogps-project.github.io/wiki/images/goGPS_MainWindow.png?raw=true)
+![goGPS Main Window](./images/goGPS_MainWindow.png?raw=true)
