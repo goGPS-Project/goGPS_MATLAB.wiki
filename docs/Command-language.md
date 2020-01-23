@@ -1,6 +1,6 @@
 # goGPS command language
 goGPS have been designed to be flexible and expandable. To allow different types of processing and complex operations a pseudo-language have been created. It allows sequential and parallel operations. On this page, the meaning of all the commands can be found. For a short Help on all the commands available type `goHelpCommands` in MATLAB command window.
-![goGPS Language Help]( /goGPS_LanguageHelp.png?raw=true)
+![goGPS Language Help](./images/goGPS_LanguageHelp.png?raw=true)
 ## Index of contents
    1. [Receiver data organization](#receiver-data-organization)
    1. [Minimal script](#minimal-script)

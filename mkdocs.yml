@@ -1,4 +1,4 @@
-site_name: Wiki
+site_name: goGPS Wiki
 nav:
     - Home: Home.md
     - About: Introduction.md
@@ -6,4 +6,4 @@ nav:
     - Settings: Settings.md
     - Command language: Command-language.md
     - HowTo create a new project: How-to-create-a-new-project.md
-theme: windmill
+theme: material
