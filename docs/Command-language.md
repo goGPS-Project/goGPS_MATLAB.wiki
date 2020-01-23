@@ -1,6 +1,6 @@
 # goGPS command language
 goGPS have been designed to be flexible and expandable. To allow different types of processing and complex operations a pseudo-language have been created. It allows sequential and parallel operations. On this page, the meaning of all the commands can be found. For a short Help on all the commands available type `goHelpCommands` in MATLAB command window.
-![goGPS Language Help](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_LanguageHelp.png?raw=true)
+![goGPS Language Help]( /goGPS_LanguageHelp.png?raw=true)
 ## Index of contents
    1. [Receiver data organization](#receiver-data-organization)
    1. [Minimal script](#minimal-script)
@@ -356,14 +356,14 @@ The methods of the classes that show plots or maps have the prefix `show`, while
 
 Many options are available for creating plots, for this reason, a simplified GUI has been created. It can be opened by typing `goInspector` in the MATLAB command window, but it will be automatically displayed by goGPS at the end of its execution if the GUI is enabled.
 
-![goInspector](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goInspector.png?raw=true)
+![goInspector](./images/goInspector.png?raw=true)
 
 This interface is still under development and more plots and exports will be added in the future.
 
 ### SHOW
 The command `SHOW` allows creating plots and maps. It requires that results are already computed and stored in the receiver(s). There are many `SHOW` modifiers that can be used, each is a shortcut to a class method. The two tabs "plot 1" and "plot 2" in goInspector provide a fast method to call them manually
 
-![goInspector_plot1_2](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goInspector_plot1_2.png?raw=true)
+![goInspector_plot1_2](./images/goInspector_plot1_2.png?raw=true)
 
 **Command modifiers:**
 
@@ -421,7 +421,7 @@ The command `SHOW` allows creating plots and maps. It requires that results are 
 This command is used to save on disk the results computed with goGPS.
 The tabs "export" in goInspector provides shortcuts to manually call the export methods.
 
-![goInspector_export](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goInspector_export.png?raw=true)
+![goInspector_export](./images/goInspector_export.png?raw=true)
 
 **Command modifiers:**
 
@@ -455,7 +455,7 @@ This command allows comparing the results obtained with goGPS with external sour
  * **IGS_ZTD**-            Use IGS results for ZTD validation - for every IGS station processed the function will generate a plot with the ZTD estimated by goGPS and the official one of IGS, a table with all the statistics will be shown in the log, and a final map to recap the differences in terms of mean and standard deviation will be displayed.
  * **RAOB**-               Use RAOB for ZTD validation - for every radiosonde launching site the function will generate a plot with the ZTD estimated by goGPS and the one obtained by integration of the RAOB data, a table with all the statistics will be shown in the log, and a final map to recap the differences in terms of mean and standard deviation will be displayed. Radiosondes are usually launched from airports and not all the GNSS stations have close launching sites for making a comparison, goGPS will use the closest site or all the radiosondes falling in the area containing the processed receivers. The data needed by goGPS will be automatically downloaded from the [University of Wyoming](http://weather.uwyo.edu/upperair/sounding.html) website. The ZTD computed by goGPS in the radiosonde launch site is obtained by natural interpolation with all the GNSS stations used for the validation. **Note:** all the radiosondes used for this validation are launched every day at 00 and 12 UTC, only two points per day will be available. **Warning:** The radiosonde ZTD is formed with the integration of a column of water vapor that might not be vertical in the presence of winds, making the value obtained different with respect to the one estimated by goGPS.
 
-![all_RAOB](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/all_RAOB.png?raw=true)
+![all_RAOB](./images/all_RAOB.png?raw=true)
 
 To display this map run `Radiosonde.showMap(Radiosonde.getRaobList)` from the MATLAB command line. If anyone finds that a radiosonde site is missing in goGPS is invited to open a goGPS issue on GitHub. For a map with all the close radiosonde sites exec `SHOW T* DTM_MAP_R` on goGPS inspector.
 
@@ -525,7 +525,7 @@ goGPS integrates the possibility of creating and using multipath maps to mitigat
 
 Before interpolating the residuals these are selected by filtering the worse observations, in particular in addition to the snooping methods applied in the PPP/NET solutions a 3sigma threshold is used to discard outliers. Residuals falling in a bin of 1 degree in latitude and 360 in longitude are used to evaluate latitude by latitude the variance of the residuals, all the observation above the 3sigma level are ignored in the interpolation process (about 1-1.5% of the data are usually disregarded).
 
-![Residuals and outliers](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/ResOutliers.png?raw=true)
+![Residuals and outliers](./images/ResOutliers.png?raw=true)
 
 To regularize the solution for each cell of 1x1 degree with less than 2 observations 1 null pseudo-observation is added to the dataset to be interpolated.
 
@@ -537,17 +537,17 @@ For each frequency present in the receiver, a multi-step procedure is used to ge
    
 After a first analysis, the second is performed on the residuals of the first and a synthetic final map is computed by adding the two matrixes.
 
-![MP Step 1, 2](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/MP_Steps_1_2.png?raw=true)
+![MP Step 1, 2](./images/MP_Steps_1_2.png?raw=true)
 _The figures show the maps retrieved from the two iterations of the Zernike based interpolation for the WTZZ station._
 
 2. Stacking maps can be generated from the residuals of the previous step that provides an interpolation of the lower frequencies. The gridding procedure uses cells of 5 degrees in longitude and 1 in latitude, for each cell the mean is taken, each value is converted in polar coordinates and a final grid at the resolution of 0.5 degrees in cartesian coordinate (elevation x azimuth) is created by bi-linear interpolation in the polar coordinate system.
 
-![MP Step 3](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/MP_Steps_3.png?raw=true)
+![MP Step 3](./images/MP_Steps_3.png?raw=true)
 _This is the final gridding step on the residuals of the WTZZ station._
 
 At the final step, the maps are summed all together to generate two possible applicable models, the first smoother, and the second containing the higher frequencies of the staking map. The user can decide the map that works best in his project by selecting it in the settings.
 
-![MP final maps](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/MP_Final.png?raw=true)
+![MP final maps](./images/MP_Final.png?raw=true)
 _On the left the smoother solution, on the right the highest details of the staking are preserved_
 
 ### MPEST

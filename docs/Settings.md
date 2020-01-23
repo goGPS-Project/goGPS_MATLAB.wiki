@@ -5,7 +5,7 @@ This is fully mapped to an object instance of a class Main_Settings and always a
 The .ini file can be edited using a normal text editor and passed to goGPS to run automatically.
 You can also modify 99% of the settings using the goGPS Edit GUI that will be automatically loaded on goGPS start, the remaining 1% of the settings can be found together with the plain text ini file in the Advanced TAB of the interface.
 
-![goGPS Advanced Tab](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Advanced.png?raw=true)
+![goGPS Advanced Tab](./images/goGPS_Advanced.png?raw=true)
 
 In the following sections, it is possible to find a description of all the elements present in the current goGPS Edit Settings Interface and the corresponding parameter present in the setting file.
 
@@ -74,7 +74,7 @@ At the right of the sidebar, some tabs are containing the various global setting
 
 ### Tab Advanced
 This tab is used to change all the settings including the hidden ones.
-![goGPS Advanced Tab](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Advanced.png?raw=true)
+![goGPS Advanced Tab](./images/goGPS_Advanced.png?raw=true)
 In the **editor** a copy of the current ini config file is present and it can be modified directly. Two **buttons** are used to refresh the UI when the ini file is changed.
 
 **Communication dir** is the directory used by goGPS parallelism to communicate with the slave processors. This must be seen by all the Slave processes and the Master (a.k.a. the MATLAB process running the full goGPS)
@@ -83,7 +83,7 @@ In the **editor** a copy of the current ini config file is present and it can be
 
 ### Tab Resources
 The Resource tab contains all the settings defining the kind of orbits that need to be used, and the location of all the downloadable resources. **Note:** the Antenna file, the Geoid, and the Geomagnetic reference field are provided together with the code of goGPS, and updated constantly on the GitHub repository, while all the other resources are **automatically downloaded** and saved into the specified folders by goGPS (if the download flag is checked).
-![goGPS Resources](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Resources.png?raw=true)
+![goGPS Resources](./images/goGPS_Resources.png?raw=true)
 In this tab many commands and fields are present, the first information that can be seen here is the location of the remote_resources.ini file that can be found at the top of the tab. This **resource file** contains all the information needed to find and download a goGPS resource (e.g. orbits, clock errors, Vienna Mapping Functions), together with their names. Generally, this file must never be changed, a more detailed guide on about file will be added to this wiki.
 To use orbits or other resources from a center not available in the list of goGPS centers the remote_resource.ini file must be modified manually (if you have a center to suggest and want it to be added to the remote_resource file open a ticket in GitHub and we will add it as soon as we can).
 
@@ -135,18 +135,18 @@ Below the button follows the list of all the local paths of the resources.
 
 ### Tab Commands
 This is the main tab where the sequence of commands that goGPS will perform during his execution are defined.
-![goGPS Commands](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_MainWindow.png?raw=true)
+![goGPS Commands](./images/goGPS_MainWindow.png?raw=true)
 The components that can be seen here are just 3:
 * On the right there is an editor containing some command list *Execution examples* for various kinds of processing. The user cannot interact with this, it can only copy parts of the code present here.
 * On the left there is another editor where the user can type to commands to be executed by goGPS. The commands must be written according to the [goGPS command language](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#gogps-command-language)
 * At the bottom of the editor, there is a button that will open a window that displays a simple command language help with the list of all the commands available and their corresponding parameters.
-![goGPS Language Help](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_LanguageHelp.png?raw=true)
+![goGPS Language Help](./images/goGPS_LanguageHelp.png?raw=true)
 
 [Go back to the Index of contents](#index-of-contents)
 
 ### Tab Data Sources
 In this tab, the user defines the location of the observation files, the period of processing, and the size of the sessions.
-![goGPS Data Sources](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_DataSource.png?raw=true)
+![goGPS Data Sources](./images/goGPS_DataSource.png?raw=true)
 
 * **"Project home directory"** - this field points to the <prj_home>. The project home is the folder containing all the folders of the project. It is very important to notice that all the relative paths that can be used in the configuration start from this folder, this allows having a portable project as long as into the .ini file all the other resources paths are written as relative paths and everything is moved together. The GUI automatically translates full paths to relative paths.
 
@@ -175,7 +175,7 @@ As long as the resources and observations files are defined with time keywords g
 ### Tab Receiver Info
 This is a tab reserved for receiver specific parameters. In here in the future, it will be possible to set individual parameters for each station to override the generic ones (e.g. trackings to use, cut-off, etc...) but at the moment only coordinates can be provided. At the bottom of the tab, the user can set the path to the directory containing the multipath maps files and the location of the ocean loading file.
 
-![goGPS Receiver Info](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_RecInfo.png?raw=true)
+![goGPS Receiver Info](./images/goGPS_RecInfo.png?raw=true)
 
 * **"CRD filename"** - points to the coordinate file of all the stations. This is the only field in this tab to have a corresponding matching in the `.ini` setting file, goGPS import the coordinate file before starting the computations, for this reason, any **unsaved modification** to the coordinates will be **ignored** during the processing.
 * **"Coordinate table"** - this is a table containing information loaded from the coordinate files, to modify them the user can directly manipulate the file with a text editor or through this interface. At the moment the data stored into the coordinate file are:
@@ -199,13 +199,13 @@ This is a tab reserved for receiver specific parameters. In here in the future, 
 
 * **"Multipath mitigation dir"** - this is the directory containing receiver specific multipath maps.
 * **"Ocean loading filename"** - this is a resource that cannot be downloaded automatically and is strictly related to the stations. The resources tab requires little modifications while this field is typically checked every time a station is added, for this reason, it is positioned just after the definition of the observation files. Ocean loading are stored into a file with `.blq` extension and they have to be generated by [Chalmers website](http://holt.oso.chalmers.se/loading/) using the tide model FES2004. To help the user requests this file with the missing tides the button **"Get missing BLQ"** can be pressed, it will open a window containing the code to copy and paste in the Chalmers website. When they send the ocean tide coefficients via e-mail the user should manually create or append them to the file pointed in this field.
-![goGPS Ocean Loading Helper](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_OceanLoading.png?raw=true)
+![goGPS Ocean Loading Helper](./images/goGPS_OceanLoading.png?raw=true)
 
 [Go back to the Index of contents](#index-of-contents)
 
 ### Tab Pre-Processing
 In this tab, the user can select the data to be processed, set some thresholds for the pre-processing and activate some input modifiers.
-![goGPS Pre-Processing](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_PrePro.png?raw=true)
+![goGPS Pre-Processing](./images/goGPS_PrePro.png?raw=true)
 * **"Constellation Selection"** - this panel allows to activate and de-activate some satellite systems / frequencies. **Note:** 
    1. the user needs to select the proper orbits for the enabled constellations (e.g. use MGEX orbits when various systems are selected);
    2. when processing with the combined engine only the best frequencies are used for creating an iono-free combination;
@@ -218,7 +218,7 @@ In this tab, the user can select the data to be processed, set some thresholds f
 * **"SNR scaled threshold"** - different trackings (e.g. GPS C1C, C1W or GLONASS C1P and C1C) and different frequencies have different SNR scaling. Setting a threshold on 28dB might be good for one tracking, but the same value for another could delete too many values. goGPS try to rescale all the SNR from different systems/frequencies/trackings to the one of C1C (or comparable) to be able to set up a unique SNR limit valid for all the observables instead of setting a different one for each observable. A value between 25-32 dB is generally good. To scale the SNR a rough estimation of the pseudo-ranges noise is performed reducing the data with their synthetic version, biases are removed and the standard deviation of the residuals is computed on a moving window arc by arc. 
 Pseudo-ranges below the threshold are deleted from the receiver before the last estimation of the code-only solution in pre-processing. For more information see the function _remUnderSnrThr_ in _Receiver_Work_Space.m_. In the following figure, the level of noise of a WTZZ (Wetzel) station for GLONASS C1 is compared, C1P has lower noise but also lower SNR, its SNR is scaled to have similar values for the same level of noise of C1C.
 
-![goGPS clock re-alignment](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/SNR_Scaling.png?raw=true)
+![goGPS clock re-alignment](./images/SNR_Scaling.png?raw=true)
 
 * **"Min arc length"** - goGPS will delete any arc smaller than this value, the number is expressed in epochs and not seconds. Remember that the ambiguity of a small arc is generally badly estimated, a reasonable value for this parameter in a 30 seconds processing is 10-12 epochs
 
@@ -237,19 +237,19 @@ For more details see the function _combinePhTrackings_ in _Receiver_Work_Space.m
 * **"Clock re-alignment"** - the satellite clocks estimated by many providers have severe jumps at the end of the day. These are spanning from some centimeters to a few meters; selecting this flag goGPS will try to compensate and correct this jumps (experimental - default "off"). This effect is probably due to the independent estimation of the clock errors among different days. For more details see the function _addClk_ in _Core_Sky.m_. Here follows an example of this jump, seen as a spike in the clock drift of a satellite (expressed in meters):
 
 
-![goGPS clock re-alignment](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_clock_re_alignment.png?raw=true)
+![goGPS clock re-alignment](./images/goGPS_clock_re_alignment.png?raw=true)
 
 
 The effect of this flag influences the solution near midnight GMT when two sets of old and new ephemeris connect. Removing this jump improves the smoothness of the orbits and thus the outlier detection phase that otherwise may find false-positive outliers. In the following example using different orbit providers and processing the ZIMM (Zimmerwald) station with the PPP uncombined goGPS engine we can see how the orbit of GFZ and CNES produce larger deviation in the estimated ZTD with respect to the other solutions:
 
 
-![goGPS clock re-alignment off](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_u2_clock_re_alignment_off.png?raw=true)
+![goGPS clock re-alignment off](./images/goGPS_u2_clock_re_alignment_off.png?raw=true)
 
 
 when the re-alignment flag is selected the solutions change showing the following behaviors:
 
 
-![goGPS clock re-alignment on](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_u2_clock_re_alignment_on.png?raw=true)
+![goGPS clock re-alignment on](./images/goGPS_u2_clock_re_alignment_on.png?raw=true)
 
 
 solutions computed with GFZ and CNES orbits improve, while some of the others are now worse. Use this flag carefully checking case-by-case if this adjustment improves the solution.
@@ -274,7 +274,7 @@ The list of corrections that can be applied to the GNSS observations are:
  * **"Use a-priori Iono Model"** - effect of ionosphere computed with the model selected in the [Athmosphere tab](#tab-atmosphere), this is very useful in case of ionospheric interpolation.
  * **"Multipath mitigation"** - with this pop-up menu the user can choose to try to mitigate multipath using previously generated multipath maps. It is possible to choose between a map based on a Zernike polynomials expansion (smoother) or the version with restored the higher frequencies of staking the residuals, see the command section **[Multipath management](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#multipath-management)** for further details.
 
-![MP final maps](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/MP_Final.png?raw=true)
+![MP final maps](./images/MP_Final.png?raw=true)
 _On the left the smoother solution, on the right the highest details of the staking are preserved_
 
 [Go back to the Index of contents](#index-of-contents)
@@ -282,7 +282,7 @@ _On the left the smoother solution, on the right the highest details of the stak
 ### Tab Processing
 In the processing tab, the user can manipulate the options (PPP and Network adjustment) of the processing engines and select the output to be kept in the output container object.
 
-![goGPS Processing](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Processing.png?raw=true)
+![goGPS Processing](./images/goGPS_Processing.png?raw=true)
 
 **Coordinate estimation**
  * **"Separate antenna center for each GNSS"** - when selected goGPS internally computes different phase antenna centers for each constellation
@@ -362,7 +362,7 @@ In this tab the folder of final storage of the results can be changed. Note that
 ### Tab Regularization
 In this tab, the user can set all the regularization values to be used in the estimation process.
 
-![goGPS Regularization](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Regularization.png?raw=true)
+![goGPS Regularization](./images/goGPS_Regularization.png?raw=true)
 
 **Regularization options**
  The regularization of the tropospheric parameters plays a very important factor in their estimation. goGPS is very flexible and many parameters can be tweaked:
@@ -379,7 +379,7 @@ In this tab, the user can set all the regularization values to be used in the es
 ### Tab Atmosphere
 This tab is used to select the options for better management of the atmospheric effects.  
 
-![goGPS Atmosphere](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/goGPS_Atmosphere.png?raw=true)
+![goGPS Atmosphere](./images/goGPS_Atmosphere.png?raw=true)
 
 **Ionosphere options**
  * **Ionosphere a-priori Model** - in this pop-up menu the user can select the type of a-priori model to be removed from the observations. A good model helps the outlier-detection and pre-processing phase. The available options are:

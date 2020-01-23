@@ -4,13 +4,13 @@ The easiest way to create a new goGPS project is by using the provided GUI or co
 
 Open the goGPS interface by executing `goGPS` in the MATLAB Command Window.
 
-![Menu Project New](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/menu_new_prj.png?raw=true)
+![Menu Project New](./images/menu_new_prj.png?raw=true)
 
 * From the `Menu` choose `Project` -> `New`
 
 goGPS will open this window:
 
-![Create New Project GUI](https://github.com/goGPS-Project/goGPS_graphics/blob/master/user_manual/new_prj.png?raw=true)
+![Create New Project GUI](./images/new_prj.png?raw=true)
 
 Fill all the fields.
 
