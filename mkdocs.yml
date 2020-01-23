@@ -1,9 +1,10 @@
-site_name: goGPS Wiki
+site_name: goGPS MATLAB Wiki 
 nav:
-    - Home: Home.md
+    - Back to home: https://gogps-project.github.io
     - About: Introduction.md
     - Installation: Installation.md
     - Settings: Settings.md
     - Command language: Command-language.md
     - HowTo create a new project: How-to-create-a-new-project.md
 theme: material
+google_analytics: ['UA-156803161-1', 'gogps-project.github.io']
