@@ -1,7 +1,7 @@
 site_name: goGPS MATLAB Wiki 
 nav:
     - Back home: https://gogps-project.github.io
-    - About: Introduction.md
+    - About: https://gogps-project.github.io/about/
     - Installation: Installation.md
     - Settings: Settings.md
     - Command language: Command-language.md
