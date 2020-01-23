@@ -1,6 +1,6 @@
 site_name: goGPS MATLAB Wiki 
 nav:
-    - Back to home: https://gogps-project.github.io
+    - Back home: https://gogps-project.github.io
     - About: Introduction.md
     - Installation: Installation.md
     - Settings: Settings.md
