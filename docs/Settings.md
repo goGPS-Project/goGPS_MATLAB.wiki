@@ -34,18 +34,19 @@ Note: In the main window flags on the left of file or directory paths indicate i
 The goGPS menu allows performing simple operations and opening tools or other windows. It is still under development and will be expanded in the future. 
 
 At the moment it allows to do the following operations:
+
 * **goGPS**
-   - **About** open the about window
+      - **About** open the about window
 * **Options** contains a set of combo modifier of all the settings to perform basic processing
-   - **Set for PPP troposphere estimation**
-   - **Set for NET solution (short baselines - ignore ionosphere - ignore troposphere)**
-   - **Set for NET solution (medium baselines < 20km - ignore ionosphere)**
-   - **Set for NET solution (long baselines - iono-free)**
+      - **Set for PPP troposphere estimation**
+      - **Set for NET solution (short baselines - ignore ionosphere - ignore troposphere)**
+      - **Set for NET solution (medium baselines < 20km - ignore ionosphere)**
+      - **Set for NET solution (long baselines - iono-free)**
 * **Project**
-   - **New** open a window to create a new project. The automatic procedure will guide the user to generate a project folder with its main structure and a new generic settings file.
-   - **Load** load a .ini config file
-   - **Save** save the current configuration on the current .ini file, the current file is displayed in the bar at the bottom of the interface.
-   - **Save As** save the current configuration at the given location
+      - **New** open a window to create a new project. The automatic procedure will guide the user to generate a project folder with its main structure and a new generic settings file.
+      - **Load** load a .ini config file
+      - **Save** save the current configuration on the current .ini file, the current file is displayed in the bar at the bottom of the interface.
+      - **Save As** save the current configuration at the given location
 
 [Go back to the Index of contents](#index-of-contents)
 
@@ -54,6 +55,7 @@ At the moment it allows to do the following operations:
 On the left side of goGPS Edit Interface, there is a side-bar containing basic information about the data that will be available for processing. 
 
 A section dedicated to the processing *sessions* is located at the top, it contains:
+
 * a **Check** button to update the Session limits in the case they are not automatically updated
 * **First** and **Last epoch** to be processed
 * **Duration** (length) of each single session 
@@ -88,36 +90,38 @@ In this tab many commands and fields are present, the first information that can
 To use orbits or other resources from a center not available in the list of goGPS centers the remote_resource.ini file must be modified manually (if you have a center to suggest and want it to be added to the remote_resource file open a ticket in GitHub and we will add it as soon as we can).
 
 List of commands/fields:
+
 * **"Allow automatic download [...]"** - this command is a flag, if enabled it allows goGPS to search for the resources it needs online (always recommended)
 * **Center** pop-up list -  this control allow the select the kind of resources/provider to be used, the main centers are already available in goGPS: IGS, EMR, ESOC, JAXA, CODE, ... at the left of the command, the list of supported constellations is reported for the active choice. E.g. selecting JAXA the supported constellations are "GRJ", each letter represents a constellation:
-   - G GPS (US)
-   - R GLONASS (Russia)
-   - E Galileo (EU)
-   - J QZSS (Japan)
-   - C Beidou (China)
-   - I IRNSS (India)
+      - G GPS (US)
+      - R GLONASS (Russia)
+      - E Galileo (EU)
+      - J QZSS (Japan)
+      - C Beidou (China)
+      - I IRNSS (India)
 * **"Center orbit type preference"** - contains a set of flags to specify the kind of orbit to be used. If more choices are selected the leftmost resource is the primary choice, when a type of resource (e.g. final orbits) is not present (even on a remote server) the next best solution is the one that will be used (e.g. rapid orbits)
 * **"Center iono type preference"** - similarly to the orbits different types of ionospheric models are available with descending quality from left to right
 * **"Resource tree inspector"** - this field cannot be modified, it just shows the remote location of all the resources that are required. All the information it displays are built on run-time from the remote_resource.ini file
 * **"Reset all resources path"** - this button comes in handy when importing a project from another computer, in the settings file the location of the resources may be expressed as a full path and it might be no longer existing in the importing computer. Pressing this button all the resources paths will be reset to their default values. The green/red flags shown in this tab are useful to understand if a file/folder is missing.
 
 Below the button follows the list of all the local paths of the resources.
+
 * Special time keywords can be used in the paths, they will automatically take all the values they can assume in the sessions span:
-  - ${WWWW}    _4 char GPS week_
-  - ${WWWWD}   _4+1 char GPS week + day of the week_
-  - ${D}       _1 char day of the week_
-  - ${3H}      _2 char GPS hour (00, 03, 06, 09, 12, 15, 18, 21)_
-  - ${6H}      _2 char GPS hour (00, 06, 12, 18)_
-  - ${HH}      _2 char GPS hour_
-  - ${QQ}      _2 char GPS quarter of hour (00, 15, 30, 45)_
-  - ${5M}      _2 char GPS five minutes (05, 10, ... , 55)_
-  - ${YYDOY}   _2+3 char GPS year + day of year_
-  - ${YYYY}    _4 char GPS year_
-  - ${YY}      _2 char GPS year_
-  - ${MM}      _2 char GPS month_
-  - ${DD}      _2 char GPS day_
-  - ${DOY}     _3 char GPS day of the year_
-  - ${S}       _1 char session_
+      - ${WWWW}    _4 char GPS week_
+      - ${WWWWD}   _4+1 char GPS week + day of the week_
+      - ${D}       _1 char day of the week_
+      - ${3H}      _2 char GPS hour (00, 03, 06, 09, 12, 15, 18, 21)_
+      - ${6H}      _2 char GPS hour (00, 06, 12, 18)_
+      - ${HH}      _2 char GPS hour_
+      - ${QQ}      _2 char GPS quarter of hour (00, 15, 30, 45)_
+      - ${5M}      _2 char GPS five minutes (05, 10, ... , 55)_
+      - ${YYDOY}   _2+3 char GPS year + day of year_
+      - ${YYYY}    _4 char GPS year_
+      - ${YY}      _2 char GPS year_
+      - ${MM}      _2 char GPS month_
+      - ${DD}      _2 char GPS day_
+      - ${DOY}     _3 char GPS day of the year_
+      - ${S}       _1 char session_
 
 * **"Antenna (ATX) filename"** - here the user has to set the path that points to the antenna file (usually the last IGS file available). This file contains information about Phase Center Offsets (PCOs) and Phase Center Variations (PCVs) of the antennas of the satellites and the receivers. It is a mandatory file, without it, the error in computing a solution can be extremely high. When the antenna for a certain receiver is not found with the proper radome the "NONE" radome is used instead. If no information about a frequency is found the data corresponding to the closest frequency will be used. If no information about a constellation is found the data corresponding to GPS with the closest frequency will be used. **Note:** additional antenna files (in ANTEX format) with custom values can be passed to goGPS, to load them they must be saved into a folder contained in the home of the project you are running, this folder is `<prj_home>/station/ATX/custom/`, the file can have any name but its extension must be `.ATX`.
 * **"Geoid local path"** - in this line the user has to set the location of the geoid grid file (in MATLAB .mat format) used to compute orthometric heights, note that passing a grid of a quasigeoid in here will lead to use normal heights (look at [Vanicek et al 2012](https://www2.unb.ca/gge/Personnel/Vanicek/Vanicek-et-al_CGG-42-1_PROOF.pdf) for more info). For 99.9% of the processing, the included goGPS grid of EGM2008 is more than enough; when a point does not fall on the exact knot of the grid a bilinear (or cubic) interpolation is performed.
@@ -137,8 +141,9 @@ Below the button follows the list of all the local paths of the resources.
 This is the main tab where the sequence of commands that goGPS will perform during his execution are defined.
 ![goGPS Commands](./images/goGPS_MainWindow.png?raw=true)
 The components that can be seen here are just 3:
+
 * On the right there is an editor containing some command list *Execution examples* for various kinds of processing. The user cannot interact with this, it can only copy parts of the code present here.
-* On the left there is another editor where the user can type to commands to be executed by goGPS. The commands must be written according to the [goGPS command language](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#gogps-command-language)
+* On the left there is another editor where the user can type to commands to be executed by goGPS. The commands must be written according to the [goGPS command language](./Command-language#gogps-command-language)
 * At the bottom of the editor, there is a button that will open a window that displays a simple command language help with the list of all the commands available and their corresponding parameters.
 ![goGPS Language Help](./images/goGPS_LanguageHelp.png?raw=true)
 
@@ -153,19 +158,21 @@ In this tab, the user defines the location of the observation files, the period 
 **Sessions**
 In the sessions panel is possible to define the limits of epoch to process, the time keywords used for the definition of the paths will be substituted accordingly to these.
 As long as the resources and observations files are defined with time keywords goGPS allows the definition of flexible limits (e.g. it is possible to process daily sessions even if the observations are stored into hourly RINEX files, and vice-versa)
+
 * **"Start"** - marks the first epoch to process.
 * **"Stop"** - marks the last epoch to process.
 * **"Session duration"** - this is useful to limit the number of epochs to batch process, or to get solutions at higher rates.
-    1. e.g. 86400 seconds - will process 24 hours of data all together in a unique LS adjustment;
-    2. e.g. 3600 seconds - will generate independent (if no buffer is selected) solutions every hour of data to have a series of hourly positions.
+      1. e.g. 86400 seconds - will process 24 hours of data all together in a unique LS adjustment;
+      2. e.g. 3600 seconds - will generate independent (if no buffer is selected) solutions every hour of data to have a series of hourly positions.
 * **"Buffers"** - buffers are an almost unique feature of goGPS, they can be very useful to limit border effects. The epoch in the buffer will concur to the joint LS solution but they will not affect the dimension of the sessions. Only the parameters estimated in the session will be exported in the output receiver object (buffers are never considered).
-    1. e.g. [14400, 14400] seconds - means 3 hours for each buffer, if the session is of 86400 seconds this will make goGPS process a total of 30 hours of data in a unique solution, each session will overlap the next one for a total of 6 hours
+      1. e.g. [14400, 14400] seconds - means 3 hours for each buffer, if the session is of 86400 seconds this will make goGPS process a total of 30 hours of data in a unique solution, each session will overlap the next one for a total of 6 hours
 * **"Smooth troposphere at boundaries"** - this is a flag to be used only when buffers are set different from 0. When set, the tropospheric parameters estimated in the overlap with another session will be merged thus allowing a smoother solution at the change of session.
 * **"Separate coordinates at boundaries"** - when set, the buffer will be used for the estimation of the tropospheric parameters and the phase ambiguities, but not for the positions. A separate set of coordinates will be estimated for each one of the two buffers, this improves the ambiguity estimation and limits the border effect but should not influence (just minimally) the estimated position for the defined session.
 * **"RINEX based session"** - this flag forces the dimension of the session to be exactly the one of the RINEX observation files (this dimension should be homogeneous among all the files).
 * **"Session character list"** - RINEX2 standard naming convention uses a single character to define the session, in these fields it is possible to define the characters to be used. Usually, these are just ["0", "0", "0"] for daily files and ["abcdefghijklmnopqrstuvwx", "a", "x"] for hourly files.
 
 **Stations**
+
 * **"Observation directory"** - this is the root folder containing all the observation files, relative paths in the next field start from here. When selecting a folder containing observation files goGPS try to add all the station present in there to the processing.
 * **"Observation files"** - contains the names and relative paths of the files of the stations (receivers) to be processed. Note that goGPS accept RINEX2 and RINEX3 observations files only.
 * **"Recursive get marker names"** - using this button is possible to add stations in a recursive way starting from a directory.
@@ -206,6 +213,7 @@ This is a tab reserved for receiver specific parameters. In here in the future, 
 ### Tab Pre-Processing
 In this tab, the user can select the data to be processed, set some thresholds for the pre-processing and activate some input modifiers.
 ![goGPS Pre-Processing](./images/goGPS_PrePro.png?raw=true)
+
 * **"Constellation Selection"** - this panel allows to activate and de-activate some satellite systems / frequencies. **Note:** 
    1. the user needs to select the proper orbits for the enabled constellations (e.g. use MGEX orbits when various systems are selected);
    2. when processing with the combined engine only the best frequencies are used for creating an iono-free combination;
@@ -227,12 +235,12 @@ Pseudo-ranges below the threshold are deleted from the receiver before the last 
 
 * **"Trackings combination"** - when this flag is selected carrier-phase observations from multiple trackings of the same frequency are combined using their approximate noise levels as weights, tracking biases and cycle-slips not present on all the trackings are estimated and corrected (experimental - default "on"). 
 For more details see the function _combinePhTrackings_ in _Receiver_Work_Space.m_. To estimate the noise level of each carrier-phase (_ph_) and then the weights the following algorithm is applied:
-   1. `using the position computed at the end of pre-processing (code positioning) compute the synthesized pseudo-ranges (_spr_) for the satellites seen by the receiver`
-   2. `compute the residuals: _ph_ - _spr_`
-   3. `remove relative tracking biases`
-   4. `compute the moving variance (5 epoch window) for each tracking of the same observable (e.g. L1C L1W)`
-   5. `compute a cubic interpolation of the variance with respect to the elevation`
-   6. `compute the weight as 1 / this interpolated index`
+      1. `using the position computed at the end of pre-processing (code positioning) compute the synthesized pseudo-ranges (_spr_) for the satellites seen by the receiver`
+      2. `compute the residuals: _ph_ - _spr_`
+      3. `remove relative tracking biases`
+      4. `compute the moving variance (5 epoch window) for each tracking of the same observable (e.g. L1C L1W)`
+      5. `compute a cubic interpolation of the variance with respect to the elevation`
+      6. `compute the weight as 1 / this interpolated index`
 
 * **"Clock re-alignment"** - the satellite clocks estimated by many providers have severe jumps at the end of the day. These are spanning from some centimeters to a few meters; selecting this flag goGPS will try to compensate and correct this jumps (experimental - default "off"). This effect is probably due to the independent estimation of the clock errors among different days. For more details see the function _addClk_ in _Core_Sky.m_. Here follows an example of this jump, seen as a spike in the clock drift of a satellite (expressed in meters):
 
@@ -255,6 +263,7 @@ when the re-alignment flag is selected the solutions change showing the followin
 solutions computed with GFZ and CNES orbits improve, while some of the others are now worse. Use this flag carefully checking case-by-case if this adjustment improves the solution.
 
 The correction algorithm at the moment is very simple and works as follows:
+
 1. `Take 200 epochs at the left of the file change epoch, and 200 at the right`
 2. `compute std of the drift of the two subsets of data`
 3. `if the jump is greater than the standard deviation compute a correction`
@@ -263,6 +272,7 @@ An offset in a satellite clock in a network solution causes no problems, while i
 
 **PPP corrections** - This panel allows applying all the corrections needed for a Precise Point Positioning. All the corrections are applied at the end of the pre-processing phase, using fixed coordinates. Although all these corrections are not necessary for a network adjustment, applying them allows a better outlier detection. Among all the available corrections "Atmospheric Loading" and "High Order Ionosphere" are the ones with a lesser impact and can be disabled safely. 
 The list of corrections that can be applied to the GNSS observations are:
+
  * **"Receiver PCO/PCV"** - phase center offsets and variations, the magnitude of this effect depends on the antenna type
  * **"Solid Earth Tide"** - tides due to Earth's crust movements (tens of centimeter).
  * **"Pole Earth Tide"** - tides due to the wobbling of the Earth rotation axis (up to 2.5 cm vertical - 0.7 cm horizontal).
@@ -272,7 +282,7 @@ The list of corrections that can be applied to the GNSS observations are:
  * **"Atmospheric Loading"** - this effect is due to the variation of the atmospheric pressure.
  * **"High Order Ionosphere"** - effect due to the second, and third-order due to the signal passing through the ionosphere.
  * **"Use a-priori Iono Model"** - effect of ionosphere computed with the model selected in the [Athmosphere tab](#tab-atmosphere), this is very useful in case of ionospheric interpolation.
- * **"Multipath mitigation"** - with this pop-up menu the user can choose to try to mitigate multipath using previously generated multipath maps. It is possible to choose between a map based on a Zernike polynomials expansion (smoother) or the version with restored the higher frequencies of staking the residuals, see the command section **[Multipath management](https://github.com/goGPS-Project/goGPS_MATLAB/wiki/Command-language#multipath-management)** for further details.
+ * **"Multipath mitigation"** - with this pop-up menu the user can choose to try to mitigate multipath using previously generated multipath maps. It is possible to choose between a map based on a Zernike polynomials expansion (smoother) or the version with restored the higher frequencies of staking the residuals, see the command section **[Multipath management](./Command-language#multipath-management)** for further details.
 
 ![MP final maps](./images/MP_Final.png?raw=true)
 _On the left the smoother solution, on the right the highest details of the staking are preserved_
@@ -285,10 +295,12 @@ In the processing tab, the user can manipulate the options (PPP and Network adju
 ![goGPS Processing](./images/goGPS_Processing.png?raw=true)
 
 **Coordinate estimation**
+
  * **"Separate antenna center for each GNSS"** - when selected goGPS internally computes different phase antenna centers for each constellation
  * **"Additional coordinates rates"** - this function at the moment is used mostly for debugging, it allows to compute up to 3 separate coordinates sets at a different rate. To view their computed values you need to access directly to the object `GNSS_Station`, at the end of execution they will be in `rec(rec_number).work.add_coo` (for the last computed work-space) and `rec(rec_number).out.add_coo` (for the complete series of outputs).
 
 **Generic Options**
+
  * **"Observation weighting"** - Select the type of observation weighting function. These are the available options:
    - uniform
    - satellite elevation 
@@ -296,11 +308,13 @@ In the processing tab, the user can manipulate the options (PPP and Network adju
  * **"Max code observation err"** - the carrier phase observations having residuals above this threshold are excluded from the LS adjustment.
 
 **Tropospheric options**
+
  * **Estimate ZTD** - when this flag is selected the Zenit Total Delay is estimated during the step of processing, it may be useful to disable this option executing a network adjustment of very short baselines.
  * **Estimate ZTD gradients** - this option enables the computation of north and east tropospheric gradients.
  * **Absolute tropo in-network** - activating this flag when performing a network adjustment with long base-lines the full tropospheric delay is estimated for each station.
 
 **Ionosphere Options**
+
  * **Ionosphere Management** - here it is possible to select the kind of management for the ionospheric delay, this option is valid only when using the combined engine
    - **1 - Iono-free** - when selected goGPS uses the iono-free combination to process dual-frequency data.
    - **2 - Smooth GF** - when selected goGPS will use the geometry-free combination pf L1 and L2 (only these two) to compute a smooth ionospheric delay that will be removed from the observations. This is similar to using an iono-free approach but with a slightly smoother final result.
@@ -308,36 +322,39 @@ In the processing tab, the user can manipulate the options (PPP and Network adju
 
 **PPP only Options** 
 These options are dedicated to the Precise Point Positioning adjustment.
+
  * **"PPP Snooping / Reweight"** - This pop-up menu allow the user to chose different types of outlier rejection / data re-wight. The list of methods currently available is:
-   - **1 - none** perform neither snooping nor reweight
-   - **2 - re-weight Huber** see Table2 in [Gökalp et al, 2008 - _Evaluation of Different Outlier Detection Methods for GPS Networks_](https://www.mdpi.com/1424-8220/8/11/7344/pdf) is applied on all the observations having residuals greater than a threshold level, set to be 2 * std(residuals)
-   - **3 - re-weight Huber (no threshold)** Huber M-estimator applied on all the residuals
-   - **4 - re-weight Danish**  see Table2 in [Gökalp et al, 2008 - _Evaluation of Different Outlier Detection Methods for GPS Networks_](https://www.mdpi.com/1424-8220/8/11/7344/pdf)  is applied on all the observations having residuals greater than a threshold level, set to be 2 * std(residuals)
-   - **5 - re-weight DanishWM** Modified Danish M-estimator,  is applied on all the observations having residuals greater than a threshold level, set to be 2 * std(residuals)
-   - **6 - re-weight Tukey** see Table2 in [Gökalp et al, 2008 - _Evaluation of Different Outlier Detection Methods for GPS Networks_](https://www.mdpi.com/1424-8220/8/11/7344/pdf)  is applied on all the observations having residuals greater than a threshold level, set to be 2 * std(residuals)
-   - **7 - simple snooping** all the observations having residuals greater than 2.5 * std(residuals) are removed from the adjustment
-   - **8 - smart snooping** it's a method based on two threshold levels, the first one triggers the removal of the observations until its residuals re-enter below the second threshold (e.g. detection on 6 sigma0, removal of data till their residuals are below 2.5 sigma0).
-   - **9 - smart snooping + arc trim** like the previous but the second threshold is lower (2 * std(residuals)), furthermore, all the arc edges having residuals greater than 2 * std(residuals) are removed
+      - **1 - none** perform neither snooping nor reweight
+      - **2 - re-weight Huber** see Table2 in [Gökalp et al, 2008 - _Evaluation of Different Outlier Detection Methods for GPS Networks_](https://www.mdpi.com/1424-8220/8/11/7344/pdf) is applied on all the observations having residuals greater than a threshold level, set to be 2 * std(residuals)
+      - **3 - re-weight Huber (no threshold)** Huber M-estimator applied on all the residuals
+      - **4 - re-weight Danish**  see Table2 in [Gökalp et al, 2008 - _Evaluation of Different Outlier Detection Methods for GPS Networks_](https://www.mdpi.com/1424-8220/8/11/7344/pdf)  is applied on all the observations having residuals greater than a threshold level, set to be 2 * std(residuals)
+      - **5 - re-weight DanishWM** Modified Danish M-estimator,  is applied on all the observations having residuals greater than a threshold level, set to be 2 * std(residuals)
+      - **6 - re-weight Tukey** see Table2 in [Gökalp et al, 2008 - _Evaluation of Different Outlier Detection Methods for GPS Networks_](https://www.mdpi.com/1424-8220/8/11/7344/pdf)  is applied on all the observations having residuals greater than a threshold level, set to be 2 * std(residuals)
+      - **7 - simple snooping** all the observations having residuals greater than 2.5 * std(residuals) are removed from the adjustment
+      - **8 - smart snooping** it's a method based on two threshold levels, the first one triggers the removal of the observations until its residuals re-enter below the second threshold (e.g. detection on 6 sigma0, removal of data till their residuals are below 2.5 sigma0).
+      - **9 - smart snooping + arc trim** like the previous but the second threshold is lower (2 * std(residuals)), furthermore, all the arc edges having residuals greater than 2 * std(residuals) are removed
  * **"PPP Try to fix Ambiguity (Experimental)"** - when this flag is enabled the PPP engine will try to fix ambiguities, note that this option at the moment works only with CNES orbits (they provide BIASes), receivers with precise code, and the combined engine.
  * **"Enable PPP for receivers containing only a single frequency"** - by default goGPS does not compute any PPP solutions for single frequency receivers due to the high ionospheric errors that might be introduced. In some cases, the ionospheric delay is removed from the observations by interpolation or models and the user might want to re-enable the PPP processing.
 
 **Network only Options** 
 These options are dedicated to NETWORK adjustment.
+
  * **"NET Snooping / Reweight"** - Network snooping and reweight have not been fully implemented. A different strategy is applied here: the uncombined engine just disregard all the observations set above the limit for maximum phase and code residuals in the generic options (see `Network.adjustNew` for more details); the combined approach instead have three options:
-   - **1 - none** perform neither snooping nor reweight
-   - **2 - simple 4 loops** - this procedure removes outliers iteratively on residuals. At first, try to remove the worse data till the solution (in maximum 4 iterations) converges to a final adjustment (see `Network.adjust` for more details)
-   - **3 - 4 loops + remove bad satellites** In addition to the previous approach, goGPS remove "bad" satellites, i.e. all the observations having residuals not having zero mean (see `Network.adjust` for more details)
+      - **1 - none** perform neither snooping nor reweight
+      - **2 - simple 4 loops** - this procedure removes outliers iteratively on residuals. At first, try to remove the worse data till the solution (in maximum 4 iterations) converges to a final adjustment (see `Network.adjust` for more details)
+      - **3 - 4 loops + remove bad satellites** In addition to the previous approach, goGPS remove "bad" satellites, i.e. all the observations having residuals not having zero mean (see `Network.adjust` for more details)
  * **"NET fixing approach"** - select the fixing approach to be used (remember that to use lambda3 you need to have requested the code for applying it), the current options are:
-   - **1 - none**
-   - **2 - lambda3 search and shrink**
-   - **3 - lambda3 integer bootstrapping**
-   - **4 - lambda partial**
-   - **5 - bayesian**
-   - **6 - bayesian best integer equivariant**
-   - **7 - sequential best integer equivariant**
+      - **1 - none**
+      - **2 - lambda3 search and shrink**
+      - **3 - lambda3 integer bootstrapping**
+      - **4 - lambda partial**
+      - **5 - bayesian**
+      - **6 - bayesian best integer equivariant**
+      - **7 - sequential best integer equivariant**
 
 **Results to store** 
 goGPS is object-oriented, every receiver is considered a unique GNSS_Station, internally the software stores data in two objects: _work_, and _out_. _Work_ is an object of class Receiver_Work_Space and contains the observations and everything is needed for the computation of the results of a single session, _out_ is an object of class Receiver_Output and collects the output of a receiver for all the sessions. The results stored in the _work_ object are pushed to _out_ only when the `PUSHOUT` command is issued. The following flags select the output to be kept. **Note:** the data stored in _out_ can take a lot of RAM space, this is the reason for the possibility of selecting what must be kept.
+
  * **"Dt (clock errors)"** - Clock Errors
  * **"PWV"** - Precipitable Water Vapour
  * **"ZWD"** - Zenith Wet Delay
@@ -366,9 +383,11 @@ In this tab, the user can set all the regularization values to be used in the es
 
 **Regularization options**
  The regularization of the tropospheric parameters plays a very important factor in their estimation. goGPS is very flexible and many parameters can be tweaked:
+
  * **Clock regularization** - this is a critical parameter, usually it must not be changed, is set to a very high value meaning basically no regularization. (lower value means higher regularization).
 
 **ZTD (and gradients) estimation** - all the options available for the estimation of ZTD are duplicated for ZTD gradients.
+
  * **Absolute regularization** - this parameter is rarely changed, a strong regularization causes goGPS to estimate a smaller correction to the a-priori value.
  * **First derivate regularization** - a regularization on the first derivate means to limit the speed of variation of ZTD, a smaller value causes a smoother ZTD estimation.
  * **Spline rate** - goGPS usually estimate an epoch by epoch ZTD but this rapidly increases the size of the normal equations matrix; when processing big networks it might be useful to speed-up the computations by using splines. 
@@ -382,23 +401,25 @@ This tab is used to select the options for better management of the atmospheric 
 ![goGPS Atmosphere](./images/goGPS_Atmosphere.png?raw=true)
 
 **Ionosphere options**
+
  * **Ionosphere a-priori Model** - in this pop-up menu the user can select the type of a-priori model to be removed from the observations. A good model helps the outlier-detection and pre-processing phase. The available options are:
-   - **1 - none**
-   - **2 - Klobuchar** - standard Klobuchar model, it requires ionospheric parameters that are usually read from broadcast orbits (goGPS can automatically fetch them)
-   - **3 - IONEX** - this is the most precise model that can be applied, it is read from IONEX files, depending on the preferred type selected in the resources tab it can be a model from observed values or just a prediction.
+      - **1 - none**
+      - **2 - Klobuchar** - standard Klobuchar model, it requires ionospheric parameters that are usually read from broadcast orbits (goGPS can automatically fetch them)
+      - **3 - IONEX** - this is the most precise model that can be applied, it is read from IONEX files, depending on the preferred type selected in the resources tab it can be a model from observed values or just a prediction.
 
 **Tropospheric options**
+
  * **Mapping function** - in this pop-up menu it is possible to select the tropospheric mapping function, at the moment only 3 models are available, the additional model can be implemented into _Receiver_Work_Space.getSlantMF_.
-   - **1 GMF** - Global Mapping Function
-   - **2 VMF gridded** - Vienna Mapping Function (they are automatically downloaded when needed)
-   - **3 Neil** - Niel Mapping Function
+      - **1 GMF** - Global Mapping Function
+      - **2 VMF gridded** - Vienna Mapping Function (they are automatically downloaded when needed)
+      - **3 Neil** - Niel Mapping Function
  * **A-priori zenith delay** - this is the a-priori model to be used for computing tropospheric delays, two options are available:
-   - **1 Saastamoinen from meteo data** - this option makes goGPS use as a-priori model Saastamoinen, the origin of the data to be used depends on the next field in the GUI
-   - **2 VMF gridded zenith delays** - these are Zenith delays coming from the Vienna gridded maps of ZTD
+      - **1 Saastamoinen from meteo data** - this option makes goGPS use as a-priori model Saastamoinen, the origin of the data to be used depends on the next field in the GUI
+      - **2 VMF gridded zenith delays** - these are Zenith delays coming from the Vienna gridded maps of ZTD
  * **Meteo Data** - here the user can select the source of the meteorological data to be used:
-   - **1 Standard Atmosphere** - Standard values of Pressure (1013.25 mbar), Temperature (18 °Celsius), Humidity (50 %)
-   - **2 GPT** -
-   - **3 MET files** - use the Meteorological RINEX specified in the following fields.
+      - **1 Standard Atmosphere** - Standard values of Pressure (1013.25 mbar), Temperature (18 °Celsius), Humidity (50 %)
+      - **2 GPT** -
+      - **3 MET files** - use the Meteorological RINEX specified in the following fields.
  * **MET files** - goGPS can use meteorological RINEX files to import temperature, pressure, and humidity from meteorological stations. It automatically interpolates the data at the right elevation and at the station positions (See Meteo_Data.getVMS for more details). The syntax for these files are like  
 
 [Go back to the Index of contents](#index-of-contents)

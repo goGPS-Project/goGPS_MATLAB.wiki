@@ -8,3 +8,7 @@ nav:
     - HowTo create a new project: How-to-create-a-new-project.md
 theme: material
 google_analytics: ['UA-156803161-1', 'gogps-project.github.io']
+extra_javascript: 
+    - https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-AMS-MML_HTMLorMML
+markdown_extensions:
+    - mdx_math
