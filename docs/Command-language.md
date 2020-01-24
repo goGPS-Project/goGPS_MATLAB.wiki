@@ -1,7 +1,9 @@
 # goGPS command language
 goGPS have been designed to be flexible and expandable. To allow different types of processing and complex operations a pseudo-language have been created. It allows sequential and parallel operations. On this page, the meaning of all the commands can be found. For a short Help on all the commands available type `goHelpCommands` in MATLAB command window.
 ![goGPS Language Help](./images/goGPS_LanguageHelp.png?raw=true)
+
 ## Index of contents
+
    1. [Receiver data organization](#receiver-data-organization)
    1. [Minimal script](#minimal-script)
       * [PUSHOUT](#pushout)
@@ -62,16 +64,24 @@ END
 
 Every `FOR` loop must be terminated with an `END`. Sessions must be selected according to "[How to select sessions](#how-to-select-sessions)" and receivers according to "[How to select receivers](#how-to-select-receivers)"
 
-###PUSHOUT
+### PUSHOUT
 To save the results of the processing in the out part of the receiver `PUSHOUT` is called on all the target receivers. At least one target receiver must be specified. The results to be copied from the receiver work-space (of a single session) to the receiver output (of multiple sessions) are specified in the [processing panel](./Settings#tab-processing)
 
+**Command modifiers:**
+
+ * **@<rate>** - processing rate in seconds (e.g. @30s, -r=30s)
+
+It is possible to store the date at a different rate of the one used for the processing, use values that are multiplier of the processing rate. This modifier allows saving memory, all the export on the `out` object of the receiver will be affected. If the modifier is not used the results are exported at the rate of processing.
+
 **Usage example:**
+_Pushing results at a rate of 5 minutes_
 ```
-PUSHOUT T*
+PUSHOUT T* @300s
 ```
 
 ## How to select sessions
 After the keyword `FOR` the letter S (**S**ession) follows, to indicate the number of the session(s) to process iteratively various options are given to the user:
+
  * **`S*`** - the symbol `'*'` is used to indicate ALL the sessions, and will make goGPS iterate from session 1 (the first) to the last that is set to be processed;
  * **`S1,2,5,6`** - separating numbers with the `','` symbol makes goGPS process the session in the selected order;
  * **`S3:6`** - using the symbol `':'` it is possible to select a list of sessions, in this example, the sessions 3,4,5,6 will be processed;
@@ -82,6 +92,7 @@ Combinations of the above are possible: e.g. **`S1:3,6,24:2:30`** will select se
 
 ## How to select receivers
 In goGPS language, the user needs to define the receivers that have to be processed or used for particular goals, some commands require different "types" of receivers:
+
  * **`T*`** this indicates **T**arget receivers, these are the receivers on which the commands will act directly;
  * **`R*`** this indicates **R**eference receivers, these are the receiver used by the commands for special purposes, e.g. reference receiver in a network adjustment, or reference receiver in an interpolation procedure;
  * **`P*`** this indicates receivers to be **P**assed as is, in a parallel loop the receiver indicates with the "P" letter will be sent to all the parallel slaves.
@@ -142,6 +153,7 @@ LOAD T* @30s -s=GE
 
 ### PREPRO
 The pre-processing command is a mandatory command to prepare the loaded observations for further operations. In this function goGPS performs different tasks: 
+
  1. code **positioning** - needed for computing a good a-priori position of the receiver, this is done unless a-priori coordinates are provided with a coordinate file in [Receiver Info tab](./Settings#tab-receiver-info);
  1. computation of **clock delays** (from code observations)
  1. computation of **satellite positions** at the time of signals transmission
@@ -238,6 +250,7 @@ gos = Go_Slave.getInstance(); gos.live();
 The MATLAB executing goGPS is the Master that dispatches jobs and collects results. All the communications are managed by writing and reading files on a disk, it is important for speed purposes that this folder is created on a fast drive. The "communication" directory path is set in the project ini file and can be modified in the [Advanced tab](./Settings#tab-advanced) of the GUI.
 
 The class `Parallel_Manager` have been created to manage the parallel slaves:
+
  * **`Parallel_Manager.killAll();`** run this to kill background slaves
  * **`Parallel_Manager.testSlaves();`** run this to test the status of the background slaves
  * **`Parallel_Manager.requestSlaves(<num_of_slaves>);`** run this to initialize "num_of_slaves" slaves
@@ -274,6 +287,7 @@ PKILL
 
 ### PAR
 Once slaves have been created a parallel execution can be used. There are two types of supported parallel executions in goGPS:
+
  1. Parallel session processing
  2. Parallel targets processing
 
