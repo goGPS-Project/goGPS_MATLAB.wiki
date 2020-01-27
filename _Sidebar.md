@@ -49,7 +49,7 @@
       * [SID](./Command-language#sid)
       * [REMIONO](./Command-language#remiono)
    * [Multipath management](./Command-language#multipath-management)
-      * [MPTEST](./Command-language#mptest)
+      * [MPEST](./Command-language#mpest)
    * [Other Commands](./Command-language#other-commands)
       * [RENAME](./Command-language#rename)
       * [EMPTY](./Command-language#empty)
