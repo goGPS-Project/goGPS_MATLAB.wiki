@@ -5,7 +5,7 @@ nav:
     - Installation: Installation.md
     - Settings: Settings.md
     - Command language: Command-language.md
-    - HowTo create a new project: How-to-create-a-new-project.md
+    - How to create a new project: How-to-create-a-new-project.md
 google_analytics: ['UA-156803161-1', 'gogps-project.github.io']
 extra_javascript: 
     - https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-AMS-MML_HTMLorMML
