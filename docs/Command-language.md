@@ -29,7 +29,7 @@ goGPS have been designed to be flexible and expandable. To allow different types
       * [SID](#sid)
       * [REMIONO](#remiono)
    1. [Multipath management](#multipath-management)
-      * [MPTEST](#mptest)
+      * [MPEST](#mpest)
    1. [Other Commands](#other-commands)
       * [RENAME](#rename)
       * [EMPTY](#empty)
