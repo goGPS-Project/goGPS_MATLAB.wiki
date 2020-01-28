@@ -410,11 +410,11 @@ The command `SHOW` allows creating plots and maps. It requires that results are 
  * **DTM_MAP_R** -          Map of station coordinates (DTM background) + RAOB - (one plot for all the receivers)
  * **DA** -                 Data Availability - (one set of plots per receiver)
  * **ENU** -                East Nord Up positions - (one plot per receiver)
-      * This command additionally accept the modifier `-c=<coo_type>` that indicates the type of coordinates to be used as a source for the plot (**0** coordinates of the sessions, **1** first additional coordinates, **2** second additional coordinates, **3** third additional coordinates)
+      * This command additionally accept the modifier `--ctype=<coo_type>` that indicates the type of coordinates to be used as a source for the plot (**0** coordinates of the sessions, **1** first additional coordinates, **2** second additional coordinates, **3** third additional coordinates)
  * **PUP** -                Planar Up positions - (one plot per receiver)
-      * This command additionally accept the modifier `-c=<coo_type>` that indicates the type of coordinates to be used as a source for the plot (**0** coordinates of the sessions, **1** first additional coordinates, **2** second additional coordinates, **3** third additional coordinates)
+      * This command additionally accept the modifier `--ctype=<coo_type>` that indicates the type of coordinates to be used as a source for the plot (**0** coordinates of the sessions, **1** first additional coordinates, **2** second additional coordinates, **3** third additional coordinates)
  * **ENUBSL** -             East Nord Up baseline - this modifier requires to specify both targets and reference receiver
-      * This command additionally accept the modifier `-c=<coo_type>` that indicates the type of coordinates to be used as a source for the plot (**0** coordinates of the sessions, **1** first additional coordinates, **2** second additional coordinates, **3** third additional coordinates)
+      * This command additionally accept the modifier `-ctype=<coo_type>` that indicates the type of coordinates to be used as a source for the plot (**0** coordinates of the sessions, **1** first additional coordinates, **2** second additional coordinates, **3** third additional coordinates)
  * **PUPBSL** -             Planar Up baseline - this modifier requires to specify both targets and reference receiver
  * **XYZ** -                XYZ Earth-Fixed - Earth-Centered positions - (one plot per receiver)
  * **CKW** -                Clock errors of the last session - (one plot per receiver)
