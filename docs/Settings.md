@@ -413,6 +413,9 @@ This tab is used to select the options for better management of the atmospheric 
       - **1 GMF** - Global Mapping Function
       - **2 VMF gridded** - Vienna Mapping Function (they are automatically downloaded when needed)
       - **3 Neil** - Niel Mapping Function
+ * **Mapping function gradients** - in addition to the tropospheric mapping function for estimating zenith delays, it is possible to specify the mapping function for the gradients.
+      - **1 Chen and Herring**
+      - **2 MacMillan**
  * **A-priori zenith delay** - this is the a-priori model to be used for computing tropospheric delays, two options are available:
       - **1 Saastamoinen from meteo data** - this option makes goGPS use as a-priori model Saastamoinen, the origin of the data to be used depends on the next field in the GUI
       - **2 VMF gridded zenith delays** - these are Zenith delays coming from the Vienna gridded maps of ZTD

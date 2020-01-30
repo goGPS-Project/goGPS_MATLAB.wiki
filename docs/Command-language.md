@@ -570,21 +570,24 @@ Before interpolating the residuals these are selected by filtering the worse obs
 To regularize the solution for each cell of 1x1 degree with less than 2 observations 1 null pseudo-observation is added to the dataset to be interpolated.
 
 For each frequency present in the receiver, a multi-step procedure is used to generate the goGPS multipath maps
-1. Uncombined carrier-phase residuals are all used in a LS solution to compute the [Zernike expansion](https://www.osapublishing.org/abstract.cfm?uri=josa-66-3-207) coefficients up to degree 43 (can be changed in the code). These coefficients are then used to synthesize a map of 0.5x0.5 degree in the cartesian coordinate system elevation x azimuth (180x720). Zernike polynomials are exceptional to map low degree changes on the disk (e.g. PCV) but for Multipath maps, a higher degree is preferable. Zernike polynomials are capable of describing changes in the signal depending on the distance from the center of the disk, with a radius close to 1, higher frequencies can be represented. In goGPS we perform two analyses at the same degree level using two mapping functions to map the elevation to the unitary radius so that we can better describe the undulations due to multipath. The two mapping functions are:
-   $$m1 = pi/2 * (1-cos(el))$$
-   $$m2 = pi/2 * (1-cos(m1))$$
+1. Uncombined carrier-phase residuals are all used in a LS solution to compute the [Zernike expansion](https://www.osapublishing.org/abstract.cfm?uri=josa-66-3-207) coefficients up to degree 43 (can be changed in the code). These coefficients are then used to synthesize a map of 0.5x0.5 degree in the cartesian coordinate system elevation x azimuth (180x720). Zernike polynomials are good to map low degree changes on the disk (e.g. PCV) but for Multipath maps, a higher degree is preferable. Zernike polynomials are capable of describing changes in the signal depending on the distance from the center of the disk, with a radius close to 1, higher frequencies can be represented. In goGPS we perform 3 analyses at the same degree level using 3 mapping functions to map the elevation to the unitary radius so that we can better describe the undulations due to multipath. The two mapping functions are:
+   $$ MF1 = cos(el)^2$$
+   $$ MF2 = sin(pi/2 * cos(el)^2)$$
+   $$ MF3 = sin(pi/2 * cos(el))$$
    
-After a first analysis, the second is performed on the residuals of the first and a synthetic final map is computed by adding the two matrixes.
+![MP Mapping functions](./images/MP_MF.png?raw=true)
+
+After a first analysis, the second is performed on the residuals of the first, and so the third. A synthetic final map is computed by adding the three matrixes.
 
 ![MP Step 1, 2](./images/MP_Steps_1_2.png?raw=true)
-_The figures show the maps retrieved from the two iterations of the Zernike based interpolation for the WTZZ station._
+_The figures show the maps retrieved from the first two iterations of the Zernike based interpolation for the WTZZ station._
 
 2. Stacking maps can be generated from the residuals of the previous step that provides an interpolation of the lower frequencies. The gridding procedure uses cells of 5 degrees in longitude and 1 in latitude, for each cell the mean is taken, each value is converted in polar coordinates and a final grid at the resolution of 0.5 degrees in cartesian coordinate (elevation x azimuth) is created by bi-linear interpolation in the polar coordinate system.
 
-![MP Step 3](./images/MP_Steps_3.png?raw=true)
-_This is the final gridding step on the residuals of the WTZZ station._
+![MP Step 3](./images/MP_Steps_3_4.png?raw=true)
+_These are the third iteration and the final gridding step on the residuals of the WTZZ station._
 
-At the final step, the maps are summed all together to generate two possible applicable models, the first smoother, and the second containing the higher frequencies of the staking map. The user can decide the map that works best in his project by selecting it in the settings.
+At the end, the maps are summed all together to generate two possible applicable models, the first smoother, and the second containing the higher frequencies of the staking map. The user can decide the map that works best in his project by selecting it in the settings.
 
 ![MP final maps](./images/MP_Final.png?raw=true)
 _On the left the smoother solution, on the right the highest details of the staking are preserved_

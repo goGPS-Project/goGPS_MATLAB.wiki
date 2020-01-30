@@ -6,7 +6,7 @@ cp -f ./docs/Home.md ./docs/index.md
 for f in docs/*.md
 do
 	echo "Filtering back - $f"
-   sed -i.bk -e 's/[(]..\//(.\//g' $f
+   sed -i.bk -e 's/[(][.][.]\//(.\//g' $f
 done
 rm docs/*.bk
 mkdocs build

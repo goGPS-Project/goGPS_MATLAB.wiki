@@ -61,7 +61,7 @@ The **combined and uncombined engines** can both compute Precise Point Positioni
          * [SID](./Command-language#sid)
          * [REMIONO](./Command-language#remiono)
       * [Multipath management](./Command-language#multipath-management)
-         * [MPTEST](./Command-language#mptest)
+         * [MPEST](./Command-language#mpest)
       * [Other Commands](./Command-language#other-commands)
          * [RENAME](./Command-language#rename)
          * [EMPTY](./Command-language#empty)
