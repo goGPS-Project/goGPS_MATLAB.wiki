@@ -216,12 +216,11 @@ Perform a Network adjustment on all the target receivers, using the selected ref
 
  * **-s=<sat_list>** - active constellations (e.g. -s=GRE)
  * **@<rate>**       - processing rate in seconds (e.g. @30s, -r=30s)
- * **--iono**        - reduce the system of normal equations for the ionospheric delay - this is an option to enable only for long baselines when the ionospheric effect on the network receivers cannot be neglected 
  * **L<band>**       - band to be used for single frequency adjustment (e.g. L1)
- * **--free**        - when the stations are distant (long baselines) they can be considered uncorrelated, use this flag to compute absolute coordinate position
+ * **--free**        - when the stations are distant (long baselines) they can be considered uncorrelated, use this flag to compute an absolute coordinate position
  * **COO_CRD**       - export coordinates as a .CRD file - this export have been created for debugging testing but it is unsupported, use the `EXPORT` command instead
- * **--clk**         - export the common parameter in network - this export have been created for testing purposes of the combbined engine but it is unsupported
- * **-u**            - (flag) use the **U**ncombined engine
+ * **--clk**         - export the common parameter in network - this export have been created for testing purposes of the combined engine but it is unsupported
+ * **-u**            - (flag) use the **U**ncombined engine (the old combined engine for the network adjustment is deprecated, the uncombined version will be always used)
 
 **Tip:** 
 
@@ -230,7 +229,7 @@ The uncombined engine for Network solutions is slower than the combined version 
 **Usage example:**
 
 ```
-NET T* R1 -IONO -U
+NET T* R1
 ```
 
 [Go back to the Index of contents](#index-of-contents)
@@ -601,7 +600,7 @@ At the end, the maps are summed all together to generate two possible applicable
 _On the left the smoother solution, on the right the highest details of the staking are preserved_
 
 ### MPEST
-The command MPEST can be used on a target receiver previously processed in PPP/NET with the uncombined engine that still contains uncombined phase residuals. It automatically generates two maps for each frequency: one estimated from Zernike interpolation and the second by simple stacking. If multipath mitigation is enabled, at the end of the computations, the command applies the corrections to the phase observations contained into the receiver. The result of the command is stored in the obj of class GNSS_Staion in the field ant_mp.
+The command MPEST can be used on a target receiver previously processed in PPP/NET with that still contains phase residuals. It automatically generates two maps for each observation combination (or RAW): one estimated from Zernike interpolation and the second by simple stacking. If multipath mitigation is enabled, and uncombined residuals are present, at the end of the computations, the command applies the corrections to the phase observations contained into the receiver. The result of the command is stored in the obj of class GNSS_Staion in the field ant_mp.
 
 Use `EXPORT T* MP` to export a multipath map.
 
