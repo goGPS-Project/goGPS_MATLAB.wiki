@@ -302,8 +302,9 @@ In the processing tab, the user can manipulate the options (PPP and Network adju
 **Generic Options**
 
  * **"Observation weighting"** - Select the type of observation weighting function. These are the available options:
-   - uniform
-   - satellite elevation 
+      - uniform - all observations equally weighted
+      - satellite elevation $sin(el)$
+      - square of satellite elevation $sinn(el)^2$
  * **"Max code observation err"** - the pseudo-range observations having residuals above this threshold are excluded from the LS adjustment (this threshold works only for the uncombined engine).
  * **"Max code observation err"** - the carrier phase observations having residuals above this threshold are excluded from the LS adjustment.
 
