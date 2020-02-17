@@ -21,10 +21,11 @@ The goGPS Edit interface is structured with a Menu, a Main SideBar, a list of Ta
    3. [Tab Commands](#tab-commands)
    4. [Tab Data Sources](#tab-data-sources)
    5. [Tab Receiver Info](#tab-receiver-info)
-   6. [Tab Pre-Pprocessing](#tab-pre-processing)
+   6. [Tab Pre-Processing](#tab-pre-processing)
    7. [Tab Processing](#tab-processing)
-   8. [Tab Regularization](#tab-regularization)
-   9. [Tab Atmosphere](#tab-atmosphere)
+   8. [Tab Parametrization PPP](#tab-parametrization-ppp)
+   9. [Tab Parametrization Network](#tab-parametrization-network)
+   10. [Tab Atmosphere](#tab-atmosphere)
 3. [Bottom bar](#bottom_bar)
 
 Note: In the main window flags on the left of file or directory paths indicate if the file/directory exists or if it is missing
@@ -377,24 +378,187 @@ In this tab the folder of final storage of the results can be changed. Note that
 
 [Go back to the Index of contents](#index-of-contents)
 
-### Tab Regularization
-In this tab, the user can set all the regularization values to be used in the estimation process.
-
+### Tab Parametrization PPP
+In this tab, the user can set the parametrization for the PPP processing.
+Note: The term regularization is use for Tykhonov regularization also know as ridge regression also know as L2 regularization, it is implemented by pseudobservation.
 ![goGPS Regularization](./images/goGPS_Regularization.png?raw=true)
 
-**Regularization options**
- The regularization of the tropospheric parameters plays a very important factor in their estimation. goGPS is very flexible and many parameters can be tweaked:
+**Coordinates**
+ The parametrization of the coordinates can be set in this panel
 
- * **Clock regularization** - this is a critical parameter, usually it must not be changed, is set to a very high value meaning basically no regularization. (lower value means higher regularization).
+ * **Estimate** - This tick box will determine if the coordinates are estimated or not in the adjustment.
+ * **Time parametrization** - This pop up let the user choose the type of time parametrization wanted, the available options are:
+      - **1 - Costant** - One set of coordinates for the whole session.
+      - **2 - Epoch wise** - One set of coordinates per epoch.
+      - **4 - Regular spaced constant** - Sets of coordinates spaced regulary
+      - **5 - Linear spline** - Linear spline
+      - **6 - Cubic spline** - Cubic spline
+ * **Rate** - Temporal rate of the parameter.Ignored if Time parametrization set to constant
+ * **Frequency parametrization** - This pop up will let you choose the possible parametrization in term of frequency and tracking (Only in uncombined mode)
+      - **1 - Per tracking** - One set of coordinates for each different tracking.
+      - **2 - Per frequency** - One set of coordinates for each different frequency.
+      - **3 - One for all** - One set of coordinates for all tracking.
+      - **4 - Per binned frequency** - One set of coordinates for each different frequency (Glonass frequency binned per band).
+      - **5 - Per frequency and constellation** - One set of coordinates for each frequency divided also by constellation.
+      - **6 - Per rinex band** - One set of coordinates for each RINEX 3 band.
 
-**ZTD (and gradients) estimation** - all the options available for the estimation of ZTD are duplicated for ZTD gradients.
+**Ionosphere** - This  panel deals with the parametrization of the ionosphere
 
- * **Absolute regularization** - this parameter is rarely changed, a strong regularization causes goGPS to estimate a smaller correction to the a-priori value.
- * **First derivate regularization** - a regularization on the first derivate means to limit the speed of variation of ZTD, a smaller value causes a smoother ZTD estimation.
- * **Spline rate** - goGPS usually estimate an epoch by epoch ZTD but this rapidly increases the size of the normal equations matrix; when processing big networks it might be useful to speed-up the computations by using splines. 
- * **Order of the spline** - goGPS is able to use linear or cubic spline for computing ZTD; when "none" is selected the software will compute an epoch by epoch solution.
+* **Estimate** - This tick box will determine if the ionospheric parameter is estimated or not in the adjustment.
+
+**Troposphere-ZTD**
+ In this panel on the left column the ZTD parametrization can be set
+
+ * **Estimate** - This tick box will determine if the ZTD parameter is estimated or not in the adjustment.
+ * **Time parametrization** - This pop up can be used to choose the time parametrization:
+      - **1 - Epoch wise** - One ztd paramter per epoch.
+      - **2 - Linear spline** - Ztd parametrized as a linear spline.
+      - **3 - Cubic spline** - Ztd parametrized as a cubic spline.
+ * **Rate** - Rate of ZTD spline
+ * **Absolute Regularization** - Absolute regularization of each ZTD paramter by means of pseudo-observation with standard deviation equal to the value of the field
+ * **Differential Regularization** - Regularize the difference of the paramter t+1 and t with an obervation with standard deviation equal to the value of the field (unit in m/sqrt(hour))
+
+ **Troposphere-ZTD Gradients**
+ In this panel on the left column the ZTD parametrization can be set
+
+ * **Estimate** - This tick box will determine if the ZTD gradients parameter (North and East) are estimated or not in the adjustment.
+ * **Time parametrization** - This pop up can be used to choose the time parametrization:
+      - **1 - Epoch wise** - One  set of Ztd gradients paramter per epoch.
+      - **2 - Linear spline** - Ztd gradients parametrized as a linear spline.
+      - **3 - Cubic spline** - Ztd gradients parametrized as a cubic spline.
+ * **Rate** - Rate of Ztd gradient spline
+ * **Absolute Regularization** - Absolute regularization of each ZTD gradient paramter by means of pseudo-observation with standard deviation equal to the value of the field
+ * **Differential Regularization** - Regularize the difference of the paramter t+1 and t with an obervation with standard deviation equal to the value of the field (unit in m/sqrt(hour))
+
+ **Bias**
+
+ In this panel it is possible to parametrize the variuos receiver bias
+
+  * **Separate pr ph clock** - This tick box will separate clock by pahse and pseudorange in the adjustment
+
+The possible paramters are organizized in a tab, they are:
+
+ * **Clock** - Clock desyncronization
+  * **Inter Frequency Bias** - Bias between different frequency tracked by the receiver
+  * **Inter Tracking Bias** - Bias between different code tracked by the receiver
+
+The table let the user choose the parametrization with five column:
+
+ * **Estimate** - This tick box will determine if the  parameter is estimated or not in the adjustment.
+ * **Time parametrization** - This pop up can be used to choose the time parametrization:
+      - **1 - Constant** - One paramter per the whole session.
+      - **2 - Epcoh wise** - One paramter per epoch
+      - **4 - Regular spaced constant** - Sets of coordinates spaced regulary
+      - **5 - Linear spline** - Linear spline
+      - **6 - Cubic spline** - Cubic spline
+ * **Rate** - Rate of paramater 
+ * **Absolute Regularization** - Absolute regularization of each ztd paramter by means of pseudo-observation with standard deviation equal to the value of the field
+ * **Differential Regularization** - Regularize the difference of the paramter t+1 and t with an obervation with standard deviation equal to the value of the field (unit in m/sqrt(hour))
+
+### Tab Parametrization Network
+In this tab, the user can set the parametrization for the network processing.
+Note: The term regularization is use for Tykhonov regularization also know as ridge regression also know as L2 regularization, it is implemented by pseudobservation.
+![goGPS Regularization](./images/goGPS_Regularization.png?raw=true)
+
+**Coordinates**
+ The parametrization of the coordinates can be set in this panel
+
+ * **Estimate** - This tick box will determine if the coordinates are estimated or not in the adjustment.
+ * **Time parametrization** - This pop up let the user choose the type of time parametrization wanted, the available options are:
+      - **1 - Costant** - One set of coordinates for the whole session.
+      - **2 - Epoch wise** - One set of coordinates per epoch.
+      - **4 - Regular spaced constant** - Sets of coordinates spaced regulary
+      - **5 - Linear spline** - Linear spline
+      - **6 - Cubic spline** - Cubic spline
+ * **Rate** - Temporal rate of the parameter. Ignored if Time parametrization set to constant
+ * **Frequency parametrization** - This pop up will let you choose the possible parametrization in term of frequency and tracking (Only in uncombined mode)
+      - **1 - Per tracking** - One set of coordinates for each different tracking.
+      - **2 - Per frequency** - One set of coordinates for each different frequency.
+      - **3 - One for all** - One set of coordinates for all tracking.
+      - **4 - Per binned frequency** - One set of coordinates for each different frequency (Glonass frequency binned per band).
+      - **5 - Per frequency and constellation** - One set of coordinates for each frequency divided also by constellation.
+      - **6 - Per rinex band** - One set of coordinates for each RINEX 3 band.
+
+**Ionosphere** - This  panel deals with the parametrization of the ionosphere
+
+* **Estimate** - This tick box will determine if the ionospheric parameter is estimated or not in the adjustment.
+
+**Troposphere**
+ In this panel let the user decide how to parametrize the tropospheric paramter. The two paramters are organizized in a tab, they are:
+
+ * **ZTD** - Estimate a correction to the zenith tropospheric delay
+ * **ZTD Gradient** - Estimate north and east ZTD gradients
+
+The table let the user choose the parametrization with five column:
+
+ * **Estimate** - This tick box will determine if the  parameter is estimated or not in the adjustment.
+ * **Time parametrization** - This pop up can be used to choose the time parametrization:
+      - **1 - Constant** - One paramter per the whole session.
+      - **2 - Epcoh wise** - One paramter per epoch
+      - **4 - Regular spaced constant** - Sets of coordinates spaced regulary
+      - **5 - Linear spline** - Linear spline
+      - **6 - Cubic spline** - Cubic spline
+ * **Rate** - Rate of paramater 
+ * **Absolute Regularization** - Absolute regularization of each ztd paramter by means of pseudo-observation with standard deviation equal to the value of the field
+ * **Differential Regularization** - Regularize the difference of the paramter t+1 and t with an obervation with standard deviation equal to the value of the field (unit in m/sqrt(hour))
+
+**Bias Receiver**
+ In this panel it is possible to parametrize the variuos receiver bias
+
+* **Separate pr ph clock** - This tick box will separate clock by pahse and pseudorange in the adjustment
+
+The possible paramters are organizized in a tab, they are:
+
+ * **Clock** - Clock desyncronization
+  * **Inter Frequency Bias** - Bias between different frequency tracked by the receiver
+  * **Inter Tracking Bias** - Bias between different code tracked by the receiver
+
+The table let the user choose the parametrization with 5 column:
+
+ * **Estimate** - This tick box will determine if the  parameter is estimated or not in the adjustment.
+ * **Time parametrization** - This pop up can be used to choose the time parametrization:
+      - **1 - Constant** - One paramter per the whole session.
+      - **2 - Epcoh wise** - One paramter per epoch
+      - **4 - Regular spaced constant** - Sets of coordinates spaced regulary
+      - **5 - Linear spline** - Linear spline
+      - **6 - Cubic spline** - Cubic spline
+ * **Rate** - Rate of paramater 
+ * **Absolute Regularization** - Absolute regularization of each ztd paramter by means of pseudo-observation with standard deviation equal to the value of the field
+ * **Differential Regularization** - Regularize the difference of the paramter t+1 and t with an obervation with standard deviation equal to the value of the field (unit in m/sqrt(hour))
+
+**Bias Satellite**
+![goGPS Regularization](./images/goGPS_Regularization.png?raw=true)
+
+ In this panel it is possible to parametrize the variuos satellite bias
+
+* **Separate pr ph clock** - This tick box will separate clock by pahse and pseudorange in the adjustment
+
+The possible paramters are organizized in a tab, they are:
+
+ * **Clock** - Clock desyncronization
+  * **Inter Frequency Bias** - Bias between different frequency tracked by the receiver
+  * **Inter Tracking Bias** - Bias between different code tracked by the receiver
+The table let the user choose the parametrization with 5 column:
+
+ * **Estimate** - This tick box will determine if the  parameter is estimated or not in the adjustment.
+ * **Time parametrization** - This pop up can be used to choose the time parametrization:
+      - **1 - Constant** - One paramter per the whole session.
+      - **2 - Epcoh wise** - One paramter per epoch
+      - **4 - Regular spaced constant** - Sets of coordinates spaced regulary
+      - **5 - Linear spline** - Linear spline
+      - **6 - Cubic spline** - Cubic spline
+ * **Rate** - Rate of paramater 
+ * **Absolute Regularization** - Absolute regularization of each ztd paramter by means of pseudo-observation with standard deviation equal to the value of the field
+ * **Differential Regularization** - Regularize the difference of the paramter t+1 and t with an obervation with standard deviation equal to the value of the field (unit in m/sqrt(hour))
+
+ 
+
+
+
 
 [Go back to the Index of contents](#index-of-contents)
+
+
 
 ### Tab Atmosphere
 This tab is used to select the options for better management of the atmospheric effects.  
