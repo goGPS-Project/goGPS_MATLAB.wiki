@@ -157,14 +157,15 @@ In this tab, the user defines the location of the observation files, the period 
 * **"Project home directory"** - this field points to the <prj_home>. The project home is the folder containing all the folders of the project. It is very important to notice that all the relative paths that can be used in the configuration start from this folder, this allows having a portable project as long as into the .ini file all the other resources paths are written as relative paths and everything is moved together. The GUI automatically translates full paths to relative paths.
 
 **Sessions**
-In the sessions panel is possible to define the limits of epoch to process, the time keywords used for the definition of the paths will be substituted accordingly to these.
-As long as the resources and observations files are defined with time keywords goGPS allows the definition of flexible limits (e.g. it is possible to process daily sessions even if the observations are stored into hourly RINEX files, and vice-versa)
+In the sessions panel, it is possible to define the limits of epochs to process, time keywords (e.g. ${WWWW}, ${DOY}, ${YYYY}, ...) used for the definition of the paths will be substituted accordingly to the current session.
+goGPS manage the processing of a set of RINEX file in a relatively complicated but flexible way. The user defines the time span that goGPS will be able to consider by selecting `Start` and `Stop` dates, this will be the maximum size of the project, whether or not it will be entirely processed. The number of epochs processed will depend on other parameters: the for loop on sessions and the duration of the session itself. If a period of two weeks is selected (Start Stop limits) the user can run 14 sessions each with a dimension of 86400s (daily).
+(Note that: it is possible to process daily sessions even if the observations are stored into hourly RINEX files, and vice-versa)
 
-* **"Start"** - marks the first epoch to process.
-* **"Stop"** - marks the last epoch to process.
-* **"Session duration"** - this is useful to limit the number of epochs to batch process, or to get solutions at higher rates.
-      1. e.g. 86400 seconds - will process 24 hours of data all together in a unique LS adjustment;
-      2. e.g. 3600 seconds - will generate independent (if no buffer is selected) solutions every hour of data to have a series of hourly positions.
+* **"Start"** - marks the first epoch to processable.
+* **"Stop"** - marks the last epoch to processable.
+* **"Session duration"** - this is useful to limit the number of epochs to batch process, or to get solutions at higher rates. Pay attention that inserting here a too large number will cause the generation of a huge Normal matrix, the adjustment might use all the free RAM and takes forever to finish. The dimension of the final LS adjustment will depend on the number of observable used (constellations, trackings, ...) and the rate of the data. Frequent session durations are:
+      1. 86400 seconds - will process 24 hours of data all together in a unique LS adjustment;
+      2. 3600 seconds - will generate independent (if no buffer is selected) solutions every hour of data to have a series of hourly positions.
 * **"Buffers"** - buffers are an almost unique feature of goGPS, they can be very useful to limit border effects. The epoch in the buffer will concur to the joint LS solution but they will not affect the dimension of the sessions. Only the parameters estimated in the session will be exported in the output receiver object (buffers are never considered).
       1. e.g. [14400, 14400] seconds - means 3 hours for each buffer, if the session is of 86400 seconds this will make goGPS process a total of 30 hours of data in a unique solution, each session will overlap the next one for a total of 6 hours
 * **"Smooth troposphere at boundaries"** - this is a flag to be used only when buffers are set different from 0. When set, the tropospheric parameters estimated in the overlap with another session will be merged thus allowing a smoother solution at the change of session.
