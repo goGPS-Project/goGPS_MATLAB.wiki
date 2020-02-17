@@ -19,7 +19,8 @@
       * [Receiver Info](./Settings#tab-receiver-info)
       * [Pre-Processing](./Settings#tab-pre-processing)
       * [Processing](./Settings#tab-processing)
-      * [Regularization](./Settings#tab-regularization)
+      * [Parametrization PPP](./Settings#tab-parametrization-ppp)
+      * [Parametrization Network](./Settings#tab-parametrization-network)
       * [Atmosphere](./Settings#tab-atmosphere)
    * [Bottom Bar](./Settings#tab-bottom-bar)
 * **[Command language](./Command-language)**
