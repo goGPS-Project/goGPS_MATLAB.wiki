@@ -380,8 +380,8 @@ In this tab the folder of final storage of the results can be changed. Note that
 
 ### Tab Parametrization PPP
 In this tab, the user can set the parametrization for the PPP processing.
-Note: The term regularization is use for Tykhonov regularization also know as ridge regression also know as L2 regularization, it is implemented by pseudobservation.
-![goGPS Regularization](./images/goGPS_Regularization.png?raw=true)
+Note: The term regularization is use for Tykhonov regularization also know as ridge regression also know as L2 regularization, it is implemented by pseudo-observation.
+![goGPS Parametrization PPP](./images/goGPS_Parametrization_PPP.png?raw=true)
 
 **Coordinates**
  The parametrization of the coordinates can be set in this panel
@@ -407,7 +407,7 @@ Note: The term regularization is use for Tykhonov regularization also know as ri
 * **Estimate** - This tick box will determine if the ionospheric parameter is estimated or not in the adjustment.
 
 **Troposphere-ZTD**
- In this panel on the left column the ZTD parametrization can be set
+ In this panel on the left column, the ZTD parametrization can be set
 
  * **Estimate** - This tick box will determine if the ZTD parameter is estimated or not in the adjustment.
  * **Time parametrization** - This pop up can be used to choose the time parametrization:
@@ -419,7 +419,7 @@ Note: The term regularization is use for Tykhonov regularization also know as ri
  * **Differential Regularization** - Regularize the difference of the paramter t+1 and t with an obervation with standard deviation equal to the value of the field (unit in m/sqrt(hour))
 
  **Troposphere-ZTD Gradients**
- In this panel on the left column the ZTD parametrization can be set
+ In this panel on the left column, the ZTD parametrization can be set
 
  * **Estimate** - This tick box will determine if the ZTD gradients parameter (North and East) are estimated or not in the adjustment.
  * **Time parametrization** - This pop up can be used to choose the time parametrization:
@@ -432,13 +432,13 @@ Note: The term regularization is use for Tykhonov regularization also know as ri
 
  **Bias**
 
- In this panel it is possible to parametrize the variuos receiver bias
+ In this panel it is possible to parametrize the various receiver bias
 
-  * **Separate pr ph clock** - This tick box will separate clock by pahse and pseudorange in the adjustment
+  * **Separate pr ph clock** - This tick box will separate clock by phase and pseudo-ange in the adjustment
 
-The possible paramters are organizized in a tab, they are:
+The possible parameters are organized in a tab, they are:
 
- * **Clock** - Clock desyncronization
+ * **Clock** - Clock desynchronization
   * **Inter Frequency Bias** - Bias between different frequency tracked by the receiver
   * **Inter Tracking Bias** - Bias between different code tracked by the receiver
 
@@ -457,8 +457,8 @@ The table let the user choose the parametrization with five column:
 
 ### Tab Parametrization Network
 In this tab, the user can set the parametrization for the network processing.
-Note: The term regularization is use for Tykhonov regularization also know as ridge regression also know as L2 regularization, it is implemented by pseudobservation.
-![goGPS Regularization](./images/goGPS_Regularization.png?raw=true)
+Note: The term regularization is used for Tykhonov regularization also know as ridge regression also know as L2 regularization, it is implemented by pseudo-observation.
+![goGPS Regularization](./images/goGPS_Parametrization_NET_SAT.png?raw=true)
 
 **Coordinates**
  The parametrization of the coordinates can be set in this panel
@@ -484,7 +484,7 @@ Note: The term regularization is use for Tykhonov regularization also know as ri
 * **Estimate** - This tick box will determine if the ionospheric parameter is estimated or not in the adjustment.
 
 **Troposphere**
- In this panel let the user decide how to parametrize the tropospheric paramter. The two paramters are organizized in a tab, they are:
+ This panel let the user decide how to parametrize the tropospheric parameter. The two parameters are organized in a tab, they are:
 
  * **ZTD** - Estimate a correction to the zenith tropospheric delay
  * **ZTD Gradient** - Estimate north and east ZTD gradients
@@ -503,13 +503,13 @@ The table let the user choose the parametrization with five column:
  * **Differential Regularization** - Regularize the difference of the paramter t+1 and t with an obervation with standard deviation equal to the value of the field (unit in m/sqrt(hour))
 
 **Bias Receiver**
- In this panel it is possible to parametrize the variuos receiver bias
+ In this panel it is possible to parametrize the various receiver bias
 
-* **Separate pr ph clock** - This tick box will separate clock by pahse and pseudorange in the adjustment
+* **Separate pr ph clock** - This tick box will separate clock by phase and pseudo-range in the adjustment
 
-The possible paramters are organizized in a tab, they are:
+The possible parameters are organized in a tab, they are:
 
- * **Clock** - Clock desyncronization
+ * **Clock** - Clock desynchronization
   * **Inter Frequency Bias** - Bias between different frequency tracked by the receiver
   * **Inter Tracking Bias** - Bias between different code tracked by the receiver
 
@@ -527,11 +527,11 @@ The table let the user choose the parametrization with 5 column:
  * **Differential Regularization** - Regularize the difference of the paramter t+1 and t with an obervation with standard deviation equal to the value of the field (unit in m/sqrt(hour))
 
 **Bias Satellite**
-![goGPS Regularization](./images/goGPS_Regularization.png?raw=true)
+![goGPS Regularization](./images/goGPS_Parametrization_NET_SAT.png?raw=true)
 
- In this panel it is possible to parametrize the variuos satellite bias
+ In this panel, it is possible to parametrize the various satellite bias
 
-* **Separate pr ph clock** - This tick box will separate clock by pahse and pseudorange in the adjustment
+* **Separate pr ph clock** - This tick box will separate clock by phase and pseudo-range in the adjustment
 
 The possible paramters are organizized in a tab, they are:
 
@@ -551,14 +551,7 @@ The table let the user choose the parametrization with 5 column:
  * **Absolute Regularization** - Absolute regularization of each ztd paramter by means of pseudo-observation with standard deviation equal to the value of the field
  * **Differential Regularization** - Regularize the difference of the paramter t+1 and t with an obervation with standard deviation equal to the value of the field (unit in m/sqrt(hour))
 
- 
-
-
-
-
 [Go back to the Index of contents](#index-of-contents)
-
-
 
 ### Tab Atmosphere
 This tab is used to select the options for better management of the atmospheric effects.  
