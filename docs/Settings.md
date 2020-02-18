@@ -296,11 +296,6 @@ In the processing tab, the user can manipulate the options (PPP and Network adju
 
 ![goGPS Processing](./images/goGPS_Processing.png?raw=true)
 
-**Coordinate estimation**
-
- * **"Separate antenna center for each GNSS"** - when selected goGPS internally computes different phase antenna centers for each constellation
- * **"Additional coordinates rates"** - this function at the moment is used mostly for debugging, it allows to compute up to 3 separate coordinates sets at a different rate. To view their computed values you need to access directly to the object `GNSS_Station`, at the end of execution they will be in `rec(rec_number).work.add_coo` (for the last computed work-space) and `rec(rec_number).out.add_coo` (for the complete series of outputs).
-
 **Generic Options**
 
  * **"Observation weighting"** - Select the type of observation weighting function. These are the available options:
@@ -309,12 +304,6 @@ In the processing tab, the user can manipulate the options (PPP and Network adju
       - square of satellite elevation $sinn(el)^2$
  * **"Max code observation err"** - the pseudo-range observations having residuals above this threshold are excluded from the LS adjustment (this threshold works only for the uncombined engine).
  * **"Max code observation err"** - the carrier phase observations having residuals above this threshold are excluded from the LS adjustment.
-
-**Tropospheric options**
-
- * **Estimate ZTD** - when this flag is selected the Zenit Total Delay is estimated during the step of processing, it may be useful to disable this option executing a network adjustment of very short baselines.
- * **Estimate ZTD gradients** - this option enables the computation of north and east tropospheric gradients.
- * **Absolute tropo in-network** - activating this flag when performing a network adjustment with long base-lines the full tropospheric delay is estimated for each station.
 
 **Ionosphere Options**
 
@@ -402,6 +391,7 @@ Note: The term regularization is use for Tykhonov regularization also know as ri
       - **4 - Per binned frequency** - One set of coordinates for each different frequency (Glonass frequency binned per band).
       - **5 - Per frequency and constellation** - One set of coordinates for each frequency divided also by constellation.
       - **6 - Per rinex band** - One set of coordinates for each RINEX 3 band.
+ * **Additional coordinates rate** - Estimate a set of coordinate more (three additional rate possible)
 
 **Ionosphere** - This  panel deals with the parametrization of the ionosphere
 
@@ -479,6 +469,7 @@ Note: The term regularization is used for Tykhonov regularization also know as r
       - **4 - Per binned frequency** - One set of coordinates for each different frequency (Glonass frequency binned per band).
       - **5 - Per frequency and constellation** - One set of coordinates for each frequency divided also by constellation.
       - **6 - Per rinex band** - One set of coordinates for each RINEX 3 band.
+ * **Additional coordinates rate** - Estimate a set of coordinate more (three additional rate possible)
 
 **Ionosphere** - This  panel deals with the parametrization of the ionosphere
 
@@ -502,6 +493,10 @@ The table let the user choose the parametrization with five column:
  * **Rate** - Rate of paramater 
  * **Absolute Regularization** - Absolute regularization of each ztd paramter by means of pseudo-observation with standard deviation equal to the value of the field
  * **Differential Regularization** - Regularize the difference of the paramter t+1 and t with an obervation with standard deviation equal to the value of the field (unit in m/sqrt(hour))
+ The last tick box concern the rank deficency for the tropospheric parameters:
+
+ * **Absolute Tropo in Network** - Ticking this box no receiver is used as reference for the tropospheric paramters, this should only be done if the receivers are well distributed over a continental scale.
+
 
 **Bias Receiver**
  In this panel it is possible to parametrize the various receiver bias
