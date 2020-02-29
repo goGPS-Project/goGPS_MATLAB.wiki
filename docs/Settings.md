@@ -96,7 +96,7 @@ To use orbits or other resources from a center not available in the list of goGP
 List of commands/fields:
 
 * **"Allow automatic download [...]"** - this command is a flag, if enabled it allows goGPS to search for the resources it needs online (always recommended)
-* **Center** pop-up list -  this control allows to select the kind of resources/provider to be used, the main centers are already available in goGPS: IGS, EMR, ESOC, JAXA, CODE, .... Note that the BNC real time orbit cannot be downloaded automatically by the software they are saved with the BNC software from the IGS stream, and they need to be already present on the disk.Aat the left of the command, the list of supported constellations is reported for the active choice. E.g. selecting JAXA the supported constellations are "GRJ", each letter represents a constellation:
+* **Center** pop-up list -  this control allows to select the kind of resources/provider to be used, the main centers are already available in goGPS: IGS, EMR, ESOC, JAXA, CODE,... Note that the BNC real-time orbit cannot be downloaded automatically by the software they are saved with the BNC software from the IGS stream, and they need to be already present on the disk. At the left of the command, the list of supported constellations is reported for the active choice. E.g. selecting JAXA the supported constellations are "GRJ", each letter represents a constellation:
       - G GPS (US)
       - R GLONASS (Russia)
       - E Galileo (EU)
@@ -149,7 +149,7 @@ In this tab, the user defines the location of the observation files, the period 
 
 **Sessions**
 In the sessions panel, it is possible to define the limits of epochs to process, time keywords (e.g. ${WWWW}, ${DOY}, ${YYYY}, ...) used for the definition of the paths will be substituted accordingly to the current session.
-goGPS manage the processing of a set of RINEX file in a relatively complicated but flexible way. The user defines the time span that goGPS will be able to consider by selecting `Start` and `Stop` dates, this will be the maximum size of the project, whether or not it will be entirely processed. The number of epochs processed will depend on other parameters: the for loop on sessions and the duration of the session itself. If a period of two weeks is selected (Start Stop limits) the user can run 14 sessions each with a dimension of 86400s (daily).
+goGPS manage the processing of a set of RINEX file in a relatively complicated but flexible way. The user defines the period that goGPS will be able to consider by selecting `Start` and `Stop` dates, this will be the maximum size of the project, whether or not it will be entirely processed. The number of epochs processed will depend on other parameters: the for loop on sessions and the duration of the session itself. If a period of two weeks is selected (Start Stop limits) the user can run 14 sessions each with a dimension of 86400s (daily).
 (Note that: it is possible to process daily sessions even if the observations are stored into hourly RINEX files, and vice-versa)
 
 * **"Start"** - marks the first epoch to processable.
@@ -204,11 +204,11 @@ This is a tab reserved for receiver specific parameters. In here in the future, 
 [Go back to the Index of contents](#index-of-contents)
 
 ### Tab Processing
-The processing tab, is the most complex tab of goGPS And for this reason it requires is one description page. Here the user can manipulate everything from the data selection, to the filtering of the observations to the definition of the full parametrization of the least-squares adjustment.
+The processing tab is the most complex tab of goGPS And for this reason, it requires is one description page. Here the user can manipulate everything from the data selection to the filtering of the observations to the definition of the full parametrization of the least-squares adjustment.
 
 ![goGPS Processing](./images/goGPS_Processing.png?raw=true)
 
-This tab is devided in ther 6 sub-tabs
+This tab is divided into 6 sub-tabs
 
 1. [Tab Data Selection](./../ProcessingTab/#tab-data-selection)
 1. [Tab Atmosphere](./../ProcessingTab/#tab-atmosphere)
@@ -235,7 +235,7 @@ The components that can be seen here are just 3:
 This is the tab to modify the output options. 
 
 **Output folder**
-In this field the folder of final storage of the results can be changed. Note that some results will be saved into sub-folders automatically created.
+In this field, the folder of final storage of the results can be changed. Note that some results will be saved into sub-folders automatically created.
 
 
 ![goGPS Output](./images/goGPS_Output.png?raw=true)
@@ -243,7 +243,7 @@ In this field the folder of final storage of the results can be changed. Note th
 goGPS is object-oriented, every receiver is considered a unique GNSS_Station, internally the software stores data in two objects: _work_, and _out_. _Work_ is an object of class Receiver_Work_Space and contains the observations and everything is needed for the computation of the results of a single session, _out_ is an object of class Receiver_Output and collects the output of a receiver for all the sessions. The results stored in the _work_ object are pushed to _out_ only when the `PUSHOUT` command is issued.
 
 **Output rate**
-Changing the rate here change the rate of which the data are copied from work to out during the `PUSHOUT` command.
+Changing the rate here changes the rate of which the data are copied from work to out during the `PUSHOUT` command.
 
 **Results to store** 
 The following flags select the output to be kept during the execution of `PUSHOUT`.
