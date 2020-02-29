@@ -1,9 +1,9 @@
 # Tab Processing
-The processing tab, is the most complex tab of goGPS And for this reason it requires is one description page. Here the user can manipulate everything from the data selection, to the filtering of the observations to the definition of the full parametrization of the least-squares adjustment.
+The processing tab is the most complex tab of goGPS And for this reason, it requires is one description page. Here the user can manipulate everything from the data selection to the filtering of the observations to the definition of the full parametrization of the least-squares adjustment.
 
 ![goGPS Processing](./images/goGPS_Processing.png?raw=true)
 
-This tab is divided in 6 tabs
+This tab is divided into 6 tabs
 
 1. [Tab Data Selection](#tab-data-selection)
 1. [Tab Atmosphere](#tab-atmosphere)
@@ -15,10 +15,10 @@ This tab is divided in 6 tabs
 To see other tabs [go back to the index of the Settings](./../Settings/#index-of-contents)
 
 ## Tab Data selection
-In this tab the user can set the options for the data selection. 
+In this tab, the user can set the options for the data selection. 
 
 ### Constellation Selection
-this panel allows to activate and de-activate some satellite systems / frequencies. 
+this panel allows to activate and de-activate some satellite systems/frequencies. 
 
 **Note:** 
 
@@ -43,7 +43,7 @@ Pseudo-ranges below the threshold are deleted from the receiver before the last 
 [Go back to the Index of contents](./../Settings/#index-of-contents)
 
 ## Tab Atmosphere
-This tab is used to select the options for better management of the atmospheric effects. These information are needed wether or not the troposphere will be estimated. 
+This tab is used to select the options for better management of the atmospheric effects. This information is needed wether or not the troposphere will be estimated. 
 
 ![goGPS Atmosphere](./images/goGPS_Atmosphere.png?raw=true)
 
@@ -68,9 +68,9 @@ This tab is used to select the options for better management of the atmospheric 
       - **2 VMF gridded zenith delays** - these are Zenith delays coming from the Vienna gridded maps of ZTD
  * **Meteo Data** - here the user can select the source of the meteorological data to be used:
       - **1 Standard Atmosphere** - Standard values of Pressure (1013.25 mbar), Temperature (18 °Celsius), Humidity (50 %)
-      - **2 GPT** - Global PRessure Temperature
+      - **2 GPT** - Global Pressure Temperature
       - **3 MET files** - use the Meteorological RINEX specified in the following fields.
- * **MET files** - goGPS can use meteorological RINEX files to import temperature, pressure, and humidity from meteorological stations. It automatically interpolates the data at the right elevation and at the station positions (See Meteo_Data.getVMS for more details). The syntax for these files are like  
+ * **MET files** - goGPS can use meteorological RINEX files to import temperature, pressure, and humidity from meteorological stations. It automatically interpolates the data at the right elevation and station positions (See Meteo_Data.getVMS for more details). The syntax for these files are like  
 
 [Go back to the Index of contents](./../Settings/#index-of-contents)
 
@@ -91,7 +91,7 @@ This tab contains all the parameters that might influence PPP or Network process
 ![goGPS Generic Options](./images/goGPS_GenericOpt.png?raw=true)
 
 ### Input manipulation
-In this section the receivers observations and the satellite clocks can be modified
+In this section, the receivers observations and the satellite clocks can be modified
 
 * **"Trackings combination"** - when this flag is selected carrier-phase observations from multiple trackings of the same frequency are combined using their approximate noise levels as weights, tracking biases and cycle-slips not present on all the trackings are estimated and corrected (experimental - default "on"). 
 For more details see the function _combinePhTrackings_ in _Receiver_Work_Space.m_. To estimate the noise level of each carrier-phase (_ph_) and then the weights the following algorithm is applied:
@@ -197,7 +197,7 @@ These options are dedicated to NETWORK adjustment.
 
 ## Tab PPP Parameters
 In this tab, the user can set the parametrization for the PPP processing.
-Note: The term regularization is use for Tykhonov regularization also know as ridge regression also know as L2 regularization, it is implemented by pseudo-observation.
+Note: The term regularization is used for Tykhonov regularization also known as ridge regression or as L2 regularization, it is implemented by pseudo-observation.
 ![goGPS Parametrization PPP](./images/goGPS_Parametrization_PPP.png?raw=true)
 
 ### Coordinates
@@ -254,9 +254,9 @@ In this panel on the left column, the tropospheric parametrization can be set
 
 ### Receiver Bias
 
-In this panel it is possible to parametrize the various receiver bias
+In this panel, it is possible to parametrize the various receiver bias
 
-* **Separate pr ph clock** - This tick box will separate clock by phase and pseudo-ange in the adjustment
+* **Separate pr ph clock** - This tick box will separate clock by phase and pseudo-range in the adjustment
 
 The possible parameters are organized in a tab, they are:
 
@@ -281,7 +281,7 @@ The table let the user choose the parametrization with five column:
 
 ## Tab Network Parameters
 In this tab, the user can set the parametrization for the network processing.
-Note: The term regularization is used for Tykhonov regularization also know as ridge regression also know as L2 regularization, it is implemented by pseudo-observation.
+Note: The term regularization is used for Tykhonov regularization also known as ridge regression or as L2 regularization, it is implemented by pseudo-observation.
 ![goGPS Regularization](./images/goGPS_Parametrization_NET_SAT.png?raw=true)
 
 ### Coordinates
@@ -336,10 +336,10 @@ This  panel deals with the parametrization of the ionosphere
  * **Absolute Regularization** - Absolute regularization of each ZTD gradient paramter by means of pseudo-observation with standard deviation equal to the value of the field
  * **Differential Regularization** - Regularize the difference of the paramter t+1 and t with an obervation with standard deviation equal to the value of the field (unit in m/sqrt(hour))
 
- **Absolute tropo in-network** - activating this flag when performing a network adjustment with long base-lines the full tropospheric delay is estimated for each station.
+ **Absolute troposphere in-network** - activating this flag when performing a network adjustment with long base-lines the full tropospheric delay is estimated for each station.
 
 ### Receiver Bias
- In this panel it is possible to parametrize the various receiver bias
+ In this panel, it is possible to parametrize the various receiver bias
 
 * **Separate pr ph clock** - This tick box will separate clock by phase and pseudo-range in the adjustment
 
