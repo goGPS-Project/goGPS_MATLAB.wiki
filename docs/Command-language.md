@@ -572,7 +572,7 @@ goGPS integrates the possibility of creating and using multipath maps to mitigat
 
 goGPS can apply multipath maps of RAW observations in the step of `PREPRO`, if maps of iono-free combinations are present they will be applied in the generation of the static PPP system, combined maps will not modify the observations directly.
 
-Before interpolating the residuals these are selected by filtering the worse observations, in particular in addition to the snooping methods applied in the PPP/NET solutions a 3sigma threshold is used to discard outliers. Residuals falling in a bin of 1 degree in latitude and 360 in longitude are used to evaluate latitude by latitude the variance of the residuals, all the observation above the 3sigma level are ignored in the interpolation process (about 1-1.5% of the data are usually disregarded).
+Before interpolating the residuals these are selected by filtering the worse observations, in particular, in addition to the snooping methods applied in the PPP/NET solutions, a 3sigma threshold is used to discard outliers. Residuals falling in a bin of 1 degree in latitude and 360 in longitude are used to evaluate latitude by latitude the variance of the residuals, all the observation above the 3sigma level are ignored in the interpolation process (about 1-1.5% of the data are usually disregarded).
 
 ![Residuals and outliers](./images/ResOutliers.png?raw=true)
 
@@ -591,7 +591,7 @@ After a first analysis, the second is performed on the residuals of the first, a
 ![MP Step 1, 2](./images/MP_Steps_1_2.png?raw=true)
 _The figures show the maps retrieved from the first two iterations of the Zernike based interpolation for the WTZZ station._
 
-2. Stacking maps can be generated from the residuals of the previous step that provides an interpolation of the lower frequencies. The gridding procedure uses cells of 5 degrees in longitude and 1 in latitude, for each cell the mean is taken, each value is converted in polar coordinates and a final grid at the resolution of 0.5 degrees in cartesian coordinate (elevation x azimuth) is created by bi-linear interpolation in the polar coordinate system.
+2. Stacking maps can be generated from the residuals of the previous step that provides an interpolation of the lower frequencies. The gridding procedure uses congruent cells, for each cell the mean is taken, each value is converted in polar coordinates and a final grid at the resolution of 0.5 degrees in cartesian coordinate (elevation x azimuth) is created by bi-linear interpolation in the polar coordinate system.
 
 ![MP Step 3](./images/MP_Steps_3_4.png?raw=true)
 _These are the third iteration and the final gridding step on the residuals of the WTZZ station._
@@ -601,8 +601,16 @@ At the end, the maps are summed all together to generate two possible applicable
 ![MP final maps](./images/MP_Final.png?raw=true)
 _On the left the smoother solution, on the right the highest details of the staking are preserved_
 
+In addition to these two grids goGPS will create other four grids starting from the residuasls. This is useful for comparison of the methods and testing.
+
+* two **Regular grids** are estimated. One using only the observation available and another adding zeros observations in cell of 1x1 that are empty and upscaling it linearly to a 0.5x0.5 degree grid.
+* two **Congruent cells grids** are estimated. One using only the observation available and another adding zeros observations in cell of 1x1 that are empty and upscaling it linearly to a 0.5x0.5 degree grid. The number of cells of a congruent grid decrease with the increase of the elevation. See also: [Fuhrman et al 2015](https://link.springer.com/article/10.1007/s10291-014-0367-7)
+
+![MP final maps](./images/CongruentCellGrid.png?raw=true)
+_Example of a congruent grid showing how the number of cells decrease with elevation_
+
 ### MPEST
-The command MPEST can be used on a target receiver previously processed in PPP/NET with that still contains phase residuals. It automatically generates two maps for each observation combination (or RAW): one estimated from Zernike interpolation and the second by simple stacking. If multipath mitigation is enabled, and uncombined residuals are present, at the end of the computations, the command applies the corrections to the phase observations contained into the receiver. The result of the command is stored in the obj of class GNSS_Staion in the field ant_mp.
+The command MPEST can be used on a target receiver previously processed in PPP/NET with that still contains phase residuals. It automatically generates six maps for each observation combination (or RAW): one estimated from Zernike interpolation and the second by simple stacking, plus two regular grids and two congruent grids. If multipath mitigation is enabled, and uncombined residuals are present, at the end of the computations, the command applies the corrections to the phase observations contained into the receiver. The result of the command is stored in the obj of class GNSS_Staion in the field ant_mp.
 
 Use `EXPORT T* MP` to export a multipath map.
 
