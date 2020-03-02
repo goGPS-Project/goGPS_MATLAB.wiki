@@ -153,6 +153,7 @@ _On the left the smoother solution, on the right the highest details of the stak
 ### MPEST Options
 This section is dedicated to the settings for the creation of the multipath maps, for more information see also: **[Multipath management](./../Command-language#multipath-management)**. 
 6 grids are created by goGPS each with his own positive and negative aspects. Here follows the main settings for their creation, set them to zero to avoid their calculations:
+
 * **Regular grid [n x m]** dimension of grid in degrees. This is the simplest gridding with costant dimension cells in azimuth and elevation.
 * **Regular smoothed [n x m]** dimension of this grid in degrees. With respect to the first grid this uses additional pseudo observations in empty cells and the final result is upscaled to a 0.5 x 0.5 degree grid.
 * **Congruent grid [n x m]** set the dimension of this grid in degrees. This is a congruent cells grid, meaning that increasing the elevation the number of cells decreases (they get larger in azimuth). This grid is then scaled to a regular grid.
