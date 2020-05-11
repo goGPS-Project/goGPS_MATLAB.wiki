@@ -7,7 +7,7 @@ You can also modify 99% of the settings using the goGPS Edit GUI that will be au
 
 ![goGPS Advanced Tab](./images/goGPS_Advanced.png?raw=true)
 
-In the following sections, it is possible to find a description of all the elements present in the current goGPS Edit Settings Interface and the corresponding parameter present in the setting file.
+In the following sections, it is provided a description of all the elements present in the current goGPS Edit Settings Interface and the corresponding parameter present in the setting file.
 
 ## Index of contents
 
