@@ -1,5 +1,5 @@
 # Requirements
-goGPS have been developed to work in MATLAB environment, it specifically avoids to use any non-free toolboxes and mex-functions to avoid compilation and additional requirements.
+goGPS has been developed to work in MATLAB environment. It specifically avoids using any non-free toolboxes and mex-functions to avoid compilation and additional requirements.
 A full license of MATLAB is needed to run the software from code, although in future compiled versions of goGPS will be released so that they will just require the free MATLAB runtime libraries.
 
 ### List of minimum software requirements:
