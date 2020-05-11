@@ -11,7 +11,7 @@ In the following sections, a description is provided of all the elements present
 
 ## Index of contents
 
-The goGPS Edit interface is structured with a Menu, a Main SideBar, a list of Tabs and a bar in the bottom:
+The goGPS Edit interface is structured with a Menu, a Main SideBar, a list of Tabs and a bar at the bottom:
 
 1. [Menu](#menu)
 2. [Sidebar](#sidebar)
