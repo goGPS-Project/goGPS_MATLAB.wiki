@@ -3,7 +3,7 @@ goGPS has been developed to work in MATLAB environment. It specifically avoids u
 A full license of MATLAB is needed to run the software from code, although in future compiled versions of goGPS will be released so that they will just require the free MATLAB runtime libraries.
 
 ### List of minimum software requirements:
- - **MATLAB 2016a** (needed for the extended usage of newer functions such as 'movmedian', 'movstd', ...)
+ - **MATLAB 2016a** (needed for the extensive usage of relatively recent functions such as 'movmedian', 'movstd', ...)
  - **[GUI Layout Toolbox](https://www.mathworks.com/matlabcentral/fileexchange/47982-gui-layout-toolbox)** (free toolbox - needed for the graphical user interface)
 
 ### Additional requirements:
