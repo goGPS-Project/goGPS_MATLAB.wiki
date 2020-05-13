@@ -204,7 +204,7 @@ This is a tab reserved for receiver specific parameters. In here in the future, 
 [Go back to the Index of contents](#index-of-contents)
 
 ### Tab Processing
-The processing tab is the most complex tab of goGPS And for this reason, it requires is one description page. Here the user can manipulate everything from the data selection to the filtering of the observations to the definition of the full parametrization of the least-squares adjustment.
+The processing tab is the most complex tab of goGPS and for this reason, it requires its own description page. Here the user can manipulate everything from the data selection to the filtering of the observations to the definition of the full parametrization of the least-squares adjustment.
 
 ![goGPS Processing](./images/goGPS_Processing.png?raw=true)
 
